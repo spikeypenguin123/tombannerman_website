@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T06:49:20+10:00",
+  "updated_at": "2026-11-29T06:48:59+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -905,6 +905,44 @@
       "price_cache_read": null,
       "status": "current",
       "note": "Medical-reasoning MoE (560B total, 25B active; text only, 1M context). AA has only run its medical long-context benchmark on it, with no Intelligence Index score. AA lists InclusionAI's API at $0.00, so prices are left unknown. Not on ECI. Far too large for any desktop machine at full precision."
+    },
+    {
+      "id": "gigachat-4-708b-a41b",
+      "name": "GigaChat 4 (708B A41B)",
+      "lab": "Sber",
+      "released": "2026-11-26",
+      "weights": "open",
+      "license": "MIT",
+      "params_total_b": 708,
+      "params_active_b": 41,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": null,
+      "cost_per_task_usd": null,
+      "price_in": null,
+      "price_out": null,
+      "price_cache_read": null,
+      "status": "current",
+      "note": "Sber's largest open model: an MoE (708B total, 41B active) with linear and sparse attention, 1M context, and instant and reasoning modes. FP8 weights on Hugging Face since 26 Nov, plus BF16, base and GGUF repos. Sber's own benchmark table compares it with GLM-5.3 and DeepSeek V4.1 Flash 1017 (e.g. 80.9% SWE-bench Verified). Not yet scored on AA or ECI, and no token prices found. Sber shows it running on two 8-GPU H100 servers; no verified desktop run."
+    },
+    {
+      "id": "raon-1-mini",
+      "name": "Raon-1 mini",
+      "lab": "KRAFTON",
+      "released": "2026-11-24",
+      "weights": "open",
+      "license": "Apache-2.0 (weights only; KRAFTON's hosted API is not covered)",
+      "params_total_b": 28.8,
+      "params_active_b": 4.3,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": null,
+      "cost_per_task_usd": null,
+      "price_in": null,
+      "price_out": null,
+      "price_cache_read": null,
+      "status": "current",
+      "note": "Small MoE (28.8B total, 4.3B active) trained from scratch by the Korean games company KRAFTON, with 262K context. Weights on Hugging Face since 24 Nov. KRAFTON's own claims: 96.7 on AIME 2026, 86.0 on GPQA Diamond. Not yet scored on AA or ECI; no token prices found. Small enough for a single high-end consumer GPU, but no verified desktop run yet."
     }
   ],
   "benchmarks": [
@@ -1351,7 +1389,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-11-28",
+      "checked": "2026-11-29",
       "other_readings": [
         {
           "source": "METR capability update (Q4 2026)",
@@ -1683,6 +1721,20 @@
       "url": "https://epoch.ai/data/eci_scores.csv"
     },
     {
+      "date": "2026-11-26",
+      "kind": "model",
+      "title": "Sber GigaChat 4 708B A41B (open, MIT)",
+      "summary": "708B / 41B active MoE with 1M context and instant and reasoning modes; FP8 weights on Hugging Face. Sber's own table puts it at 80.9% on SWE-bench Verified. Not yet scored on the AA index; too large for a desktop.",
+      "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+    },
+    {
+      "date": "2026-11-24",
+      "kind": "model",
+      "title": "KRAFTON Raon-1 mini (open, Apache 2.0)",
+      "summary": "28.8B / 4.3B active MoE trained from scratch, with 262K context. Not yet scored on the AA index.",
+      "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+    },
+    {
       "date": "2026-11-24",
       "kind": "benchmark",
       "title": "Artificial Analysis Intelligence Index v5.0.2",
@@ -1940,20 +1992,6 @@
       "title": "Moonshot Kimi K3.1 Pro",
       "summary": "AA index 55, fourth overall, at about $2.11 per task; $2/$10 per million tokens. Weights not yet published; once they are it becomes the best open model.",
       "url": "https://artificialanalysis.ai/articles/kimi-k3-1-pro-launch-benchmarks"
-    },
-    {
-      "date": "2026-10-23",
-      "kind": "model",
-      "title": "MiniMax M3.1 Flash weights released (open)",
-      "summary": "428B / 23B active under MiniMax's community licence; AA index 43. 252 GB download, too tight for a 256GB desktop.",
-      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
-    },
-    {
-      "date": "2026-10-19",
-      "kind": "model",
-      "title": "MiniMax M3.1 Flash",
-      "summary": "AA index 42 at about $0.22 per task; $0.15/$0.60 per million tokens. API only for now; weights promised later.",
-      "url": "https://artificialanalysis.ai/models/minimax-m3-1-flash"
     }
   ],
   "sources": [
@@ -2452,6 +2490,11 @@
       "date": "2026-11-28",
       "what": "Added ERNIE 5.5 Flash Preview (Baidu, open, Apache 2.0, 280B / 14B active, AA 31, $0.28/$1.13 per million tokens, $0.028 cached, $1.14 per task). ECI newly filled for Gemini 4 Neon (171.79, now #2 ahead of GPT-6.2 Astra), GPT-6.2 Sol (162.63), Qwen4 Max (159.97), Muse Ember (158.7), Inkling 2 Mini (153.0) and Qwen 3.8 27B (152.69), and refreshed for 25 models (e.g. Claude Fable 5.2 173.4 → 173.16, GPT-6.2 Astra 172.82 → 171.64, Gemini 4 Carbon 169.68 → 169.1, Claude Opus 5.5 168.67 → 168.51, Kimi K3.1 Pro 161.2 → 161.11). AA cost per task updated: Muse Spark Open $2.02 → $1.77, Agnes 2.5 Pro Theta $0.57 → $0.45. Rank notes and headlines 1–2 updated.",
       "why": "Baidu published ERNIE 5.5 Flash Preview on Hugging Face on 23 Nov (huggingface.co/baidu/ERNIE-5.5-Flash-Preview: licence, parameters, 166 GB FP8/FP4 checkpoint, first commit 23 Nov); AA added it to index v5.0.2 on 26 Nov (artificialanalysis.ai/changelog and /models/ernie-5-5-flash: open weights, Baidu's prices, 90% cache discount from which the cached price is derived). No frontier moves: 31 is below the open best (47); it would fit a 256GB Mac Studio by size, but with no verified desktop run the local series stays at GLM-5.3-Flash (28). ECI values are from epoch.ai/data/eci_scores.csv as read on 28 Nov; Tencent Hy4, Inkling 2 Small, MiMo, MiniMax M3.1 Flash and Muse Wonder Full are still absent. The two cost figures are what AA's leaderboard and model pages show on 28 Nov; AA gives no reason and the scores are unchanged. Not added: Quasar 1.2 358B (AA 23, a fine-tune of GLM-5.3) and older AA entries not previously tracked. Unchanged: AA index version (v5.0.2) and all other AA scores; METR's TH1.1 results file still ends at Claude Mythos Preview and its only post since 20 Nov (24 Nov, pretraining loss) has no time horizon; claude.com/pricing, code.claude.com model-config (Opus 5.5 default on every plan; no plan defaults to Fable), Anthropic's and Google's API price tables (Carbon and Argon intro prices end 30 Nov, $4/$20 from 1 Dec) and the Codex pricing page match the current notes; no new model posts from Anthropic, OpenAI, Google, Meta or Mistral, and nothing new on Vera Rubin or DGX Station. No forecast parameter changed. FX (x-rates 1.5043 AUD per USD, 27 Nov) moved under 1%, so unchanged. Not verified today: the xAI and DeepSeek news pages (403/404), Qwen's news (blog moved) and Apple's 512GB Mac Studio price."
+    },
+    {
+      "date": "2026-11-29",
+      "what": "Added two open-weights models: Sber's GigaChat 4 708B A41B (MIT, weights 26 Nov) and KRAFTON's Raon-1 mini (Apache 2.0, weights 24 Nov).",
+      "why": "New open releases found on Hugging Face (model cards and commit history). Neither has an AA or ECI score or published token prices yet, so those fields are null."
     }
   ]
 }
