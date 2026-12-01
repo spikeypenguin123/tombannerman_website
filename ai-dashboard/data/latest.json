@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T06:58:00+10:00",
+  "updated_at": "2026-12-02T06:55:00+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -201,7 +201,7 @@
       "price_out": 10.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "Best open model on AA v5.0.2 (47, up from 46 on v5.0.1), 12 points ahead of Tencent Hy4 (35), and on ECI (161.11). API launch 23 Oct; weights on Hugging Face since 4 Nov (MXFP4, about 1.5 TB; AA still labels it proprietary), too large for any desktop machine. Highest Terminal-Bench 4.0 score AA has measured (67%)."
+      "note": "Best open model on AA v5.0.2 (47, up from 46 on v5.0.1), nine points ahead of Amazon Ergo (38), and on ECI (161.11). API launch 23 Oct; weights on Hugging Face since 4 Nov (MXFP4, about 1.5 TB; AA still labels it proprietary), too large for any desktop machine. Highest Terminal-Bench 4.0 score AA has measured (67%)."
     },
     {
       "id": "qwen4-max",
@@ -259,6 +259,25 @@
       "price_cache_read": 0.1,
       "status": "current",
       "note": "StepFun's new flagship for agentic work, API only (1M context). Scores 40 on AA v5.0.2, up from 29 for the open-weights Step 5 Preview, three points behind Qwen4 Max (43), at about $2.53 per task. StepFun's prices, unchanged from the Preview. Size (600B, 27B active) from AA's model page; StepFun has not published it. Not yet on ECI."
+    },
+    {
+      "id": "amazon-ergo",
+      "name": "Amazon Ergo",
+      "lab": "Amazon",
+      "released": "2026-12-01",
+      "weights": "open",
+      "license": "Amazon Ergo Open-Weights License (custom; commercial use allowed, model-as-a-service businesses above US$20M annual revenue need a separate agreement)",
+      "params_total_b": 1100,
+      "params_active_b": 55,
+      "aa_index": 38,
+      "aa_effort": null,
+      "eci": null,
+      "cost_per_task_usd": null,
+      "price_in": 1.0,
+      "price_out": 3.0,
+      "price_cache_read": 0.03,
+      "status": "current",
+      "note": "Amazon's first open-weights frontier model, announced at re:Invent: a text-only reasoning MoE (1.1T total, 55B active) with 1M context. Scores 38 on AA v5.0.2, making it the second-best open model, nine points behind Kimi K3.1 Pro (47) and three ahead of Tencent Hy4 (35), and the best open model from outside China. Bedrock prices from Amazon's model card; AA has not yet added an API provider, so no cost per task. Smallest checkpoint is 626 GB (MXFP4), too big for a 512GB desktop. Not yet on ECI."
     },
     {
       "id": "claude-fable-5-1",
@@ -391,7 +410,7 @@
       "price_out": 2.7,
       "price_cache_read": 0.045,
       "status": "current",
-      "note": "Full release of Hy4 (the August preview was a 770B open model), adding vision and computer use. Weights (instruct, FP8 and base) went up on Hugging Face on 20 Nov, making it the second-best open model on AA (35), 12 points behind Kimi K3.1 Pro (47). 770B total, 49B active (plus a 1.23B vision encoder). Checkpoints are 1.55 TB (BF16) and 786 GB (FP8), too large for any desktop machine. Tencent's prices; 50% off until 31 Dec 2026. Not yet on ECI."
+      "note": "Full release of Hy4 (the August preview was a 770B open model), adding vision and computer use. Weights (instruct, FP8 and base) went up on Hugging Face on 20 Nov, making it the second-best open model on AA (35), 12 points behind Kimi K3.1 Pro (47), until Amazon Ergo (38) arrived on 1 Dec; now third. 770B total, 49B active (plus a 1.23B vision encoder). Checkpoints are 1.55 TB (BF16) and 786 GB (FP8), too large for any desktop machine. Tencent's prices; 50% off until 31 Dec 2026. Not yet on ECI."
     },
     {
       "id": "hy4-flash",
@@ -429,7 +448,7 @@
       "price_out": 1.0,
       "price_cache_read": 0.03,
       "status": "current",
-      "note": "Launched 5 Nov on Thinking Machines' Tinker platform; weights on Hugging Face under Apache 2.0 since 12 Nov. Best open model from outside China (31, level with Baidu's ERNIE 5.5 Flash Preview), ahead of Muse Spark Open (25), but 16 points behind Kimi K3.1 Pro (47). The smallest checkpoint (NVFP4) needs at least 500GB of GPU memory, so there is no verified desktop run. Cached price from AA's stated 90% cache discount."
+      "note": "Launched 5 Nov on Thinking Machines' Tinker platform; weights on Hugging Face under Apache 2.0 since 12 Nov. Second-best open model from outside China (31, level with Baidu's ERNIE 5.5 Flash Preview), behind Amazon Ergo (38) and ahead of Muse Spark Open (25), but 16 points behind Kimi K3.1 Pro (47). The smallest checkpoint (NVFP4) needs at least 500GB of GPU memory, so there is no verified desktop run. Cached price from AA's stated 90% cache discount."
     },
     {
       "id": "ernie-5-5-flash-preview",
@@ -448,7 +467,7 @@
       "price_out": 1.13,
       "price_cache_read": 0.028,
       "status": "current",
-      "note": "Text-only MoE (280B total, 14B active) with 1M context. Scores 31 on AA v5.0.2, level with Inkling 2 Small and joint fifth among open models, 16 points behind Kimi K3.1 Pro (47), at about $1.14 per task. Baidu's API prices; cached price from AA's stated 90% cache discount. The official checkpoint (FP8 with FP4 experts) is about 166 GB, small enough for a 256GB Mac Studio, but there is no verified desktop run yet. Not yet on ECI."
+      "note": "Text-only MoE (280B total, 14B active) with 1M context. Scores 31 on AA v5.0.2, level with Inkling 2 Small and joint sixth among open models, 16 points behind Kimi K3.1 Pro (47), at about $1.14 per task. Baidu's API prices; cached price from AA's stated 90% cache discount. The official checkpoint (FP8 with FP4 experts) is about 166 GB, small enough for a 256GB Mac Studio, but there is no verified desktop run yet. Not yet on ECI."
     },
     {
       "id": "grok-4-7",
@@ -581,7 +600,7 @@
       "price_out": 0.87,
       "price_cache_read": 0.0036,
       "status": "current",
-      "note": "Best open model on AA v4.3.2 (46); on v5.0.2 it scores 30, behind six open models led by Kimi K3.1 Pro (47). Reported training cost about US$2.6M."
+      "note": "Best open model on AA v4.3.2 (46); on v5.0.2 it scores 30, behind seven open models led by Kimi K3.1 Pro (47). Reported training cost about US$2.6M."
     },
     {
       "id": "glm-5-3",
@@ -600,7 +619,7 @@
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Joint third-best open model on AA v5.0.2 (32, level with DeepSeek V4.1 Flash 1017), behind Kimi K3.1 Pro (47) and Tencent Hy4 (35). Largest top-tier open model that fits a 512GB machine at 4-bit (about 420GB)."
+      "note": "Joint fourth-best open model on AA v5.0.2 (32, level with DeepSeek V4.1 Flash 1017), behind Kimi K3.1 Pro (47), Amazon Ergo (38) and Tencent Hy4 (35). Largest top-tier open model that fits a 512GB machine at 4-bit (about 420GB)."
     },
     {
       "id": "deepseek-v4-1-flash-1017",
@@ -619,7 +638,7 @@
       "price_out": 0.6,
       "price_cache_read": 0.003,
       "status": "current",
-      "note": "Off-peak prices; doubled at weekday peak. Joint third-best open model on AA v5.0.2 (32, down from 33 on v5.0.1; level with GLM-5.3), behind Kimi K3.1 Pro (47) and Tencent Hy4 (35); second-best open model on ECI (159.39). Too large for a 256GB Mac Studio at 4-bit."
+      "note": "Off-peak prices; doubled at weekday peak. Joint fourth-best open model on AA v5.0.2 (32, down from 33 on v5.0.1; level with GLM-5.3), behind Kimi K3.1 Pro (47), Amazon Ergo (38) and Tencent Hy4 (35); second-best open model on ECI (159.39). Too large for a 256GB Mac Studio at 4-bit."
     },
     {
       "id": "kimi-k3",
@@ -733,7 +752,7 @@
       "price_out": 4.25,
       "price_cache_read": null,
       "status": "current",
-      "note": "Second-best US open model on AA (25), behind Inkling 2 Small (31) since its weights came out on 12 Nov. Needs about 700GB at NVFP4; Meta demoed it on two 512GB Mac Studios."
+      "note": "Third-best US open model on AA (25), behind Amazon Ergo (38) and Inkling 2 Small (31). Needs about 700GB at NVFP4; Meta demoed it on two 512GB Mac Studios."
     },
     {
       "id": "mimo-v2-6-flash",
@@ -1446,7 +1465,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-01",
+      "checked": "2026-12-02",
       "other_readings": [
         {
           "source": "METR research note",
@@ -1524,7 +1543,7 @@
     },
     "headline": [
       "Anthropic's Claude Fable 5.2 (65) leads the Artificial Analysis index, now on version 5.0.2, and Epoch's capabilities index (173.16, ahead of Gemini 4 Neon's 171.79 and GPT-6.2 Astra's 171.64). GPT-6.2 Astra and Google's Gemini 4 Neon share second place on the Artificial Analysis index with 62: Astra at about $4.00 per task, under a sixth of Fable 5.2's $26.54, and Neon at about $6.44. Gemini 4 Carbon (60) and Claude Opus 5.5 (59) follow. For value, GPT-6.2 Sol scores 57 at about $1.01 per task, Gemini 4 Hydrogen 54 at about $3.16 and GPT-6.1 Terra 51 at about $0.96.",
-      "Kimi K3.1 Pro (47) is the best open model, 18 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. Tencent Hy4 (35) is second, ahead of GLM-5.3 and DeepSeek V4.1 Flash 1017 (both 32); Baidu's new ERNIE 5.5 Flash Preview and Thinking Machines' Inkling 2 Small follow (both 31); Inkling is the best from outside China. Among smaller open models, InclusionAI's Ling-3.2-air (23, with only 5.5B active parameters) edges out Thinking Machines' Inkling 2 Mini and Qwen 3.8 27B (both 20).",
+      "Kimi K3.1 Pro (47) is the best open model, 18 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. Amazon's new Ergo (38) is second and the best from outside China, ahead of Tencent Hy4 (35), GLM-5.3 and DeepSeek V4.1 Flash 1017 (both 32); Baidu's ERNIE 5.5 Flash Preview and Thinking Machines' Inkling 2 Small follow (both 31). Among smaller open models, InclusionAI's Ling-3.2-air (23, with only 5.5B active parameters) edges out Thinking Machines' Inkling 2 Mini and Qwen 3.8 27B (both 20).",
       "An open model matching Claude Fable 5.2 (65) is expected around Mar 2027 (range Feb 2027 to May 2027); a version that runs on a desktop under AUD 50k about 2 months later. Today the best desktop model is GLM-5.3-Flash (28) on a 256GB Mac Studio."
     ],
     "founder": {
@@ -1743,7 +1762,7 @@
       "status": "Shipping in volume since NVIDIA's Aug–Oct 2026 quarter",
       "spec": "≈50 PFLOPS FP4, 288 GB HBM4, 22 TB/s",
       "price": null,
-      "note": "About 5x a B200 on FP4. NVL72 rack: 3.6 EFLOPS FP4, 20.7 TB HBM4. First rack live at CoreWeave on 1 Jun 2026; by 17 Nov racks were running at CoreWeave, Google Cloud, Microsoft Azure, Oracle and Nebius."
+      "note": "About 5x a B200 on FP4. NVL72 rack: 3.6 EFLOPS FP4, 20.7 TB HBM4. First rack live at CoreWeave on 1 Jun 2026; by 17 Nov racks were running at CoreWeave, Google Cloud, Microsoft Azure, Oracle and Nebius. Generally available on AWS since 1 Dec 2026 (EC2 P7-VeraRubin UltraServers and P7-Rubin instances)."
     },
     {
       "name": "DGX Station GB300 (e.g. ASUS ET900N G3)",
@@ -1779,6 +1798,13 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-01",
+      "kind": "model",
+      "title": "Amazon Ergo (open, custom licence)",
+      "summary": "1.1T / 55B active reasoning MoE with 1M context; AA index 38, now the second-best open model and the best from outside China. $1/$3 per million tokens on Bedrock. Smallest checkpoint 626 GB, too big for a desktop.",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
     {
       "date": "2026-12-01",
       "kind": "pricing",
@@ -2051,13 +2077,6 @@
       "title": "Google Gemini 4 Carbon",
       "summary": "New #1 on the AA index v5 (59) at about $7.76 per task; intro pricing $2/$10 per million tokens. Rolling out to selected cyber defenders first.",
       "url": "https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1"
-    },
-    {
-      "date": "2026-10-27",
-      "kind": "benchmark",
-      "title": "Artificial Analysis Intelligence Index v5",
-      "summary": "Adds FrontierCode 2.0 and Terminal-Bench-Science, drops GDPval-AA, SciCode and AA-LCR; 60% now private test sets. Scores are lower than v4.3, especially for open models.",
-      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5"
     }
   ],
   "sources": [
@@ -2566,6 +2585,11 @@
       "date": "2026-12-01",
       "what": "Gemini 4 Carbon and Gemini 4 Argon token prices $2/$10 ($0.10 cached) → $4/$20 ($0.20 cached); costs per task unchanged. Added Step 5 (StepFun, closed, AA 40, 600B / 27B active, $1.00/$2.70 per million tokens, $0.10 cached, $2.53 per task), Mi:dm K 3.0 Pro (KT, closed, AA 11, 120B / 12B active, no public API) and MAI Code 2.1 (Microsoft, closed, not yet scored). METR's 30 Nov uplift note added to other readings. The three oldest release items (23–26 Oct) dropped to keep 40.",
       "why": "Google's pricing page (aistudio.google.com/docs/pricing) lists the intro price through 30 Nov and $4/$20 ($0.20 cached) from 1 Dec 2026, and AA's model pages already show $4/$20; AA's cost per task (Carbon $7.76, Argon $7.06) has not been recalculated, so it is kept. Step 5 was scored on AA index v5.0.2 on 30 Nov (artificialanalysis.ai/changelog and /models/step-5: released 30 Nov, weights not public, 600B / 27B active); prices confirmed on StepFun's pricing page (platform.stepfun.ai/docs/en/pricing/details, cache hit $0.10). Mi:dm K 3.0 Pro was scored on 29 Nov (artificialanalysis.ai/models/midm-k-3-0-pro). MAI Code 2.1 was listed by AA on 30 Nov without a score (artificialanalysis.ai/models/mai-code-2-1); no Microsoft post found. No frontier moves: none is open and 40 is below the closed best (65). METR's note (metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/) gives no time horizon; its TH1.1 results file still ends at Claude Mythos Preview. Not added: Quasar 1.2 358B (AA 23, a GLM-5.3 fine-tune released 7 Oct), Mistral Multimodal Embed (an embedding model) and Xing4.1-Preview (released mid-November, no AA score). Unchanged: AA index version (v5.0.2) and all other AA scores and costs; Epoch's ECI file (all values match); claude.com/pricing, code.claude.com model-config (Opus 5.5 default on every plan; 'fable' = Fable 5.2), the Claude Max, Ultra and API-credit help articles, Anthropic's, OpenAI's, xAI's, DeepSeek's and Mistral's API prices and the Codex pricing, models and API-credit pages match the current notes; nothing new on Vera Rubin, DGX Station or AMD. No forecast parameter changed. FX (x-rates 1.5119 AUD per USD, 30 Nov) moved under 1%, so unchanged. Not verified today: Apple's 512GB Mac Studio price (store page showed no figures), Moonshot's price table (did not render), and the x.ai and DeepSeek news pages (403/404)."
+    },
+    {
+      "date": "2026-12-02",
+      "what": "Added Amazon Ergo (Amazon, open, Amazon Ergo Open-Weights License, 1.1T / 55B active, AA 38, $1/$3 per million tokens, $0.03 cached, no cost per task yet). It is now the second-best open model and the best from outside China, so the rank notes for Kimi K3.1 Pro, Tencent Hy4, GLM-5.3, DeepSeek V4.1 Flash 1017, Inkling 2 Small, ERNIE 5.5 Flash Preview, MiMo-V2.6-Pro and Muse Spark Open, and headline 2, were updated. Vera Rubin note: generally available on AWS from 1 Dec. The oldest release item (27 Oct) dropped to keep 40.",
+      "why": "Amazon announced Ergo on 1 Dec (aboutamazon.com/amazon-ergo) with open weights on Hugging Face (huggingface.co/Amazon-FMR/Ergo: licence, 1.1T total / 55B active, 1M context, 626 GB MXFP4 smallest checkpoint) and Bedrock prices of $1/$3 per million tokens, $0.03 cached (model card and aws.amazon.com/products/ergo). AA scored it 38 on index v5.0.2 on 1 Dec (artificialanalysis.ai/changelog and /models/amazon-ergo, labelled open weights) but lists no API provider, so cost per task stays null. No frontier moves: 38 is below the open best (47) and it is too large for a desktop. NVIDIA's 1 Dec post (blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/) announces EC2 P7-VeraRubin UltraServers and P7-Rubin instances as generally available. Not added: CellGemma (a biology model), Voxtral Transcribe 3 (speech) and AA's new Safety Index (not part of the Intelligence Index). Unchanged: AA index version (v5.0.2) and all other AA scores and costs; Epoch's ECI file (all values match; still no Step 5, Tencent Hy4, ERNIE 5.5 Flash or Inkling 2 Small) and no new Epoch posts; METR's TH1.1 results file still ends at Claude Mythos Preview and its only post since 24 Nov is the 30 Nov uplift note; claude.com/pricing and code.claude.com model-config (Opus 5.5 default on every plan; 'fable' = Fable 5.2), Anthropic's API prices, OpenAI's GPT-6.2 prices, Google's Gemini 4 prices and the Codex pricing page (Plus per-5-hour estimates) match the current notes. No forecast parameter changed. FX (x-rates 1.5085 AUD per USD, 1 Dec) moved under 1%, so unchanged. Not verified today: the x.ai, DeepSeek, Z.ai and Qwen news pages (403/404/empty), GPT-6.1 Terra's API price (OpenAI's pricing URL now shows business plans) and Apple's 512GB Mac Studio price."
     }
   ]
 }
