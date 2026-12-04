@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:49:00+10:00",
+  "updated_at": "2026-12-05T06:58:00+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -8,8 +8,8 @@
     "url": "https://artificialanalysis.ai/leaderboards/models"
   },
   "fx": {
-    "aud_per_usd": 1.501,
-    "as_of": "2026-11-19",
+    "aud_per_usd": 1.519,
+    "as_of": "2026-12-04",
     "source": "https://www.x-rates.com/calculator/?from=USD&to=AUD&amount=1"
   },
   "models": [
@@ -202,6 +202,25 @@
       "price_cache_read": 0.2,
       "status": "current",
       "note": "Best open model on AA v5.0.2 (47, up from 46 on v5.0.1), nine points ahead of Amazon Ergo (38), and on ECI (160.92). API launch 23 Oct; weights on Hugging Face since 4 Nov (MXFP4, about 1.5 TB; AA still labels it proprietary), too large for any desktop machine. Highest Terminal-Bench 4.0 score AA has measured (67%)."
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "lab": "MiniMax",
+      "released": "2026-12-03",
+      "weights": "closed",
+      "license": null,
+      "params_total_b": 2740,
+      "params_active_b": 66,
+      "aa_index": 47,
+      "aa_effort": "max",
+      "eci": null,
+      "cost_per_task_usd": 1.74,
+      "price_in": 0.8,
+      "price_out": 3.1,
+      "price_cache_read": 0.05,
+      "status": "current",
+      "note": "MiniMax's new flagship: a natively multimodal MoE (2.74T total, 66B active) with 1M context. Scores 47 on AA v5.0.2, level with Kimi K3.1 Pro, the best open model, at about $1.74 per task, under half Kimi's $3.68. Very verbose (143M output tokens on the index). MiniMax's API prices. Weights not yet public: MiniMax says it hopes to open-source them within the next few weeks after safety reviews, so it is listed as closed until they appear. Not yet on ECI."
     },
     {
       "id": "qwen4-max",
@@ -953,15 +972,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": null,
-      "aa_effort": null,
+      "aa_index": 42,
+      "aa_effort": "max",
       "eci": null,
-      "cost_per_task_usd": null,
+      "cost_per_task_usd": 5.08,
       "price_in": null,
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Z.ai's new flagship and its first Loop Transformer: 28 layers of the GLM-5 base run twice, which Z.ai describes as '750B scale' and claims matches 2T–3T-parameter models (no exact count given). Adds image and video input; 1M context. Launched on the GLM Coding Plan, Z.ai Chat and ZCode. Its first API is on Mistral Cloud since 2 Dec (model ID zai-glm-5-4) at $1.40/$4.40 per million tokens ($0.14 cached), which Mistral says matches GLM-5.3's list price; Z.ai has not yet announced its own API or open weights, so it stays listed as closed with prices left null. Z.ai published no benchmark scores; not yet on AA or ECI. GLM-5.3 is not marked superseded while 5.4 has no API or weights."
+      "note": "Z.ai's new flagship and its first Loop Transformer: 28 layers of the GLM-5 base run twice, which Z.ai describes as '750B scale' and claims matches 2T–3T-parameter models (no exact count given). Adds image and video input; 1M context. Launched on the GLM Coding Plan, Z.ai Chat and ZCode. Scores 42 on AA v5.0.2 (max effort, scored 3 Dec), ten points above GLM-5.3 (32) and one below Qwen4 Max (43), at about $5.08 per task. Its first API is on Mistral Cloud since 2 Dec (model ID zai-glm-5-4) at $1.40/$4.40 per million tokens ($0.14 cached), which Mistral says matches GLM-5.3's list price; Z.ai has not yet announced its own API or open weights, so it stays listed as closed (AA also labels it proprietary) with prices left null. Not yet on ECI. GLM-5.3 is not marked superseded while 5.4 has no Z.ai API or weights."
     },
     {
       "id": "lingsante-3-1-flash",
@@ -1057,6 +1076,25 @@
       "price_cache_read": null,
       "status": "current",
       "note": "Small text-only reasoning MoE (15B total; AA lists 2.8B active, although the name says 2.5B) with 524K context. Scores 11 on AA v5.0.2, which AA calls the highest of any open-weights model under 4B active parameters, level with Mi:dm K 3.0 Pro. AA lists only OpenBMB's API at $0.00, so prices and cost per task are left unknown. Weights on Hugging Face (openbmb/MiniCPM5-15B-A2.5B); small enough for a laptop or single consumer GPU, but no verified desktop run yet. Not on ECI."
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "lab": "Alibaba",
+      "released": "2026-12-03",
+      "weights": "open",
+      "license": "Apache-2.0",
+      "params_total_b": 35,
+      "params_active_b": 3,
+      "aa_index": 25,
+      "aa_effort": "xhigh",
+      "eci": null,
+      "cost_per_task_usd": 0.55,
+      "price_in": 0.06,
+      "price_out": 0.36,
+      "price_cache_read": 0.003,
+      "status": "current",
+      "note": "Small open MoE (35B total, 3B active, plus 20B of n-gram embeddings and a 2B multi-token-prediction module, 57B stored in BF16) with 1M native context. Scores 25 on AA v5.0.2 at xhigh, the best AA has measured for an open model of 4B–40B parameters: one point above Hy4 flash (24) and level with Muse Spark Open, at about $0.55 per task. Release date from AA's first results (3 Dec); AA's model page says 4 Dec. Alibaba's API prices; cached price from AA's stated 95% cache discount. Small enough by size for a 256GB Mac Studio, but no verified desktop run yet, and 25 is below GLM-5.3-Flash (28). Not on ECI."
     }
   ],
   "benchmarks": [
@@ -1503,7 +1541,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-04",
+      "checked": "2026-12-05",
       "other_readings": [
         {
           "source": "METR research note",
@@ -1581,7 +1619,7 @@
     },
     "headline": [
       "Anthropic's Claude Fable 5.2 (65) leads the Artificial Analysis index, now on version 5.0.2, and Epoch's capabilities index (172.87, ahead of Gemini 4 Neon's 171.58 and GPT-6.2 Astra's 171.38). GPT-6.2 Astra and Google's Gemini 4 Neon share second place on the Artificial Analysis index with 62: Astra at about $4.00 per task, under a sixth of Fable 5.2's $26.54, and Neon at about $6.44. Gemini 4 Carbon (60) and Claude Opus 5.5 (59) follow. For value, GPT-6.2 Sol scores 57 at about $1.01 per task, Gemini 4 Hydrogen 54 at about $3.16 and GPT-6.1 Terra 51 at about $0.96.",
-      "Kimi K3.1 Pro (47) is the best open model, 18 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. Amazon's new Ergo (38) is second and the best from outside China, ahead of Tencent Hy4 (35), GLM-5.3 and DeepSeek V4.1 Flash 1017 (both 32); Baidu's ERNIE 5.5 Flash Preview and Thinking Machines' Inkling 2 Small follow (both 31). Among smaller open models, Tencent's Hy4 flash (24, newly scored, at about $0.06 per task) and InclusionAI's Ling-3.2-air (23, with only 5.5B active parameters) lead Thinking Machines' Inkling 2 Mini and Qwen 3.8 27B (both 20).",
+      "Kimi K3.1 Pro (47) is the best open model, 18 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. MiniMax's new M4 matches it (47) at under half the cost per task, but its weights are not out yet. Amazon's Ergo (38) is the second-best open model and the best from outside China, ahead of Tencent Hy4 (35), GLM-5.3 and DeepSeek V4.1 Flash 1017 (both 32). Among smaller open models, Alibaba's new Qwen4 35B A3B (25, with only 3B active parameters, at about $0.55 per task) leads Tencent's Hy4 flash (24, at about $0.06 per task) and InclusionAI's Ling-3.2-air (23).",
       "An open model matching Claude Fable 5.2 (65) is expected around Mar 2027 (range Feb 2027 to May 2027); a version that runs on a desktop under AUD 50k about 2 months later. Today the best desktop model is GLM-5.3-Flash (28) on a 256GB Mac Studio."
     ],
     "founder": {
@@ -1836,6 +1874,27 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "kind": "model",
+      "title": "MiniMax M4",
+      "summary": "2.74T / 66B active multimodal MoE with 1M context; AA index 47, level with Kimi K3.1 Pro, the best open model, at about $1.74 per task ($0.80/$3.10 per million tokens). Closed for now: MiniMax plans to release the weights within weeks.",
+      "url": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "model",
+      "title": "Alibaba Qwen4 35B A3B (open, Apache 2.0)",
+      "summary": "35B / 3B active MoE with 1M context; AA index 25 at about $0.55 per task ($0.06/$0.36 per million tokens), the top score AA has measured for an open model of 4B–40B parameters.",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "benchmark",
+      "title": "Z.ai GLM-5.4 scored on the AA index",
+      "summary": "42 on index v5.0.2 at max effort, ten points above GLM-5.3, at about $5.08 per task. Still closed; Z.ai's own API and open weights are pending.",
+      "url": "https://artificialanalysis.ai/models/glm-5-4"
+    },
     {
       "date": "2026-12-03",
       "kind": "model",
@@ -2094,27 +2153,6 @@
       "title": "METR: AI R&D acceleration at Anthropic",
       "summary": "METR's independent assessment finds Anthropic's capability index rising 1.9x faster (1.5–2.8x) than a year earlier. No new time horizon.",
       "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
-    },
-    {
-      "date": "2026-11-04",
-      "kind": "benchmark",
-      "title": "Epoch refits its Capabilities Index (ECI)",
-      "summary": "New Bayesian method on the same scale. GPT-6 Astra (169.07) now leads, just ahead of GPT-6.1 Sol (168.94) and Claude Opus 5.5 (168.36); DeepSeek V4.1 Flash 1017 (159.31) is the best open model.",
-      "url": "https://epoch.ai/publications/eci-bayesian-methodology"
-    },
-    {
-      "date": "2026-11-04",
-      "kind": "model",
-      "title": "Kimi K3.1 Pro weights released (open)",
-      "summary": "2.8T / 104B active MoE on Hugging Face under Moonshot's modified-MIT licence; AA index 46, now the best open model, 14 points behind Gemini 4 Carbon. About 1.5 TB at MXFP4, so no desktop runs it.",
-      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
-    },
-    {
-      "date": "2026-11-04",
-      "kind": "model",
-      "title": "Tencent Hy4",
-      "summary": "Full Hy4 adds vision and computer use; AA index 35. API only for now ($0.90/$2.70 per million tokens, half price to 31 Dec); weights promised in the coming days.",
-      "url": "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/"
     }
   ],
   "sources": [
@@ -2638,6 +2676,11 @@
       "date": "2026-12-04",
       "what": "Added MiniCPM5-15B-A2.5B (OpenBMB, open, Apache 2.0, 15B total / 2.8B active per AA, AA 11, no prices). Tencent Hy4 flash now scored: AA null -> 24, cost per task $0.06, prices $0.07/$0.28 ($0.0028 cached). Step 5 cost per task $2.53 -> $1.48. GLM-5.4 note: first API on Mistral Cloud at $1.40/$4.40 (prices field left null). Headline 2's smaller-open-models sentence now includes Hy4 flash. Three oldest release items dropped to keep 40: 2026-11-03 Artificial Analysis Intelligence Index v5.0.1; 2026-10-30 Claude Max 20x becomes Ultra; Max 5x becomes Max; 2026-10-29 ChatGPT Pro gains API credits and double Codex allowance.",
       "why": "AA changelog (artificialanalysis.ai/changelog) 3 Dec lists new results for MiniCPM5-15B-A2.5B (11) and Tencent Hy4 Flash (24); details from artificialanalysis.ai/models/minicpm5-15b-a2-5b (Apache 2.0, 15B / 2.8B active, 524K context, released 3 Dec, only OpenBMB's API at $0.00, so prices left null) and /models/tencent-hy4-flash ($0.0562 per task, $0.07/$0.28 on Tencent's API, 96% cache discount). Step 5's cost per task is $1.48 on both the AA leaderboard and artificialanalysis.ai/models/step-5, with prices unchanged at $1.00/$2.70; AA gives no reason. GLM-5.4 on Mistral Cloud from mistral.ai/news/glm-5-4/ (2 Dec); kept closed with null prices because these are a third-party host's prices and Z.ai has announced no API or weights of its own. No frontier, history or forecast change (none of these beats an envelope; nothing new has a verified desktop run). Unchanged: AA index version (v5.0.2) and all other tracked AA scores and costs (Carbon $7.76 and Argon $7.06 not yet recalculated); Epoch's ECI file (all values match; still no Ergo, Step 5, Hy4 or ERNIE 5.5 Flash); METR's only new item is the 1 Dec incident-investigation note (no time horizon); claude.com/pricing and code.claude.com model-config (Opus 5.5 default on every plan; no Fable default), and learn.chatgpt.com/docs/pricing (Plus $20, GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours, Pro has no 5-hour limit) match the plan notes. FX (x-rates 1.5097 AUD per USD, 3 Dec) moved under 1%, so unchanged. Not added: Gemini 4 Live (voice model, 2 Dec) and Mistral Crash Dynamics (a physics model, 3 Dec). Not verified today: Apple's 512GB Mac Studio price and delivery (store page shows no prices without JavaScript), ChatGPT Pro API credit amounts (not in page text), and the x.ai, DeepSeek and Z.ai news pages (403/404)."
+    },
+    {
+      "date": "2026-12-05",
+      "what": "Added MiniMax M4 (MiniMax, closed for now, 2.74T / 66B active, AA 47 at max, $0.80/$3.10 per million tokens, $0.05 cached, $1.74 per task) and Qwen4 35B A3B (Alibaba, open, Apache 2.0, 35B / 3B active, AA 25 at xhigh, $0.06/$0.36, $0.003 cached, $0.55 per task). GLM-5.4 now scored: AA null -> 42 (max), cost per task $5.08 (prices still null). Headline 2 updated. AUD/USD 1.501 -> 1.519. Three oldest release items (4 Nov: Epoch ECI refit, Kimi K3.1 Pro weights, Tencent Hy4) dropped to keep 40.",
+      "why": "AA's changelog (artificialanalysis.ai/changelog) lists MiniMax-M4 (4 Dec), GLM-5.4 and Qwen4 35B A3B (3 Dec), all on index v5.0.2. MiniMax M4: artificialanalysis.ai/models/minimax-m4 (47, max effort, $1.74 per task, released 3 Dec, labelled proprietary) and minimax.io/blog/m4 (2.74T / 66B active, 1M context, $0.80/$3.10 with $0.05 cached; weights to be open-sourced 'within the next few weeks'); no M4 repo on huggingface.co/MiniMaxAI, so it is closed until the weights appear, and its 47 does not move the open frontier (which also stays at 47 with Kimi K3.1 Pro). GLM-5.4: artificialanalysis.ai/models/glm-5-4 (42, max, $5.08, proprietary). Qwen4 35B A3B: huggingface.co/Qwen/Qwen4-35B-A3B (Apache 2.0, 35B / 3B active plus 20B n-gram embeddings and 2B MTP, 1M native context) and artificialanalysis.ai/models/qwen4-35b-a3b (25 at xhigh, $0.55 per task, Alibaba's API at $0.06/$0.36, 95% cache discount from which the cached price is derived); release date set to 3 Dec from AA's first results, though AA's page says 4 Dec. No frontier, history or forecast change: nothing new beats an envelope and none has a verified desktop run. FX moved more than 1% (x-rates 1.5193 AUD per USD, 4 Dec 20:45 UTC). Unchanged: AA index version (v5.0.2) and all other tracked AA scores; Epoch's ECI file (all values match; still no Ergo, Step 5, Hy4, M4 or December models); METR's TH1.1 results file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing (Pro $20 with Fable on usage credits; Max $100 and Ultra $200 with equal API credit, Fable up to half the weekly limit) and code.claude.com model-config (Opus 5.5 default on every plan from v2.1.280; no Fable default) match the plan notes; learn.chatgpt.com/docs/pricing (Plus $20, GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours) and OpenAI's API-credit guide ($100/$200/$500 for the Pro tiers) match. Not added: Gemini 4 Argon deprecation in AI Studio and a 'DeepSeek V4.1 Flash 1017 Ultra-fast' tier (aggregators only). Not verified today: Apple's 512GB Mac Studio status (reports conflict between shipping and late-January delivery), NVIDIA DGX Station news, and the x.ai and DeepSeek news pages."
     }
   ]
 }
