@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T06:58:00+10:00",
+  "updated_at": "2026-12-06T06:58:00+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -353,7 +353,7 @@
       "price_out": 20.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "Lowest hallucination rate measured (15%). 51 on AA v5.0.2 (was 50 on v5.0.1). Intro pricing ($2/$10) ended 30 Nov 2026; $4/$20 ($0.20 cached) from 1 Dec. AA's cost per task has not yet been recalculated at the new price."
+      "note": "Lowest hallucination rate measured (15%). 51 on AA v5.0.2 (was 50 on v5.0.1). Intro pricing ($2/$10) ended 30 Nov 2026; $4/$20 ($0.20 cached) from 1 Dec. AA's cost per task has not yet been recalculated at the new price. Deprecated: from 15 Dec 2026 Google will route API requests for gemini-4-argon to Gemini 4 Carbon, billed at Carbon's rates (the same $4/$20)."
     },
     {
       "id": "gpt-6-1-sol",
@@ -1541,7 +1541,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-05",
+      "checked": "2026-12-06",
       "other_readings": [
         {
           "source": "METR research note",
@@ -2681,6 +2681,11 @@
       "date": "2026-12-05",
       "what": "Added MiniMax M4 (MiniMax, closed for now, 2.74T / 66B active, AA 47 at max, $0.80/$3.10 per million tokens, $0.05 cached, $1.74 per task) and Qwen4 35B A3B (Alibaba, open, Apache 2.0, 35B / 3B active, AA 25 at xhigh, $0.06/$0.36, $0.003 cached, $0.55 per task). GLM-5.4 now scored: AA null -> 42 (max), cost per task $5.08 (prices still null). Headline 2 updated. AUD/USD 1.501 -> 1.519. Three oldest release items (4 Nov: Epoch ECI refit, Kimi K3.1 Pro weights, Tencent Hy4) dropped to keep 40.",
       "why": "AA's changelog (artificialanalysis.ai/changelog) lists MiniMax-M4 (4 Dec), GLM-5.4 and Qwen4 35B A3B (3 Dec), all on index v5.0.2. MiniMax M4: artificialanalysis.ai/models/minimax-m4 (47, max effort, $1.74 per task, released 3 Dec, labelled proprietary) and minimax.io/blog/m4 (2.74T / 66B active, 1M context, $0.80/$3.10 with $0.05 cached; weights to be open-sourced 'within the next few weeks'); no M4 repo on huggingface.co/MiniMaxAI, so it is closed until the weights appear, and its 47 does not move the open frontier (which also stays at 47 with Kimi K3.1 Pro). GLM-5.4: artificialanalysis.ai/models/glm-5-4 (42, max, $5.08, proprietary). Qwen4 35B A3B: huggingface.co/Qwen/Qwen4-35B-A3B (Apache 2.0, 35B / 3B active plus 20B n-gram embeddings and 2B MTP, 1M native context) and artificialanalysis.ai/models/qwen4-35b-a3b (25 at xhigh, $0.55 per task, Alibaba's API at $0.06/$0.36, 95% cache discount from which the cached price is derived); release date set to 3 Dec from AA's first results, though AA's page says 4 Dec. No frontier, history or forecast change: nothing new beats an envelope and none has a verified desktop run. FX moved more than 1% (x-rates 1.5193 AUD per USD, 4 Dec 20:45 UTC). Unchanged: AA index version (v5.0.2) and all other tracked AA scores; Epoch's ECI file (all values match; still no Ergo, Step 5, Hy4, M4 or December models); METR's TH1.1 results file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing (Pro $20 with Fable on usage credits; Max $100 and Ultra $200 with equal API credit, Fable up to half the weekly limit) and code.claude.com model-config (Opus 5.5 default on every plan from v2.1.280; no Fable default) match the plan notes; learn.chatgpt.com/docs/pricing (Plus $20, GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours) and OpenAI's API-credit guide ($100/$200/$500 for the Pro tiers) match. Not added: Gemini 4 Argon deprecation in AI Studio and a 'DeepSeek V4.1 Flash 1017 Ultra-fast' tier (aggregators only). Not verified today: Apple's 512GB Mac Studio status (reports conflict between shipping and late-January delivery), NVIDIA DGX Station news, and the x.ai and DeepSeek news pages."
+    },
+    {
+      "date": "2026-12-06",
+      "what": "Gemini 4 Argon note: deprecated, with API requests routed to Gemini 4 Carbon from 15 Dec 2026. Status stays current until the switch.",
+      "why": "Google's Gemini API pricing page (aistudio.google.com/docs/pricing) now marks Argon as deprecated and says requests to gemini-4-argon will automatically route to Gemini 4 Carbon from 15 Dec 2026, billed at Carbon's rates. Both models cost $4/$20, so token prices are unchanged. The 5 Dec run had seen this only on aggregator sites. Checked with no change: AA's changelog has nothing after MiniMax M4 on 4 Dec, the index is still v5.0.2, and every tracked score and cost matches. Epoch's ECI file matches, still with nothing released after 20 Nov; its only new post (3 Dec, AI image detection) is not about model capability. METR's TH1.1 file still ends at Claude Mythos Preview, and its only new item is a 1 Dec note on incident investigation with no time horizon. claude.com/pricing, code.claude.com model-config (Opus 5.5 is the default on every plan from v2.1.280; 'fable' = Fable 5.2), Anthropic's, OpenAI's and Google's API prices and learn.chatgpt.com/docs/pricing (Plus $20; GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours; Pro has no 5-hour limit) all match the plan notes. There were no new model posts from Anthropic, OpenAI, Google, Meta or Mistral; the 5 Dec Anthropic/OpenAI cryptography statement is not a release. No MiniMax M4 weights are on Hugging Face yet. FX (x-rates 1.5190 AUD per USD, 5 Dec 20:44 UTC) is unchanged. Not added: Amazon FAR-1 (a robotics model). Not verified today: Apple's 512GB Mac Studio delivery (reports still conflict) and the x.ai and DeepSeek news pages (403/404)."
     }
   ]
 }
