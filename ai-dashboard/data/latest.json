@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T06:58:00+10:00",
+  "updated_at": "2026-12-07T06:58:00+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -1095,6 +1095,25 @@
       "price_cache_read": 0.003,
       "status": "current",
       "note": "Small open MoE (35B total, 3B active, plus 20B of n-gram embeddings and a 2B multi-token-prediction module, 57B stored in BF16) with 1M native context. Scores 25 on AA v5.0.2 at xhigh, the best AA has measured for an open model of 4B–40B parameters: one point above Hy4 flash (24) and level with Muse Spark Open, at about $0.55 per task. Release date from AA's first results (3 Dec); AA's model page says 4 Dec. Alibaba's API prices; cached price from AA's stated 95% cache discount. Small enough by size for a 256GB Mac Studio, but no verified desktop run yet, and 25 is below GLM-5.3-Flash (28). Not on ECI."
+    },
+    {
+      "id": "ling-3-2-flash",
+      "name": "Ling 3.2 Flash",
+      "lab": "InclusionAI",
+      "released": "2026-12-05",
+      "weights": "closed",
+      "license": null,
+      "params_total_b": 560,
+      "params_active_b": 25,
+      "aa_index": 33,
+      "aa_effort": null,
+      "eci": null,
+      "cost_per_task_usd": null,
+      "price_in": null,
+      "price_out": null,
+      "price_cache_read": null,
+      "status": "current",
+      "note": "Reasoning MoE (560B total, 25B active) with text, image and video input and 1M context. Scores 33 on AA v5.0.2, ten points above its open sibling Ling-3.2-air (23) and one above GLM-5.3 (32). Unlike Ling-3.2-air, its weights are not public (AA labels it proprietary; no Hugging Face repo), and there is no public API, so no prices or cost per task. Very verbose (178M output tokens on the index). Size from AA's model page. Not on ECI."
     }
   ],
   "benchmarks": [
@@ -1541,7 +1560,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-06",
+      "checked": "2026-12-07",
       "other_readings": [
         {
           "source": "METR research note",
@@ -1875,6 +1894,13 @@
   ],
   "releases": [
     {
+      "date": "2026-12-05",
+      "kind": "model",
+      "title": "InclusionAI Ling 3.2 Flash",
+      "summary": "560B / 25B active reasoning MoE with text, image and video input and 1M context; AA index 33, ten points above Ling-3.2-air. Closed weights for now and no public API.",
+      "url": "https://artificialanalysis.ai/models/ling-3-2-flash"
+    },
+    {
       "date": "2026-12-03",
       "kind": "model",
       "title": "MiniMax M4",
@@ -2146,13 +2172,6 @@
       "title": "Thinking Machines Inkling 2 Small",
       "summary": "594B / 17B active MoE; AA index 31 at about $1.18 per task, $0.30/$1.00 per million tokens. On Tinker only for now; Apache 2.0 weights promised after safety testing.",
       "url": "https://the-decoder.com/thinking-machines-inkling-2-small-claims-top-spot-among-western-open-weight-models/"
-    },
-    {
-      "date": "2026-11-05",
-      "kind": "benchmark",
-      "title": "METR: AI R&D acceleration at Anthropic",
-      "summary": "METR's independent assessment finds Anthropic's capability index rising 1.9x faster (1.5–2.8x) than a year earlier. No new time horizon.",
-      "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
     }
   ],
   "sources": [
@@ -2686,6 +2705,11 @@
       "date": "2026-12-06",
       "what": "Gemini 4 Argon note: deprecated, with API requests routed to Gemini 4 Carbon from 15 Dec 2026. Status stays current until the switch.",
       "why": "Google's Gemini API pricing page (aistudio.google.com/docs/pricing) now marks Argon as deprecated and says requests to gemini-4-argon will automatically route to Gemini 4 Carbon from 15 Dec 2026, billed at Carbon's rates. Both models cost $4/$20, so token prices are unchanged. The 5 Dec run had seen this only on aggregator sites. Checked with no change: AA's changelog has nothing after MiniMax M4 on 4 Dec, the index is still v5.0.2, and every tracked score and cost matches. Epoch's ECI file matches, still with nothing released after 20 Nov; its only new post (3 Dec, AI image detection) is not about model capability. METR's TH1.1 file still ends at Claude Mythos Preview, and its only new item is a 1 Dec note on incident investigation with no time horizon. claude.com/pricing, code.claude.com model-config (Opus 5.5 is the default on every plan from v2.1.280; 'fable' = Fable 5.2), Anthropic's, OpenAI's and Google's API prices and learn.chatgpt.com/docs/pricing (Plus $20; GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours; Pro has no 5-hour limit) all match the plan notes. There were no new model posts from Anthropic, OpenAI, Google, Meta or Mistral; the 5 Dec Anthropic/OpenAI cryptography statement is not a release. No MiniMax M4 weights are on Hugging Face yet. FX (x-rates 1.5190 AUD per USD, 5 Dec 20:44 UTC) is unchanged. Not added: Amazon FAR-1 (a robotics model). Not verified today: Apple's 512GB Mac Studio delivery (reports still conflict) and the x.ai and DeepSeek news pages (403/404)."
+    },
+    {
+      "date": "2026-12-07",
+      "what": "Added Ling 3.2 Flash (InclusionAI, closed, 560B / 25B active, AA 33, no prices or cost per task). Oldest release item (2026-11-05: METR: AI R&D acceleration at Anthropic) dropped to keep 40.",
+      "why": "AA's changelog (artificialanalysis.ai/changelog) lists Ling 3.2 Flash on 5 Dec with Intelligence Index 33 (v5.0.2); artificialanalysis.ai/models/ling-3-2-flash gives release 5 Dec, 560B / 25B active, 1M context, text/image/video input, 'Proprietary model' with weights not available, no publicly available API and no prices. huggingface.co/inclusionAI's Ling 3.2 collection holds only Ling-3.2-air, so it is listed as closed. It beats no envelope. Checked with no change: AA index still v5.0.2 and every tracked AA score and cost per task matches; Epoch's ECI file matches (still no MiniMax M4, Amazon Ergo or GLM-5.4); METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing and code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra; no Fable default) and learn.chatgpt.com/docs/pricing (Plus $20, GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours; Pro has no 5-hour limit; Ultrafast 6x for GPT-6.2, 8x for GPT-6 Astra) match the plan notes; no MiniMax M4 weights on Hugging Face yet; FX (x-rates 1.5194 AUD per USD, 6 Dec 20:44 UTC) unchanged. Not verified today: the x.ai, Z.ai and DeepSeek news pages (403/404) and hardware news."
     }
   ]
 }
