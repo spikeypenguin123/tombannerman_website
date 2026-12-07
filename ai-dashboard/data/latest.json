@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T06:58:00+10:00",
+  "updated_at": "2026-12-08T06:58:00+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -976,11 +976,11 @@
       "aa_effort": "max",
       "eci": null,
       "cost_per_task_usd": 5.08,
-      "price_in": null,
-      "price_out": null,
+      "price_in": 1.4,
+      "price_out": 4.4,
       "price_cache_read": null,
       "status": "current",
-      "note": "Z.ai's new flagship and its first Loop Transformer: 28 layers of the GLM-5 base run twice, which Z.ai describes as '750B scale' and claims matches 2T–3T-parameter models (no exact count given). Adds image and video input; 1M context. Launched on the GLM Coding Plan, Z.ai Chat and ZCode. Scores 42 on AA v5.0.2 (max effort, scored 3 Dec), ten points above GLM-5.3 (32) and one below Qwen4 Max (43), at about $5.08 per task. Its first API is on Mistral Cloud since 2 Dec (model ID zai-glm-5-4) at $1.40/$4.40 per million tokens ($0.14 cached), which Mistral says matches GLM-5.3's list price; Z.ai has not yet announced its own API or open weights, so it stays listed as closed (AA also labels it proprietary) with prices left null. Not yet on ECI. GLM-5.3 is not marked superseded while 5.4 has no Z.ai API or weights."
+      "note": "Z.ai's new flagship and its first Loop Transformer: 28 layers of the GLM-5 base run twice, which Z.ai describes as '750B scale' and claims matches 2T–3T-parameter models (no exact count given). Adds image and video input; 1M context. Launched on the GLM Coding Plan, Z.ai Chat and ZCode. Scores 42 on AA v5.0.2 at max effort (36 at high, 31 at low), ten points above GLM-5.3 (32) and one below Qwen4 Max (43), at about $5.08 per task. Now on Z.ai's own API (model code glm-5.4; AA added Z.ai results on 7 Dec) at $1.40/$4.40 per million tokens, the same as on Mistral Cloud since 2 Dec ($0.14 cached there); Z.ai's cached price is not stated, so it is left null. Weights not public (AA labels it proprietary; no Hugging Face repo), so it stays listed as closed. Not yet on ECI. GLM-5.3 stays current as Z.ai's best open model."
     },
     {
       "id": "lingsante-3-1-flash",
@@ -1560,7 +1560,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-07",
+      "checked": "2026-12-08",
       "other_readings": [
         {
           "source": "METR research note",
@@ -1894,6 +1894,13 @@
   ],
   "releases": [
     {
+      "date": "2026-12-07",
+      "kind": "pricing",
+      "title": "GLM-5.4 on Z.ai's own API",
+      "summary": "Z.ai now serves its Loop Transformer flagship directly (model code glm-5.4) at $1.40/$4.40 per million tokens, matching Mistral Cloud. AA also scored it at high (36) and low (31) effort; max stays 42. Weights still not public.",
+      "url": "https://artificialanalysis.ai/models/glm-5-4/providers"
+    },
+    {
       "date": "2026-12-05",
       "kind": "model",
       "title": "InclusionAI Ling 3.2 Flash",
@@ -2165,13 +2172,6 @@
       "title": "Sapiens AI Agnes 2.5 Pro Theta",
       "summary": "AA index 24 at about $0.57 per task; $0.10/$0.30 per million tokens. Closed; size not disclosed.",
       "url": "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"
-    },
-    {
-      "date": "2026-11-05",
-      "kind": "model",
-      "title": "Thinking Machines Inkling 2 Small",
-      "summary": "594B / 17B active MoE; AA index 31 at about $1.18 per task, $0.30/$1.00 per million tokens. On Tinker only for now; Apache 2.0 weights promised after safety testing.",
-      "url": "https://the-decoder.com/thinking-machines-inkling-2-small-claims-top-spot-among-western-open-weight-models/"
     }
   ],
   "sources": [
@@ -2710,6 +2710,11 @@
       "date": "2026-12-07",
       "what": "Added Ling 3.2 Flash (InclusionAI, closed, 560B / 25B active, AA 33, no prices or cost per task). Oldest release item (2026-11-05: METR: AI R&D acceleration at Anthropic) dropped to keep 40.",
       "why": "AA's changelog (artificialanalysis.ai/changelog) lists Ling 3.2 Flash on 5 Dec with Intelligence Index 33 (v5.0.2); artificialanalysis.ai/models/ling-3-2-flash gives release 5 Dec, 560B / 25B active, 1M context, text/image/video input, 'Proprietary model' with weights not available, no publicly available API and no prices. huggingface.co/inclusionAI's Ling 3.2 collection holds only Ling-3.2-air, so it is listed as closed. It beats no envelope. Checked with no change: AA index still v5.0.2 and every tracked AA score and cost per task matches; Epoch's ECI file matches (still no MiniMax M4, Amazon Ergo or GLM-5.4); METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing and code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra; no Fable default) and learn.chatgpt.com/docs/pricing (Plus $20, GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours; Pro has no 5-hour limit; Ultrafast 6x for GPT-6.2, 8x for GPT-6 Astra) match the plan notes; no MiniMax M4 weights on Hugging Face yet; FX (x-rates 1.5194 AUD per USD, 6 Dec 20:44 UTC) unchanged. Not verified today: the x.ai, Z.ai and DeepSeek news pages (403/404) and hardware news."
+    },
+    {
+      "date": "2026-12-08",
+      "what": "GLM-5.4 prices set to $1.40/$4.40 per million tokens (cached left null) now that Z.ai serves it on its own API; note updated with AA's high (36) and low (31) effort scores. Release item added; oldest release item (2026-11-05: Thinking Machines Inkling 2 Small) dropped to keep 40.",
+      "why": "AA's changelog (artificialanalysis.ai/changelog) on 7 Dec added GLM-5.4 (High) 36 and (Low) 31 and 'Zai performance results'; artificialanalysis.ai/models/glm-5-4/providers lists Z.ai as the provider at $1.40/$4.40, license proprietary, $5.08 per task at max effort. docs.z.ai/guides/llm/glm-5.4 now gives an API model code (glm-5.4). The same prices were already confirmed on Mistral Cloud (mistral.ai/news/glm-5-4, 2 Dec). Z.ai's cached price is only shown as an 81% discount in a chart, so it is not derived. No GLM-5.4 repo on huggingface.co/zai-org, so it stays closed. Checked with no change: AA index still v5.0.2 and every tracked AA score and cost per task matches; Epoch's ECI file matches; METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing, code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra; no Fable default), Anthropic, OpenAI and Google API prices and learn.chatgpt.com/docs/pricing match; no MiniMax M4 weights yet; FX (x-rates 1.5182 AUD per USD, 7 Dec 20:45 UTC) unchanged. Not verified today: x.ai and DeepSeek news pages (403/404), Apple's 512GB Mac Studio delivery estimate (not visible on the store page)."
     }
   ]
 }
