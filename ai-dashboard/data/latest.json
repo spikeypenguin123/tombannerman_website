@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T06:58:00+10:00",
+  "updated_at": "2026-12-09T06:55:00+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -543,7 +543,26 @@
       "price_out": 0.5,
       "price_cache_read": 0.004,
       "status": "current",
-      "note": "Cheapest model scoring 36 on AA: one point below Claude Haiku 5.5 (37 on v5.0.2) at about a third of its cost per task. Meta's API and Muse Code only; size not disclosed."
+      "note": "Scores 36 on AA, one point below Claude Haiku 5.5 (37 on v5.0.2), at about a third of Haiku's cost per task. Since 8 Dec Meta's Muse Ember 1.1 scores 41 at about $0.08 per task, which is higher and cheaper. Meta has not said whether 1.1 replaces it, so it stays current. Meta's API and Muse Code only; size not disclosed."
+    },
+    {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "lab": "Meta",
+      "released": "2026-12-08",
+      "weights": "closed",
+      "license": null,
+      "params_total_b": null,
+      "params_active_b": null,
+      "aa_index": 41,
+      "aa_effort": "max",
+      "eci": null,
+      "cost_per_task_usd": 0.08,
+      "price_in": 0.07,
+      "price_out": 0.35,
+      "price_cache_read": 0.0021,
+      "status": "current",
+      "note": "Update to Muse Ember (text and image input, 1M context). Scores 41 on AA v5.0.2 at max effort, five points above Muse Ember (36), at about $0.08 per task ($0.0773). That makes it the cheapest model here scoring 30 or more. Token prices are 30% below Muse Ember. Cached price from AA's stated 97% cache discount. Meta's API and Muse Code only. Weights not public and size not disclosed. Not yet on ECI."
     },
     {
       "id": "longcat-2-5",
@@ -1560,7 +1579,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "other_readings": [
         {
           "source": "METR research note",
@@ -1637,7 +1656,7 @@
       ]
     },
     "headline": [
-      "Anthropic's Claude Fable 5.2 (65) leads the Artificial Analysis index, now on version 5.0.2, and Epoch's capabilities index (172.87, ahead of Gemini 4 Neon's 171.58 and GPT-6.2 Astra's 171.38). GPT-6.2 Astra and Google's Gemini 4 Neon share second place on the Artificial Analysis index with 62: Astra at about $4.00 per task, under a sixth of Fable 5.2's $26.54, and Neon at about $6.44. Gemini 4 Carbon (60) and Claude Opus 5.5 (59) follow. For value, GPT-6.2 Sol scores 57 at about $1.01 per task, Gemini 4 Hydrogen 54 at about $3.16 and GPT-6.1 Terra 51 at about $0.96.",
+      "Anthropic's Claude Fable 5.2 (65) leads the Artificial Analysis index, now on version 5.0.2, and Epoch's capabilities index (172.87, ahead of Gemini 4 Neon's 171.58 and GPT-6.2 Astra's 171.38). GPT-6.2 Astra and Google's Gemini 4 Neon share second place on the Artificial Analysis index with 62: Astra at about $4.00 per task, under a sixth of Fable 5.2's $26.54, and Neon at about $6.44. Gemini 4 Carbon (60) and Claude Opus 5.5 (59) follow. For value, GPT-6.2 Sol scores 57 at about $1.01 per task, Gemini 4 Hydrogen 54 at about $3.16 and GPT-6.1 Terra 51 at about $0.96. Meta's new Muse Ember 1.1 scores 41 at about $0.08 per task, the cheapest model here scoring 30 or more.",
       "Kimi K3.1 Pro (47) is the best open model, 18 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. MiniMax's new M4 matches it (47) at under half the cost per task, but its weights are not out yet. Amazon's Ergo (38) is the second-best open model and the best from outside China, ahead of Tencent Hy4 (35), GLM-5.3 and DeepSeek V4.1 Flash 1017 (both 32). Among smaller open models, Alibaba's new Qwen4 35B A3B (25, with only 3B active parameters, at about $0.55 per task) leads Tencent's Hy4 flash (24, at about $0.06 per task) and InclusionAI's Ling-3.2-air (23).",
       "An open model matching Claude Fable 5.2 (65) is expected around Mar 2027 (range Feb 2027 to May 2027); a version that runs on a desktop under AUD 50k about 2 months later. Today the best desktop model is GLM-5.3-Flash (28) on a 256GB Mac Studio."
     ],
@@ -1893,6 +1912,13 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-08",
+      "kind": "model",
+      "title": "Meta Muse Ember 1.1",
+      "summary": "AA index 41 at max effort, five points above Muse Ember, at about $0.08 per task ($0.07/$0.35 per million tokens, 30% below Muse Ember): the cheapest model scoring 30 or more. Closed; Meta's API and Muse Code.",
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1"
+    },
     {
       "date": "2026-12-07",
       "kind": "pricing",
@@ -2165,13 +2191,6 @@
       "title": "Meta Muse Ember",
       "summary": "AA index 36 at about $0.14 per task, matching Claude Haiku 5.5 at a third of the cost; $0.10/$0.50 per million tokens. Closed; Meta's API and Muse Code only.",
       "url": "https://artificialanalysis.ai/articles/meta-s-muse-ember-is-the-cheapest-model-scoring-36-on-the-intelligence-index"
-    },
-    {
-      "date": "2026-11-07",
-      "kind": "model",
-      "title": "Sapiens AI Agnes 2.5 Pro Theta",
-      "summary": "AA index 24 at about $0.57 per task; $0.10/$0.30 per million tokens. Closed; size not disclosed.",
-      "url": "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"
     }
   ],
   "sources": [
@@ -2715,6 +2734,11 @@
       "date": "2026-12-08",
       "what": "GLM-5.4 prices set to $1.40/$4.40 per million tokens (cached left null) now that Z.ai serves it on its own API; note updated with AA's high (36) and low (31) effort scores. Release item added; oldest release item (2026-11-05: Thinking Machines Inkling 2 Small) dropped to keep 40.",
       "why": "AA's changelog (artificialanalysis.ai/changelog) on 7 Dec added GLM-5.4 (High) 36 and (Low) 31 and 'Zai performance results'; artificialanalysis.ai/models/glm-5-4/providers lists Z.ai as the provider at $1.40/$4.40, license proprietary, $5.08 per task at max effort. docs.z.ai/guides/llm/glm-5.4 now gives an API model code (glm-5.4). The same prices were already confirmed on Mistral Cloud (mistral.ai/news/glm-5-4, 2 Dec). Z.ai's cached price is only shown as an 81% discount in a chart, so it is not derived. No GLM-5.4 repo on huggingface.co/zai-org, so it stays closed. Checked with no change: AA index still v5.0.2 and every tracked AA score and cost per task matches; Epoch's ECI file matches; METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing, code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra; no Fable default), Anthropic, OpenAI and Google API prices and learn.chatgpt.com/docs/pricing match; no MiniMax M4 weights yet; FX (x-rates 1.5182 AUD per USD, 7 Dec 20:45 UTC) unchanged. Not verified today: x.ai and DeepSeek news pages (403/404), Apple's 512GB Mac Studio delivery estimate (not visible on the store page)."
+    },
+    {
+      "date": "2026-12-09",
+      "what": "Added Muse Ember 1.1 (Meta, closed, released 8 Dec, AA 41 at max, $0.07/$0.35 per million tokens, $0.0021 cached, $0.08 per task). Muse Ember note and headline 1 updated; Muse Ember stays current. Oldest release item (2026-11-07: Sapiens AI Agnes 2.5 Pro Theta) dropped to keep 40.",
+      "why": "AA's changelog (artificialanalysis.ai/changelog) on 8 Dec added Muse Ember 1.1 (Max) at 41 on index v5.0.2. artificialanalysis.ai/models/muse-ember-1-1 gives release 8 Dec, $0.0773 per task, $0.07/$0.35, a 97% cache discount (from which the cached price is derived), 1M context, text and image input, proprietary weights, size not disclosed, Meta as the only API provider. officechai.com/ai/muse-ember-1-1/ confirms the score, prices (30% below Muse Ember) and availability in Meta's API and Muse Code. No Meta post found, so Muse Ember is not marked superseded. No Hugging Face weights. It beats no envelope (closed, 41 < 65). Checked with no change: AA index still v5.0.2 and every other tracked AA score and cost per task matches the leaderboard; Epoch's ECI file matches and still has nothing released after 20 Nov; METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing (Pro Fable on usage credits; Max and Ultra Fable up to half the weekly limit; $100/$200 API credit) and code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra from v2.1.280; no Fable default) match; OpenAI's API prices (developers.openai.com/api/docs/pricing: GPT-6.2 Astra $8/$40, Sol $2/$10, GPT-6.1 Terra $1/$5) and learn.chatgpt.com/docs/pricing (Plus GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours; Pro has no 5-hour limit) match; no new Anthropic, OpenAI or Google model or price posts (Google's 8 Dec Nano Banana 3 is an image model, not added); no MiniMax M4 weights on huggingface.co/MiniMaxAI yet (only a paper); NVIDIA's 7–8 Dec posts are not about Vera Rubin or DGX Station; FX (x-rates 1.5191 AUD per USD, 8 Dec 20:45 UTC) unchanged. Not verified today: x.ai, DeepSeek, Moonshot, Z.ai and Qwen news pages, Apple's 512GB Mac Studio delivery estimate, and per-tier Codex defaults (not stated on OpenAI's page)."
     }
   ]
 }
