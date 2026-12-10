@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T07:10:00+10:00",
+  "updated_at": "2026-12-11T06:48:13+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -8,8 +8,8 @@
     "url": "https://artificialanalysis.ai/leaderboards/models"
   },
   "fx": {
-    "aud_per_usd": 1.519,
-    "as_of": "2026-12-04",
+    "aud_per_usd": 1.536,
+    "as_of": "2026-12-10",
     "source": "https://www.x-rates.com/calculator/?from=USD&to=AUD&amount=1"
   },
   "models": [
@@ -1598,7 +1598,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "other_readings": [
         {
           "source": "METR research note",
@@ -2763,6 +2763,11 @@
       "date": "2026-12-10",
       "what": "Added Nanbeige4.3-3B (Nanbeige, open, Apache 2.0, 4.17B dense, AA 15, no prices or cost per task). Headline 2 mentions it. Oldest release item (2026-11-09: Meta Muse Ember) dropped to keep 40.",
       "why": "AA's article of 9 Dec (artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters: index 15 on v5.0.2, dense 4.17B parameters with 3B non-embedding, 121k output tokens per task) and model page (artificialanalysis.ai/models/nanbeige4-3-3b: open weights, Apache 2.0, 524K context, no public API). huggingface.co/Nanbeige/Nanbeige4.3-3B confirms Apache 2.0, 512K context and 8.36 GB of BF16 weights uploaded 8 Dec, so the release date is 8 Dec (AA's page says 10 Dec). AA gives no effort level for this reasoning model, so aa_effort is 'reasoning' as for Nanbeige4.3-33B. It beats no envelope (15 < 47 open; no verified desktop run, and below GLM-5.3-Flash's 28). Checked with no change: AA index still v5.0.2 and every tracked score and cost per task on the leaderboard matches; Epoch's ECI file matches and has nothing released after 20 Nov; METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing (Pro $20 with Fable on usage credits; Max $100 and Ultra $200 with equal API credit and Fable up to half the weekly limit; Ultra no 5-hour limit for verified accounts) and code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra from v2.1.280; no Fable default) match; learn.chatgpt.com/docs/pricing (Plus $20, GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours; Pro has no 5-hour limit; Ultrafast 6x) matches; no new model or price posts from Anthropic, OpenAI (no GPT-6.3) or Google (8 Dec Nano Banana 3 is an image model; 9 Dec Gemini agent post is a product rollout); no MiniMax M4 weights on Hugging Face yet; FX (x-rates 1.5197 AUD per USD, 9 Dec 20:44 UTC) unchanged. Not added: rumoured Grok 4.8 (aggregators only). Not verified today: x.ai news (403), ChatGPT Pro API credit amounts (not on the pricing page), DeepSeek, Moonshot, Z.ai and Qwen news pages, and hardware news."
+    },
+    {
+      "date": "2026-12-11",
+      "what": "AUD/USD 1.519 -> 1.536. No model, price, plan, history or forecast change.",
+      "why": "FX moved more than 1% (x-rates 1.536492 AUD per USD, 10 Dec 20:41 UTC; +1.15% on the stored 1.519). Checked with no change: AA index still v5.0.2 and every tracked score and cost per task on the leaderboard matches; AA's only new items are Nanbeige4.3-3B (already added) and AA-CalendarBench v0.1 (10 Dec, a separate benchmark, not part of the index). Epoch's ECI file matches and still has nothing released after 20 Nov (no MiniMax M4, Ergo, Muse Ember 1.1, Step 5, GLM-5.4 or Hy4). METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov. claude.com/pricing (Pro $20 with Fable on usage credits; Max $100 and Ultra $200 with equal API credit and Fable up to half the weekly limit; Ultra no 5-hour limit for verified accounts), code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra from v2.1.280; no Fable default) and Anthropic's API prices match. learn.chatgpt.com/docs/pricing (Plus $20; GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours; Pro has no 5-hour limit; Ultrafast included usage 6x for GPT-6.2, 8x for GPT-6 Astra; GPT-6.2 credit prices $8/$40 and $2/$10) matches. No new model or price posts from Anthropic, OpenAI, Meta or Mistral; no MiniMax M4 weights on huggingface.co/MiniMaxAI yet; no new Moonshot or Xiaomi weights; NVIDIA has no Vera Rubin or DGX Station news. Not added: Google's Gemini Transcribe 1 and Transcribe Live 1 (speech models, 10 Dec) and Xiaomi's looped-MoE research paper (arXiv 2612.13385; no weights). Not verified today: x.ai news (403), DeepSeek and Z.ai news pages (404), Qwen's new blog (qwen.ai), Apple's 512GB Mac Studio delivery estimate (store page shows no prices without JavaScript), and ChatGPT Pro API credit amounts."
     }
   ]
 }
