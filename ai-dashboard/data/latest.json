@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T06:48:13+10:00",
+  "updated_at": "2026-12-12T06:45:00+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -30,7 +30,26 @@
       "price_out": 40.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "#1 on AA index v5.0.2 (65), three points ahead of GPT-6.2 Astra and Gemini 4 Neon (both 62), but the most expensive model AA has run ($26.54 per task; very verbose). #1 on ECI (172.87), ahead of Gemini 4 Neon (171.58) and GPT-6.2 Astra (171.38). Cheaper than Fable 5.1. Mythos 5.2 is the same model without cyber and biology safeguards, for verified organisations only."
+      "note": "#1 on AA index v5.0.2 (65), one point ahead of GPT-6.3 Astra (64) and three ahead of Gemini 4 Neon (62), but the most expensive model AA has run ($26.54 per task; very verbose), about four times GPT-6.3 Astra's $6.13. #1 on ECI (172.87), ahead of Gemini 4 Neon (171.58) and GPT-6.2 Astra (171.38); GPT-6.3 Astra is not yet on ECI. Cheaper than Fable 5.1. Mythos 5.2 is the same model without cyber and biology safeguards, for verified organisations only."
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "released": "2026-12-11",
+      "weights": "closed",
+      "license": null,
+      "params_total_b": null,
+      "params_active_b": null,
+      "aa_index": 64,
+      "aa_effort": "max",
+      "eci": null,
+      "cost_per_task_usd": 6.13,
+      "price_in": 8.0,
+      "price_out": 40.0,
+      "price_cache_read": 0.4,
+      "status": "current",
+      "note": "#2 on AA index v5.0.2 (64 at max), one point behind Claude Fable 5.2 (65) and two above Gemini 4 Neon (62), at about $6.13 per task, about a quarter of Fable 5.2's $26.54 (about 6x fewer output tokens). A new persistent mode scores 63 at about three times the cost of max. Same token prices as GPT-6.2 Astra ($8/$40, $0.40 cached; $16/$60 above 272K input tokens). Adds audio and video input. Hallucination rate 64% on AA-Omniscience. In ChatGPT, Codex and the API, with 3x GPT-6.2 Astra's usage on Plus, Pro and Business. Size not disclosed. Not yet on ECI."
     },
     {
       "id": "gpt-6-2-astra",
@@ -48,8 +67,8 @@
       "price_in": 8.0,
       "price_out": 40.0,
       "price_cache_read": 0.4,
-      "status": "current",
-      "note": "Joint #2 on AA index v5.0.2 (62, level with Gemini 4 Neon), three points behind Claude Fable 5.2 (65), at about $4.00 per task, under a sixth of Fable 5.2's cost. #3 on ECI (171.38, down from a pre-launch 174.17), just behind Gemini 4 Neon (171.58) and behind Fable 5.2 (172.87). Token prices 20% below GPT-6 Astra. Hallucination rate 59% on AA-Omniscience. In ChatGPT Work, Codex and the API."
+      "status": "superseded",
+      "note": "Superseded on 11 Dec by GPT-6.3 Astra (64 at about $6.13 per task, same token prices); AA now lists it as deprecated. Scored 62 on AA v5.0.2 at about $4.00 per task. #3 on ECI (171.38, down from a pre-launch 174.17), just behind Gemini 4 Neon (171.58) and behind Fable 5.2 (172.87). Token prices 20% below GPT-6 Astra. Hallucination rate 59% on AA-Omniscience."
     },
     {
       "id": "gemini-4-neon",
@@ -68,7 +87,7 @@
       "price_out": 15.0,
       "price_cache_read": 0.15,
       "status": "current",
-      "note": "Joint #2 on AA index v5.0.2 (62 at xhigh, up from 61 on v5.0.1), level with GPT-6.2 Astra and two points above Gemini 4 Carbon, at about $6.44 per task, about 17% less than Carbon. Sits between Carbon and Hydrogen in the Gemini 4 family; Carbon is not retired. Flat pricing with no intro discount; not on the free tier. In the Gemini API, Gemini Enterprise, Antigravity and the Gemini app (Pro and Ultra). #2 on ECI (171.58), behind Claude Fable 5.2 (172.87) and just ahead of GPT-6.2 Astra (171.38). Size not disclosed."
+      "note": "#3 on AA index v5.0.2 (62 at xhigh, up from 61 on v5.0.1), behind Claude Fable 5.2 (65) and GPT-6.3 Astra (64) and two points above Gemini 4 Carbon, at about $6.44 per task, about 17% less than Carbon. Sits between Carbon and Hydrogen in the Gemini 4 family; Carbon is not retired. Flat pricing with no intro discount; not on the free tier. In the Gemini API, Gemini Enterprise, Antigravity and the Gemini app (Pro and Ultra). #2 on ECI (171.58), behind Claude Fable 5.2 (172.87) and just ahead of GPT-6.2 Astra (171.38). Size not disclosed."
     },
     {
       "id": "gemini-4-carbon",
@@ -87,7 +106,7 @@
       "price_out": 20.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "#4 on AA index v5.0.2 (60), behind Claude Fable 5.2 (65), GPT-6.2 Astra and the cheaper Gemini 4 Neon (both 62); was #1 from 28 Oct to 9 Nov. Generally available since 10 Nov (API, Gemini app, Antigravity) after two weeks with selected cyber defenders. Intro pricing ($2/$10) ended 30 Nov 2026; $4/$20 ($0.20 cached) from 1 Dec, now dearer per token than Neon ($3/$15). AA's cost per task has not yet been recalculated at the new price. #4 on ECI (168.89), just ahead of GPT-6 Astra (168.87) and behind Claude Fable 5.2, Gemini 4 Neon and GPT-6.2 Astra."
+      "note": "#4 on AA index v5.0.2 (60), behind Claude Fable 5.2 (65), GPT-6.3 Astra (64) and the cheaper Gemini 4 Neon (62); was #1 from 28 Oct to 9 Nov. Generally available since 10 Nov (API, Gemini app, Antigravity) after two weeks with selected cyber defenders. Intro pricing ($2/$10) ended 30 Nov 2026; $4/$20 ($0.20 cached) from 1 Dec, now dearer per token than Neon ($3/$15). AA's cost per task has not yet been recalculated at the new price. #4 on ECI (168.89), just ahead of GPT-6 Astra (168.87) and behind Claude Fable 5.2, Gemini 4 Neon and GPT-6.2 Astra."
     },
     {
       "id": "claude-opus-5-5",
@@ -106,7 +125,7 @@
       "price_out": 20.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "#5 on AA index v5.0.2, behind Claude Fable 5.2 (65), GPT-6.2 Astra and Gemini 4 Neon (both 62) and Gemini 4 Carbon (60); #7 on ECI (168.27), behind Fable 5.2, Gemini 4 Neon, GPT-6.2 Astra, Gemini 4 Carbon, GPT-6 Astra and GPT-6.1 Sol (168.29). 20% cheaper than Opus 5."
+      "note": "#5 on AA index v5.0.2, behind Claude Fable 5.2 (65), GPT-6.3 Astra (64), Gemini 4 Neon (62) and Gemini 4 Carbon (60); #7 on ECI (168.27), behind Fable 5.2, Gemini 4 Neon, GPT-6.2 Astra, Gemini 4 Carbon, GPT-6 Astra and GPT-6.1 Sol (168.29). 20% cheaper than Opus 5."
     },
     {
       "id": "gpt-6-2-sol",
@@ -1335,6 +1354,11 @@
           "model": "GPT-6.2 Astra",
           "value": 59,
           "vendor_reported": false
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "value": 64,
+          "vendor_reported": false
         }
       ]
     }
@@ -1598,7 +1622,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-11",
+      "checked": "2026-12-12",
       "other_readings": [
         {
           "source": "METR research note",
@@ -1675,8 +1699,8 @@
       ]
     },
     "headline": [
-      "Anthropic's Claude Fable 5.2 (65) leads the Artificial Analysis index, now on version 5.0.2, and Epoch's capabilities index (172.87, ahead of Gemini 4 Neon's 171.58 and GPT-6.2 Astra's 171.38). GPT-6.2 Astra and Google's Gemini 4 Neon share second place on the Artificial Analysis index with 62: Astra at about $4.00 per task, under a sixth of Fable 5.2's $26.54, and Neon at about $6.44. Gemini 4 Carbon (60) and Claude Opus 5.5 (59) follow. For value, GPT-6.2 Sol scores 57 at about $1.01 per task, Gemini 4 Hydrogen 54 at about $3.16 and GPT-6.1 Terra 51 at about $0.96. Meta's new Muse Ember 1.1 scores 41 at about $0.08 per task, the cheapest model here scoring 30 or more.",
-      "Kimi K3.1 Pro (47) is the best open model, 18 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. MiniMax's new M4 matches it (47) at under half the cost per task, but its weights are not out yet. Amazon's Ergo (38) is the second-best open model and the best from outside China, ahead of Tencent Hy4 (35), GLM-5.3 and DeepSeek V4.1 Flash 1017 (both 32). Among smaller open models, Alibaba's new Qwen4 35B A3B (25, with only 3B active parameters, at about $0.55 per task) leads Tencent's Hy4 flash (24, at about $0.06 per task) and InclusionAI's Ling-3.2-air (23); the new Nanbeige4.3-3B (15) is the best open model under 20B parameters.",
+      "Anthropic's Claude Fable 5.2 (65) leads the Artificial Analysis index, now on version 5.0.2, and Epoch's capabilities index (172.87). OpenAI's new GPT-6.3 Astra, released on 11 December, is one point behind at 64 for about $6.13 per task, about a quarter of Fable 5.2's $26.54. Google's Gemini 4 Neon (62, about $6.44), Gemini 4 Carbon (60) and Claude Opus 5.5 (59) follow. For value, GPT-6.2 Sol scores 57 at about $1.01 per task, Gemini 4 Hydrogen 54 at about $3.16 and GPT-6.1 Terra 51 at about $0.96. Meta's Muse Ember 1.1 scores 41 at about $0.08 per task, the cheapest model here scoring 30 or more.",
+      "Kimi K3.1 Pro (47) is the best open model, 18 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. MiniMax's new M4 matches it (47) at under half the cost per task, but its weights are not out yet. Amazon's Ergo (38) is the second-best open model and the best from outside China, ahead of Tencent Hy4 (35), GLM-5.3 and DeepSeek V4.1 Flash 1017 (both 32). Among smaller open models, Alibaba's Qwen4 35B A3B (25, with only 3B active parameters, at about $0.55 per task) leads Tencent's Hy4 flash (24, at about $0.06 per task) and InclusionAI's Ling-3.2-air (23); Nanbeige4.3-3B (15) is the best open model under 20B parameters.",
       "An open model matching Claude Fable 5.2 (65) is expected around Mar 2027 (range Feb 2027 to May 2027); a version that runs on a desktop under AUD 50k about 2 months later. Today the best desktop model is GLM-5.3-Flash (28) on a 256GB Mac Studio."
     ],
     "founder": {
@@ -1831,7 +1855,7 @@
       ],
       "default_model": "gpt-6-2-sol",
       "confidence": "low",
-      "note": "OpenAI's estimates per 5-hour window (not fixed limits): GPT-6.2 Sol 17 to 180 messages, GPT-6.2 Astra 6 to 50 (GPT-6.1 Sol 15 to 160, GPT-6 Astra 5 to 45). Weekly caps unpublished. New chats start on GPT-6.2 Sol; OpenAI names no per-plan Codex default."
+      "note": "OpenAI's estimates per 5-hour window (not fixed limits): GPT-6.2 Sol 17 to 180 messages, GPT-6.3 Astra 18 to 150 (3x GPT-6.2 Astra's 6 to 50 since 11 Dec), GPT-6.1 Terra 35 to 285. Weekly caps unpublished. New chats start on GPT-6.2 Sol; OpenAI names no per-plan Codex default."
     },
     {
       "id": "chatgpt-pro-100",
@@ -1883,9 +1907,9 @@
         150,
         350
       ],
-      "default_model": "gpt-6-2-astra",
+      "default_model": "gpt-6-3-astra",
       "confidence": "very low",
-      "note": "Highest allowance; includes Ultrafast mode for GPT-6.2 Astra and Sol (6x the standard rate; GPT-6 Astra 8x). No published usage numbers, and OpenAI names no per-plan default model: GPT-6.2 Astra is its pick for demanding work. Work and Codex allowance doubled on 29 Oct 2026 (estimates here not yet revised). Since 28 Oct also includes $500/month API credit (API only; not Codex)."
+      "note": "Highest allowance; includes Ultrafast mode for GPT-6.2 Astra and Sol (6x the standard rate; GPT-6 Astra 8x). No published usage numbers, and OpenAI names no per-plan default model: GPT-6.3 Astra (since 11 Dec, with 3x GPT-6.2 Astra's usage) is its pick for demanding work. Work and Codex allowance doubled on 29 Oct 2026 (estimates here not yet revised). Since 28 Oct also includes $500/month API credit (API only; not Codex)."
     }
   ],
   "hardware": [
@@ -1931,6 +1955,13 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-11",
+      "kind": "model",
+      "title": "OpenAI GPT-6.3 Astra",
+      "summary": "New #2 on the AA index (64 at max), one point behind Claude Fable 5.2, at about $6.13 per task, about a quarter of Fable 5.2's cost. Same prices as GPT-6.2 Astra ($8/$40 per million tokens), adds audio and video input and a persistent mode, and 3x the Astra usage on ChatGPT Plus, Pro and Business. Closed.",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
     {
       "date": "2026-12-08",
       "kind": "model",
@@ -2203,13 +2234,6 @@
       "title": "Epoch ECI adds Claude Fable 5.2 and Kimi K3.1 Pro",
       "summary": "Fable 5.2 enters at 174.24, five points above GPT-6 Astra (169.16); Kimi K3.1 Pro (162.02) is now the best open model on ECI.",
       "url": "https://epoch.ai/data/eci_scores.csv"
-    },
-    {
-      "date": "2026-11-09",
-      "kind": "model",
-      "title": "Anthropic Claude Fable 5.2 and Mythos 5.2",
-      "summary": "New #1 on the AA index (65), five points above Gemini 4 Carbon, at about $26.54 per task; $8/$40 per million tokens, cheaper than Fable 5.1. Mythos 5.2 (no cyber and biology safeguards) for verified organisations only.",
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
     }
   ],
   "sources": [
@@ -2536,6 +2560,14 @@
     {
       "title": "Hugging Face: ERNIE 5.5 Flash Preview weights and licence",
       "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+    },
+    {
+      "title": "OpenAI: Introducing GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "title": "Artificial Analysis: GPT-6.3 Astra is 1 point behind Claude Fable 5.2",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
     }
   ],
   "changelog": [
@@ -2768,6 +2800,11 @@
       "date": "2026-12-11",
       "what": "AUD/USD 1.519 -> 1.536. No model, price, plan, history or forecast change.",
       "why": "FX moved more than 1% (x-rates 1.536492 AUD per USD, 10 Dec 20:41 UTC; +1.15% on the stored 1.519). Checked with no change: AA index still v5.0.2 and every tracked score and cost per task on the leaderboard matches; AA's only new items are Nanbeige4.3-3B (already added) and AA-CalendarBench v0.1 (10 Dec, a separate benchmark, not part of the index). Epoch's ECI file matches and still has nothing released after 20 Nov (no MiniMax M4, Ergo, Muse Ember 1.1, Step 5, GLM-5.4 or Hy4). METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov. claude.com/pricing (Pro $20 with Fable on usage credits; Max $100 and Ultra $200 with equal API credit and Fable up to half the weekly limit; Ultra no 5-hour limit for verified accounts), code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra from v2.1.280; no Fable default) and Anthropic's API prices match. learn.chatgpt.com/docs/pricing (Plus $20; GPT-6.2 Sol 17-180 and Astra 6-50 per 5 hours; Pro has no 5-hour limit; Ultrafast included usage 6x for GPT-6.2, 8x for GPT-6 Astra; GPT-6.2 credit prices $8/$40 and $2/$10) matches. No new model or price posts from Anthropic, OpenAI, Meta or Mistral; no MiniMax M4 weights on huggingface.co/MiniMaxAI yet; no new Moonshot or Xiaomi weights; NVIDIA has no Vera Rubin or DGX Station news. Not added: Google's Gemini Transcribe 1 and Transcribe Live 1 (speech models, 10 Dec) and Xiaomi's looped-MoE research paper (arXiv 2612.13385; no weights). Not verified today: x.ai news (403), DeepSeek and Z.ai news pages (404), Qwen's new blog (qwen.ai), Apple's 512GB Mac Studio delivery estimate (store page shows no prices without JavaScript), and ChatGPT Pro API credit amounts."
+    },
+    {
+      "date": "2026-12-12",
+      "what": "Added GPT-6.3 Astra (OpenAI, closed, released 11 Dec, AA 64 at max, $8/$40 per million tokens, $0.40 cached, $6.13 per task; 64% AA-Omniscience hallucination rate). GPT-6.2 Astra marked superseded. Notes for Claude Fable 5.2, Gemini 4 Neon, Gemini 4 Carbon and Claude Opus 5.5 re-ranked; headlines 1 and 2 rewritten. ChatGPT Plus note: GPT-6.3 Astra 18-150 messages per 5 hours. ChatGPT Pro 500 default_model gpt-6-2-astra -> gpt-6-3-astra. Oldest release item (2026-11-09: Anthropic Claude Fable 5.2 and Mythos 5.2) dropped to keep 40.",
+      "why": "openai.com/index/introducing-gpt-6-3-astra/ (11 Dec): same prices as GPT-6.2 Astra ($8 input, $0.40 cached, $40 output), audio and video input, persistent mode, 3x GPT-6.2 Astra's usage for Plus, Pro and Business; vendor table puts it at 64.0 on AA v5.0.2. AA's changelog (11 Dec), article artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence (64 at max, $6.13 per task, 64% hallucination rate, $16/$60 above 272K input tokens) and model page (released 11 Dec, proprietary, 1M context, size not disclosed) confirm. artificialanalysis.ai/models/gpt-6-2-astra now says 'This model is deprecated' and points to GPT-6.3 Astra. learn.chatgpt.com/docs/pricing lists Plus at GPT-6.3 Astra 18-150 local messages per 5 hours, consistent with OpenAI's 3x. It beats no envelope (64 < 65). Checked with no change: AA index still v5.0.2 and every other tracked score and cost per task matches the leaderboard; Epoch's ECI file matches and still has nothing released after 20 Nov; METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing, code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra from v2.1.280; no Fable default) and Anthropic's API prices match; OpenAI API prices for GPT-6.2 Sol and GPT-6.1 Terra and Google's Gemini 4 prices match (Argon still leaves AI Studio on 15 Dec); no MiniMax M4 weights on huggingface.co/MiniMaxAI yet; NVIDIA has no Vera Rubin or DGX Station news; FX (x-rates 1.5328 AUD per USD, 11 Dec 20:45 UTC) within 1%, unchanged. Not added: Reflection's Beam 2.0 pre-RL checkpoint (AA 31; evaluated only, no API or weights), Upstage Solar Mini 4.5 (AA 24), Google's Gemini Transcribe models and Anthropic's 10 Dec risk-report update (not models). Not verified today: x.ai (403), DeepSeek and Z.ai news (404), Qwen's new blog, Apple's 512GB Mac Studio delivery estimate, ChatGPT Pro tier prices (not rendered without JavaScript)."
     }
   ]
 }
