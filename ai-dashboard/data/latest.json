@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:00:00+10:00",
+  "updated_at": "2026-12-19T06:54:20+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
-    "version": "v5.0.2",
+    "version": "v5.1",
     "url": "https://artificialanalysis.ai/leaderboards/models"
   },
   "fx": {
@@ -22,15 +22,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 65,
+      "aa_index": 62,
       "aa_effort": "max",
-      "eci": 172.06,
-      "cost_per_task_usd": 26.54,
+      "eci": 172.51,
+      "cost_per_task_usd": 32.63,
       "price_in": 8.0,
       "price_out": 40.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "#1 on AA index v5.0.2 (65), one point ahead of GPT-6.3 Astra (64) and three ahead of Gemini 4 Neon (62), but the most expensive model AA has run ($26.54 per task; very verbose), about four times GPT-6.3 Astra's $6.13. #2 on ECI (172.06), behind GPT-6.3 Astra (175.08) and ahead of GPT-6.2 Astra (170.54) and Gemini 4 Neon (170.48). Cheaper than Fable 5.1. Mythos 5.2 is the same model without cyber and biology safeguards, for verified organisations only."
+      "note": "#1 on AA index v5.1 (62), one point ahead of GPT-6.3 Astra (61) and three ahead of Gemini 4 Neon (59), but the most expensive model AA has run ($32.63 per task; very verbose), about four times GPT-6.3 Astra's $8.06. #2 on ECI (172.51), behind GPT-6.3 Astra (174.7) and ahead of GPT-6.2 Astra (170.9) and Gemini 4 Neon (170.46). Cheaper than Fable 5.1. Mythos 5.2 is the same model without cyber and biology safeguards, for verified organisations only."
     },
     {
       "id": "gpt-6-3-astra",
@@ -41,15 +41,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 64,
+      "aa_index": 61,
       "aa_effort": "max",
-      "eci": 175.08,
-      "cost_per_task_usd": 6.13,
+      "eci": 174.7,
+      "cost_per_task_usd": 8.06,
       "price_in": 8.0,
       "price_out": 40.0,
       "price_cache_read": 0.4,
       "status": "current",
-      "note": "#2 on AA index v5.0.2 (64 at max), one point behind Claude Fable 5.2 (65) and two above Gemini 4 Neon (62), at about $6.13 per task, about a quarter of Fable 5.2's $26.54 (about 6x fewer output tokens). A new persistent mode scores 63 at about three times the cost of max. Same token prices as GPT-6.2 Astra ($8/$40, $0.40 cached; $16/$60 above 272K input tokens). Adds audio and video input. Hallucination rate 64% on AA-Omniscience. In ChatGPT, Codex and the API, with 3x GPT-6.2 Astra's usage on Plus, Pro and Business. Size not disclosed. #1 on ECI (175.08), about three points ahead of Claude Fable 5.2 (172.06)."
+      "note": "#2 on AA index v5.1 (61 at max), one point behind Claude Fable 5.2 (62) and two above Gemini 4 Neon (59), at about $8.06 per task, about a quarter of Fable 5.2's $32.63; at medium effort both score 54. On v5.0.2 a persistent mode scored 63 at about three times the cost of max. Same token prices as GPT-6.2 Astra ($8/$40, $0.40 cached; $16/$60 above 272K input tokens). Adds audio and video input. Hallucination rate 64% on AA-Omniscience. In ChatGPT, Codex and the API, with 3x GPT-6.2 Astra's usage on Plus, Pro and Business. Size not disclosed. #1 on ECI (174.7), about two points ahead of Claude Fable 5.2 (172.51)."
     },
     {
       "id": "gpt-6-2-astra",
@@ -60,15 +60,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 62,
-      "aa_effort": "max",
-      "eci": 170.54,
-      "cost_per_task_usd": 4.0,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 170.9,
+      "cost_per_task_usd": null,
       "price_in": 8.0,
       "price_out": 40.0,
       "price_cache_read": 0.4,
       "status": "superseded",
-      "note": "Superseded on 11 Dec by GPT-6.3 Astra (64 at about $6.13 per task, same token prices); AA now lists it as deprecated. Scored 62 on AA v5.0.2 at about $4.00 per task. #3 on ECI (170.54, down from a pre-launch 174.17), just ahead of Gemini 4 Neon (170.48) and behind GPT-6.3 Astra (175.08) and Fable 5.2 (172.06). Token prices 20% below GPT-6 Astra. Hallucination rate 59% on AA-Omniscience."
+      "note": "Superseded on 11 Dec by GPT-6.3 Astra (61 on AA v5.1 at about $8.06 per task, same token prices); AA lists it as deprecated and has not scored it on v5.1 (it was 62 on v5.0.2 at about $4.00 per task). #3 on ECI (170.9), just ahead of Gemini 4 Neon (170.46) and behind GPT-6.3 Astra (174.7) and Fable 5.2 (172.51). Token prices 20% below GPT-6 Astra. Hallucination rate 59% on AA-Omniscience."
     },
     {
       "id": "gemini-4-neon",
@@ -79,15 +79,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 62,
+      "aa_index": 59,
       "aa_effort": "xhigh",
-      "eci": 170.48,
-      "cost_per_task_usd": 6.44,
+      "eci": 170.46,
+      "cost_per_task_usd": 7.52,
       "price_in": 3.0,
       "price_out": 15.0,
       "price_cache_read": 0.15,
       "status": "current",
-      "note": "#3 on AA index v5.0.2 (62 at xhigh, up from 61 on v5.0.1), behind Claude Fable 5.2 (65) and GPT-6.3 Astra (64) and two points above Gemini 4 Carbon, at about $6.44 per task, about 17% less than Carbon. Sits between Carbon and Hydrogen in the Gemini 4 family; Carbon is not retired. Flat pricing with no intro discount; not on the free tier. In the Gemini API, Gemini Enterprise, Antigravity and the Gemini app (Pro and Ultra). #4 on ECI (170.48), behind GPT-6.3 Astra (175.08) and Claude Fable 5.2 (172.06) and just behind GPT-6.2 Astra (170.54). Size not disclosed."
+      "note": "#3 on AA index v5.1 (59 at xhigh), behind Claude Fable 5.2 (62) and GPT-6.3 Astra (61) and four points above Gemini 4 Carbon, Gemini Helium and Claude Opus 5.5 (all 55), at about $7.52 per task, about 15% less than Carbon. Sits between Carbon and Hydrogen in the Gemini 4 family; Carbon is not retired. Flat pricing with no intro discount; not on the free tier. In the Gemini API, Gemini Enterprise, Antigravity and the Gemini app (Pro and Ultra). #4 on ECI (170.46), behind GPT-6.3 Astra (174.7), Claude Fable 5.2 (172.51) and GPT-6.2 Astra (170.9). Size not disclosed."
     },
     {
       "id": "gemini-4-carbon",
@@ -98,15 +98,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 60,
+      "aa_index": 55,
       "aa_effort": "high",
-      "eci": 168.64,
-      "cost_per_task_usd": 7.76,
+      "eci": 169.05,
+      "cost_per_task_usd": 8.8,
       "price_in": 4.0,
       "price_out": 20.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "#4 on AA index v5.0.2 (60), behind Claude Fable 5.2 (65), GPT-6.3 Astra (64) and the cheaper Gemini 4 Neon (62); was #1 from 28 Oct to 9 Nov. Generally available since 10 Nov (API, Gemini app, Antigravity) after two weeks with selected cyber defenders. Intro pricing ($2/$10) ended 30 Nov 2026; $4/$20 ($0.20 cached) from 1 Dec, now dearer per token than Neon ($3/$15). AA's cost per task has not yet been recalculated at the new price. #6 on ECI (168.64), just behind GPT-6 Astra (168.71) and behind GPT-6.3 Astra, Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon."
+      "note": "Joint #4 on AA index v5.1 (55 at high, down from 60 on v5.0.2), level with Claude Opus 5.5 and Gemini Helium, behind Claude Fable 5.2 (62), GPT-6.3 Astra (61) and the cheaper Gemini 4 Neon (59); was #1 from 28 Oct to 9 Nov. Generally available since 10 Nov (API, Gemini app, Antigravity) after two weeks with selected cyber defenders. Intro pricing ($2/$10) ended 30 Nov 2026; $4/$20 ($0.20 cached) from 1 Dec, dearer per token than Neon ($3/$15); about $8.80 per task on v5.1. Since 15 Dec it also serves requests sent to the retired Gemini 4 Argon. #6 on ECI (169.05), just behind GPT-6 Astra (169.14)."
     },
     {
       "id": "claude-opus-5-5",
@@ -117,15 +117,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 59,
+      "aa_index": 55,
       "aa_effort": "max",
-      "eci": 167.79,
-      "cost_per_task_usd": 10.04,
+      "eci": 168.18,
+      "cost_per_task_usd": 12.22,
       "price_in": 4.0,
       "price_out": 20.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "#5 on AA index v5.0.2, behind Claude Fable 5.2 (65), GPT-6.3 Astra (64), Gemini 4 Neon (62) and Gemini 4 Carbon (60); #9 on ECI (167.79), behind GPT-6.3 Astra, Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon, GPT-6 Astra, Gemini 4 Carbon, GPT-6.2 Sol (168.18) and GPT-6.1 Sol (167.9). 20% cheaper than Opus 5."
+      "note": "Joint #4 on AA index v5.1 (55), level with Gemini 4 Carbon and Gemini Helium, behind Claude Fable 5.2 (62), GPT-6.3 Astra (61) and Gemini 4 Neon (59), at about $12.22 per task. #9 on ECI (168.18), behind GPT-6.3 Astra, Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon, GPT-6 Astra, Gemini 4 Carbon, GPT-6.2 Sol (168.53) and GPT-6.1 Sol (168.29). 20% cheaper than Opus 5."
     },
     {
       "id": "gpt-6-2-sol",
@@ -136,15 +136,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 57,
+      "aa_index": 54,
       "aa_effort": "max",
-      "eci": 168.18,
-      "cost_per_task_usd": 1.01,
+      "eci": 168.53,
+      "cost_per_task_usd": 1.14,
       "price_in": 2.0,
       "price_out": 10.0,
       "price_cache_read": 0.1,
       "status": "current",
-      "note": "57 on AA v5.0.2, two points above GPT-6.1 Sol and level with GPT-6 Astra, at about $1.01 per task; token prices unchanged from GPT-6.1 Sol. On AA's Coding Agent Index it is 3 points below GPT-6.1 Sol. 168.18 on ECI, just above GPT-6.1 Sol (167.9) and Claude Opus 5.5 (167.79)."
+      "note": "54 on AA v5.1 at about $1.14 per task, the cheapest model here scoring 50 or more; token prices unchanged from GPT-6.1 Sol. On AA's Coding Agent Index it is 3 points below GPT-6.1 Sol. 168.53 on ECI, just above GPT-6.1 Sol (168.29) and Claude Opus 5.5 (168.18)."
     },
     {
       "id": "claude-sonnet-5-5",
@@ -155,15 +155,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 55,
+      "aa_index": 52,
       "aa_effort": "max",
-      "eci": 165.74,
-      "cost_per_task_usd": 10.02,
+      "eci": 166.01,
+      "cost_per_task_usd": 12.25,
       "price_in": 2.0,
       "price_out": 10.0,
       "price_cache_read": 0.1,
       "status": "current",
-      "note": "Mid-tier price; leads Terminal-Bench 4.0."
+      "note": "Mid-tier price; leads Terminal-Bench 4.0. 52 on AA v5.1 at about $12.25 per task."
     },
     {
       "id": "gemini-4-hydrogen",
@@ -174,15 +174,34 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 54,
+      "aa_index": 50,
       "aa_effort": "xhigh",
-      "eci": 165.58,
-      "cost_per_task_usd": 3.16,
+      "eci": 165.85,
+      "cost_per_task_usd": 3.61,
+      "price_in": 1.5,
+      "price_out": 7.5,
+      "price_cache_read": 0.075,
+      "status": "superseded",
+      "note": "Superseded on 18 Dec by Gemini Helium (55 against 50 on AA v5.1 at xhigh), which Google says succeeds it at the same prices; Google has set no shutdown date and Hydrogen is still in the API. 50 on AA v5.1 at about $3.61 per task (54 on v5.0.2). Flat pricing with no intro discount; free tier in AI Studio. Was the default model for Google's Antigravity agent. 165.85 on ECI. Size not disclosed."
+    },
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "lab": "Google",
+      "released": "2026-12-18",
+      "weights": "closed",
+      "license": null,
+      "params_total_b": null,
+      "params_active_b": null,
+      "aa_index": 55,
+      "aa_effort": "xhigh",
+      "eci": null,
+      "cost_per_task_usd": 3.8,
       "price_in": 1.5,
       "price_out": 7.5,
       "price_cache_read": 0.075,
       "status": "current",
-      "note": "Cheaper Gemini 4 for agentic coding: 54 on AA v5.0.2, ahead of GPT-6.1 Terra and Gemini 4 Argon (both 51), at about $3.16 per task. Flat pricing with no intro discount; free tier in AI Studio. Default model for Google's Antigravity agent. 165.58 on ECI. Size not disclosed."
+      "note": "Successor to Gemini 4 Hydrogen at the same prices ($1.50/$7.50, $0.075 cached): 55 on AA v5.1 at xhigh, five points above Hydrogen (50) and level with Gemini 4 Carbon and Claude Opus 5.5, at about $3.80 per task (50 at high, the default, about $2.28). 1M context; text, image, video and speech input. On the Gemini API free and paid tiers, AI Studio, Antigravity, the Gemini app, AI Mode in Search and GitHub Copilot. Google's own table: Terminal-Bench 4.1 60.0% (Hydrogen 59.7%); Google says it uses over 40% fewer output tokens than Hydrogen at default thinking. Not yet on ECI; size not disclosed."
     },
     {
       "id": "gemini-titanium",
@@ -212,7 +231,7 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 50,
+      "aa_index": 46,
       "aa_effort": "max",
       "eci": null,
       "cost_per_task_usd": null,
@@ -220,7 +239,7 @@
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Meta's first frontier model. Muse Code subscribers only; no API."
+      "note": "Meta's first frontier model: 46 on AA v5.1 at max (50 before), with no cost per task. Muse Code subscribers only; no API."
     },
     {
       "id": "kimi-k3-1-pro",
@@ -231,15 +250,15 @@
       "license": "Kimi K3.1-Pro License (modified MIT; model-as-a-service above US$20M revenue needs a separate agreement; 'Kimi K3.1-Pro' branding above US$20M monthly revenue or 100M monthly users)",
       "params_total_b": 2800,
       "params_active_b": 104,
-      "aa_index": 47,
+      "aa_index": 43,
       "aa_effort": "reasoning",
-      "eci": 160.9,
-      "cost_per_task_usd": 3.68,
+      "eci": 161.1,
+      "cost_per_task_usd": 4.59,
       "price_in": 2.0,
       "price_out": 10.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "Best open model on AA v5.0.2 (47, up from 46 on v5.0.1), six points ahead of DeepSeek V4.1 Flash 1214 (41), and on ECI (160.9). API launch 23 Oct; weights on Hugging Face since 4 Nov (MXFP4, about 1.5 TB; AA still labels it proprietary), too large for any desktop machine. Highest Terminal-Bench 4.0 score AA has measured (67%)."
+      "note": "Best open model on AA v5.1 (43, down from 47 on v5.0.2), five points ahead of DeepSeek V4.1 Flash 1214 (38) and level with the still-closed MiniMax M4, and on ECI (161.1). API launch 23 Oct; weights on Hugging Face since 4 Nov (MXFP4, about 1.5 TB; AA still labels it proprietary), too large for any desktop machine. Highest Terminal-Bench 4.0 score AA has measured (67%)."
     },
     {
       "id": "minimax-m4",
@@ -250,15 +269,15 @@
       "license": null,
       "params_total_b": 2740,
       "params_active_b": 66,
-      "aa_index": 47,
+      "aa_index": 43,
       "aa_effort": "max",
       "eci": null,
-      "cost_per_task_usd": 1.74,
+      "cost_per_task_usd": 1.91,
       "price_in": 0.8,
       "price_out": 3.1,
       "price_cache_read": 0.05,
       "status": "current",
-      "note": "MiniMax's new flagship: a natively multimodal MoE (2.74T total, 66B active) with 1M context. Scores 47 on AA v5.0.2, level with Kimi K3.1 Pro, the best open model, at about $1.74 per task, under half Kimi's $3.68. Very verbose (143M output tokens on the index). MiniMax's API prices. Weights not yet public: MiniMax says it hopes to open-source them within the next few weeks after safety reviews, so it is listed as closed until they appear. Not yet on ECI."
+      "note": "MiniMax's new flagship: a natively multimodal MoE (2.74T total, 66B active) with 1M context. Scores 43 on AA v5.1, level with Kimi K3.1 Pro, the best open model, at about $1.91 per task, well under half Kimi's $4.59. Very verbose (143M output tokens on the v5.0.2 index). MiniMax's API prices. Weights not yet public (no M4 repo on Hugging Face as of 19 Dec): MiniMax says it hopes to open-source them within weeks after safety reviews, so it is listed as closed until they appear. Not yet on ECI."
     },
     {
       "id": "qwen4-max",
@@ -269,15 +288,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 43,
+      "aa_index": 39,
       "aa_effort": "reasoning",
-      "eci": 159.75,
-      "cost_per_task_usd": 3.27,
+      "eci": 159.89,
+      "cost_per_task_usd": 3.72,
       "price_in": 1.5,
       "price_out": 4.5,
       "price_cache_read": 0.075,
       "status": "current",
-      "note": "Alibaba's new flagship: 43 on AA v5.0.2 at about $3.27 per task, four points behind the best open model (Kimi K3.1 Pro, 47). Weights not public and size not disclosed. Alibaba Cloud's international prices, one tier up to 1M tokens of context; cached price from AA's stated 95% cache discount. 159.75 on ECI."
+      "note": "Alibaba's new flagship: 39 on AA v5.1 at about $3.72 per task, four points behind the best open model (Kimi K3.1 Pro, 43). Weights not public and size not disclosed. Alibaba Cloud's international prices, one tier up to 1M tokens of context; cached price from AA's stated 95% cache discount. 159.89 on ECI."
     },
     {
       "id": "muse-wonder",
@@ -288,15 +307,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 44,
+      "aa_index": 40,
       "aa_effort": "max",
-      "eci": 161.26,
-      "cost_per_task_usd": 6.95,
+      "eci": 161.45,
+      "cost_per_task_usd": 7.83,
       "price_in": 4.0,
       "price_out": 20.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "API version of Muse Wonder."
+      "note": "API version of Muse Wonder Full: 40 on AA v5.1 at about $7.83 per task."
     },
     {
       "id": "step-5",
@@ -307,15 +326,15 @@
       "license": null,
       "params_total_b": 600,
       "params_active_b": 27,
-      "aa_index": 40,
+      "aa_index": 36,
       "aa_effort": null,
       "eci": null,
-      "cost_per_task_usd": 1.48,
+      "cost_per_task_usd": 1.93,
       "price_in": 1.0,
       "price_out": 2.7,
       "price_cache_read": 0.1,
       "status": "current",
-      "note": "StepFun's new flagship for agentic work, API only (1M context). Scores 40 on AA v5.0.2, up from 29 for the open-weights Step 5 Preview, three points behind Qwen4 Max (43), at about $1.48 per task (AA revised this from $2.53 by 4 Dec without giving a reason; list prices unchanged). StepFun's prices, unchanged from the Preview. Size (600B, 27B active) from AA's model page; StepFun has not published it. Not yet on ECI."
+      "note": "StepFun's new flagship for agentic work, API only (1M context). Scores 36 on AA v5.1 (40 on v5.0.2, where the open-weights Step 5 Preview scored 29), three points behind Qwen4 Max (39), at about $1.93 per task. StepFun's prices, unchanged from the Preview. Size (600B, 27B active) from AA's model page; StepFun has not published it. Not yet on ECI."
     },
     {
       "id": "amazon-ergo",
@@ -326,15 +345,15 @@
       "license": "Amazon Ergo Open-Weights License (custom; commercial use allowed, model-as-a-service businesses above US$20M annual revenue need a separate agreement)",
       "params_total_b": 1100,
       "params_active_b": 55,
-      "aa_index": 38,
+      "aa_index": 35,
       "aa_effort": null,
-      "eci": 157.71,
-      "cost_per_task_usd": 1.67,
+      "eci": 157.17,
+      "cost_per_task_usd": 2.12,
       "price_in": 1.0,
       "price_out": 3.0,
       "price_cache_read": 0.03,
       "status": "current",
-      "note": "Amazon's first open-weights frontier model, announced at re:Invent: a text-only reasoning MoE (1.1T total, 55B active) with 1M context. Scores 38 on AA v5.0.2, making it the fourth-best open model, behind Kimi K3.1 Pro (47), DeepSeek V4.1 Flash 1214 (41) and Mistral 5 Flash (40) and two ahead of Mistral 5 Nano (36), and the best US open model. Bedrock prices from Amazon's model card; about $1.67 per task on AA (Bedrock). Smallest checkpoint is 626 GB (MXFP4), too big for a 512GB desktop. 157.71 on ECI, behind Kimi K3.1 Pro (160.9)."
+      "note": "Amazon's first open-weights frontier model, announced at re:Invent: a text-only reasoning MoE (1.1T total, 55B active) with 1M context. Scores 35 on AA v5.1, the fourth-best open model, behind Kimi K3.1 Pro (43), DeepSeek V4.1 Flash 1214 (38) and Mistral 5 Flash (37) and two ahead of Mistral 5 Nano (33), and the best US open model. Bedrock prices from Amazon's model card; about $2.12 per task on AA (Bedrock). Smallest checkpoint is 626 GB (MXFP4), too big for a 512GB desktop. 157.17 on ECI, level with GLM-5.4 and behind Kimi K3.1 Pro (161.1)."
     },
     {
       "id": "claude-fable-5-1",
@@ -345,15 +364,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 49,
-      "aa_effort": "max",
-      "eci": 166.05,
-      "cost_per_task_usd": 12.99,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 166.36,
+      "cost_per_task_usd": null,
       "price_in": 10.0,
       "price_out": 50.0,
       "price_cache_read": null,
       "status": "superseded",
-      "note": "Mythos-tier model with extra safeguards. Out-scored on the AA index by cheaper Opus 5.5 and Sonnet 5.5. Superseded on 9 Nov by Claude Fable 5.2 (the 'fable' alias in Claude Code now points to 5.2)."
+      "note": "Mythos-tier model with extra safeguards. Scored 49 on AA v5.0.2, below the cheaper Opus 5.5 and Sonnet 5.5; AA lists it as deprecated and has not scored it on v5.1. Superseded on 9 Nov by Claude Fable 5.2 (the 'fable' alias in Claude Code now points to 5.2)."
     },
     {
       "id": "gpt-6-astra",
@@ -364,15 +383,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 57,
-      "aa_effort": "max",
-      "eci": 168.71,
-      "cost_per_task_usd": 6.24,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 169.14,
+      "cost_per_task_usd": null,
       "price_in": 10.0,
       "price_out": 50.0,
       "price_cache_read": 1.0,
       "status": "superseded",
-      "note": "Superseded on 17 Nov by GPT-6.2 Astra (AA lists it as deprecated; still selectable in Codex and the API). #5 on ECI (168.71). Led abstract reasoning and maths (ARC-AGI-3, FrontierMath Tier 4) at launch."
+      "note": "Superseded on 17 Nov by GPT-6.2 Astra; still selectable in Codex and the API. AA lists it as deprecated and has not scored it on v5.1 (it was 57 on v5.0.2). #5 on ECI (169.14). Led abstract reasoning and maths (ARC-AGI-3, FrontierMath Tier 4) at launch."
     },
     {
       "id": "gemini-4-argon",
@@ -383,15 +402,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 51,
-      "aa_effort": "high",
-      "eci": 166.1,
-      "cost_per_task_usd": 7.06,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 166.47,
+      "cost_per_task_usd": null,
       "price_in": 4.0,
       "price_out": 20.0,
       "price_cache_read": 0.2,
       "status": "superseded",
-      "note": "Retired on 15 Dec 2026: no longer selectable in Google AI Studio, and API requests for gemini-4-argon now route to Gemini 4 Carbon, billed at Carbon's rates (the same $4/$20). Lowest hallucination rate measured (15%). 51 on AA v5.0.2 (was 50 on v5.0.1); AA still lists it. Intro pricing ($2/$10) ended 30 Nov 2026; $4/$20 ($0.20 cached) from 1 Dec. AA's cost per task has not been recalculated at the new price."
+      "note": "Retired on 15 Dec 2026: no longer selectable in Google AI Studio, and API requests for gemini-4-argon now route to Gemini 4 Carbon, billed at Carbon's rates (the same $4/$20). Lowest hallucination rate measured (15%). Scored 51 on AA v5.0.2; AA has not scored it on v5.1. 166.47 on ECI."
     },
     {
       "id": "gpt-6-1-sol",
@@ -402,15 +421,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 55,
-      "aa_effort": "max",
-      "eci": 167.9,
-      "cost_per_task_usd": 1.27,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 168.29,
+      "cost_per_task_usd": null,
       "price_in": 2.0,
       "price_out": 10.0,
       "price_cache_read": 0.1,
       "status": "superseded",
-      "note": "Superseded on 17 Nov by GPT-6.2 Sol (57 at about $1.01 per task) at the same token prices; AA lists it as deprecated, though it is still selectable in Codex and the API. #8 on ECI (167.9), just ahead of Claude Opus 5.5 (167.79)."
+      "note": "Superseded on 17 Nov by GPT-6.2 Sol (54 on AA v5.1 at about $1.14 per task) at the same token prices; AA lists it as deprecated with no v5.1 score (it was 55 on v5.0.2), though it is still selectable in Codex and the API. #8 on ECI (168.29), just ahead of Claude Opus 5.5 (168.18)."
     },
     {
       "id": "claude-opus-5",
@@ -423,7 +442,7 @@
       "params_active_b": null,
       "aa_index": null,
       "aa_effort": null,
-      "eci": 164.11,
+      "eci": 164.4,
       "cost_per_task_usd": null,
       "price_in": 5.0,
       "price_out": 25.0,
@@ -440,15 +459,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 51,
+      "aa_index": 47,
       "aa_effort": "max",
-      "eci": 166.77,
-      "cost_per_task_usd": 0.96,
+      "eci": 167.06,
+      "cost_per_task_usd": 1.08,
       "price_in": 1.0,
       "price_out": 5.0,
       "price_cache_read": 0.05,
       "status": "current",
-      "note": "Mid-tier GPT-6.1 at half Sol's token prices; about $0.96 per task on AA v5. Available in ChatGPT, Codex and the API."
+      "note": "Mid-tier GPT-6.1 at half Sol's token prices; 47 on AA v5.1 at about $1.08 per task. Available in ChatGPT, Codex and the API."
     },
     {
       "id": "tencent-hy4",
@@ -459,15 +478,15 @@
       "license": "Tencent Hy License (custom; commercial use allowed with restrictions)",
       "params_total_b": 770,
       "params_active_b": 49,
-      "aa_index": 35,
+      "aa_index": 32,
       "aa_effort": "reasoning",
-      "eci": null,
-      "cost_per_task_usd": 1.03,
+      "eci": 160.77,
+      "cost_per_task_usd": 1.19,
       "price_in": 0.9,
       "price_out": 2.7,
       "price_cache_read": 0.045,
       "status": "current",
-      "note": "Full release of Hy4 (the August preview was a 770B open model), adding vision and computer use. Weights (instruct, FP8 and base) went up on Hugging Face on 20 Nov, making it the second-best open model on AA (35), 12 points behind Kimi K3.1 Pro (47), until Amazon Ergo (38) arrived on 1 Dec; now sixth, also behind DeepSeek V4.1 Flash 1214 (41), Mistral 5 Flash (40) and Mistral 5 Nano (36). 770B total, 49B active (plus a 1.23B vision encoder). Checkpoints are 1.55 TB (BF16) and 786 GB (FP8), too large for any desktop machine. Tencent's prices; 50% off until 31 Dec 2026. Not yet on ECI."
+      "note": "Full release of Hy4 (the August preview was a 770B open model), adding vision and computer use. Weights (instruct, FP8 and base) went up on Hugging Face on 20 Nov. Scores 32 on AA v5.1, the sixth-best open model, behind Kimi K3.1 Pro (43), DeepSeek V4.1 Flash 1214 (38), Mistral 5 Flash (37), Amazon Ergo (35) and Mistral 5 Nano (33). Second-best open model on ECI (160.77, added 18 Dec), behind Kimi K3.1 Pro (161.1). 770B total, 49B active (plus a 1.23B vision encoder). Checkpoints are 1.55 TB (BF16) and 786 GB (FP8), too large for any desktop machine. Tencent's prices; 50% off until 31 Dec 2026."
     },
     {
       "id": "hy4-flash",
@@ -478,15 +497,15 @@
       "license": "Tencent Hy License 1.0 (Apache-2.0-based; commercial use allowed, model-as-a-service operators above US$50M annual revenue or 100M monthly users need a separate licence)",
       "params_total_b": 220,
       "params_active_b": 12,
-      "aa_index": 24,
+      "aa_index": 22,
       "aa_effort": "reasoning",
       "eci": null,
-      "cost_per_task_usd": 0.06,
+      "cost_per_task_usd": 0.07,
       "price_in": 0.07,
       "price_out": 0.28,
       "price_cache_read": 0.0028,
       "status": "current",
-      "note": "Smaller open-weights sibling of Hy4 (text and image input, 1M context). Weights went up on Hugging Face on 17 Nov (date from the commit history; AA gives 16 Nov). Scored 24 on AA v5.0.2 on 3 Dec, one point above Ling-3.2-air (23) and 11 behind the full Hy4 (35), at about $0.06 per task, the lowest cost per task of any model here scoring 20 or more. Tencent's API prices ($0.07/$0.28); cached price from AA's stated 96% cache discount. Checkpoints are 441 GB (full precision) and 287 GB (FP8), so it needs further quantisation to fit a 256GB Mac Studio; no verified desktop run yet. Not yet on ECI."
+      "note": "Smaller open-weights sibling of Hy4 (text and image input, 1M context). Weights went up on Hugging Face on 17 Nov (date from the commit history; AA gives 16 Nov). Scores 22 on AA v5.1 (24 on v5.0.2), ten behind the full Hy4 (32), at about $0.07 per task ($0.0675), the lowest cost per task of any model here scoring 20 or more. Tencent's API prices ($0.07/$0.28); cached price from AA's stated 96% cache discount. Checkpoints are 441 GB (full precision) and 287 GB (FP8), so it needs further quantisation to fit a 256GB Mac Studio; no verified desktop run yet. Not yet on ECI."
     },
     {
       "id": "inkling-2-small",
@@ -497,15 +516,15 @@
       "license": "Apache-2.0",
       "params_total_b": 594,
       "params_active_b": 17,
-      "aa_index": 31,
+      "aa_index": 28,
       "aa_effort": "reasoning",
-      "eci": 158.87,
-      "cost_per_task_usd": 1.18,
+      "eci": 159.02,
+      "cost_per_task_usd": 1.37,
       "price_in": 0.3,
       "price_out": 1.0,
       "price_cache_read": 0.03,
       "status": "current",
-      "note": "Launched 5 Nov on Thinking Machines' Tinker platform; weights on Hugging Face under Apache 2.0 since 12 Nov. Second-best US open model (31, level with Baidu's ERNIE 5.5 Flash Preview), behind Amazon Ergo (38) and ahead of Muse Spark Open (25), but 16 points behind Kimi K3.1 Pro (47). The smallest checkpoint (NVFP4) needs at least 500GB of GPU memory, so there is no verified desktop run. Cached price from AA's stated 90% cache discount. 158.87 on ECI, just behind DeepSeek V4.1 Flash 1017 (158.89), the second-best open model there."
+      "note": "Launched 5 Nov on Thinking Machines' Tinker platform; weights on Hugging Face under Apache 2.0 since 12 Nov. Scores 28 on AA v5.1, the second-best US open model behind Amazon Ergo (35), one point below ERNIE 5.5 Flash Preview (29) and 15 behind Kimi K3.1 Pro (43). The smallest checkpoint (NVFP4) needs at least 500GB of GPU memory, so there is no verified desktop run. Cached price from AA's stated 90% cache discount. 159.02 on ECI, just behind DeepSeek V4.1 Flash 1017 (159.03)."
     },
     {
       "id": "ernie-5-5-flash-preview",
@@ -516,15 +535,15 @@
       "license": "Apache-2.0 (covers the Preview weights only; the ERNIE 5.5 Flash Base model has its own licence)",
       "params_total_b": 280,
       "params_active_b": 14,
-      "aa_index": 31,
+      "aa_index": 29,
       "aa_effort": null,
       "eci": null,
-      "cost_per_task_usd": 1.14,
+      "cost_per_task_usd": 1.29,
       "price_in": 0.28,
       "price_out": 1.13,
       "price_cache_read": 0.028,
       "status": "current",
-      "note": "Text-only MoE (280B total, 14B active) with 1M context. Scores 31 on AA v5.0.2, level with Inkling 2 Small and joint tenth among open models, 16 points behind Kimi K3.1 Pro (47), at about $1.14 per task. Baidu's API prices; cached price from AA's stated 90% cache discount. The official checkpoint (FP8 with FP4 experts) is about 166 GB, small enough for a 256GB Mac Studio, but there is no verified desktop run yet. Not yet on ECI."
+      "note": "Text-only MoE (280B total, 14B active) with 1M context. Scores 29 on AA v5.1, the eighth-best open model, one point above Inkling 2 Small (28) and 14 behind Kimi K3.1 Pro (43), at about $1.29 per task. Baidu's API prices; cached price from AA's stated 90% cache discount. The official checkpoint (FP8 with FP4 experts) is about 166 GB, small enough for a 256GB Mac Studio, but there is no verified desktop run yet. Not yet on ECI."
     },
     {
       "id": "grok-4-7",
@@ -535,15 +554,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 35,
+      "aa_index": 34,
       "aa_effort": "xhigh",
-      "eci": 156.51,
-      "cost_per_task_usd": 12.43,
+      "eci": 156.57,
+      "cost_per_task_usd": 14.89,
       "price_in": 2.0,
       "price_out": 6.0,
       "price_cache_read": 0.5,
       "status": "current",
-      "note": "ARC-AGI-2 61%. AA's headline run is now xhigh effort (35, the same score as high), at about $12.43 per task."
+      "note": "ARC-AGI-2 61%. AA's headline run is xhigh effort: 34 on v5.1 at about $14.89 per task."
     },
     {
       "id": "claude-haiku-5-5",
@@ -554,15 +573,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 37,
+      "aa_index": 34,
       "aa_effort": "max",
-      "eci": 160.1,
-      "cost_per_task_usd": 1.87,
+      "eci": 160.25,
+      "cost_per_task_usd": 2.28,
       "price_in": 0.1,
       "price_out": 0.5,
       "price_cache_read": 0.01,
       "status": "current",
-      "note": "Prices for prompts up to 100K tokens; longer prompts pay $0.50/$2.50 ($0.05 cached). 37 on AA v5.0.2 at max effort (was 36 on v5.0.1), at about $1.87 per task (AA's figure as of 15 Dec; previously listed here as $0.41)."
+      "note": "Prices for prompts up to 100K tokens; longer prompts pay $0.50/$2.50 ($0.05 cached). 34 on AA v5.1 at max effort, at about $2.28 per task."
     },
     {
       "id": "muse-ember",
@@ -573,15 +592,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 36,
-      "aa_effort": "max",
-      "eci": 158.16,
-      "cost_per_task_usd": 0.14,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 158.31,
+      "cost_per_task_usd": null,
       "price_in": 0.1,
       "price_out": 0.5,
       "price_cache_read": 0.004,
       "status": "current",
-      "note": "Scores 36 on AA, one point below Claude Haiku 5.5 (37 on v5.0.2), at well under a tenth of Haiku's cost per task ($0.14 vs $1.87). Since 8 Dec Meta's Muse Ember 1.1 scores 41 at about $0.08 per task, which is higher and cheaper. Meta has not said whether 1.1 replaces it, so it stays current. Meta's API and Muse Code only; size not disclosed."
+      "note": "Scored 36 on AA v5.0.2 at about $0.14 per task. AA now lists it as deprecated in favour of Muse Ember 1.1 (37 on v5.1 at about $0.09 per task) and has not scored it on v5.1. Meta has not said whether 1.1 replaces it, so it stays current. Meta's API and Muse Code only; size not disclosed."
     },
     {
       "id": "muse-ember-1-1",
@@ -592,15 +611,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 41,
+      "aa_index": 37,
       "aa_effort": "max",
-      "eci": 160.25,
-      "cost_per_task_usd": 0.08,
+      "eci": 160.55,
+      "cost_per_task_usd": 0.09,
       "price_in": 0.07,
       "price_out": 0.35,
       "price_cache_read": 0.0021,
       "status": "current",
-      "note": "Update to Muse Ember (text and image input, 1M context). Scores 41 on AA v5.0.2 at max effort, five points above Muse Ember (36), at about $0.08 per task ($0.0773). That makes it the cheapest model here scoring 30 or more. Token prices are 30% below Muse Ember. Cached price from AA's stated 97% cache discount. Meta's API and Muse Code only. Weights not public and size not disclosed. 160.25 on ECI, about two points above Muse Ember (158.16)."
+      "note": "Update to Muse Ember (text and image input, 1M context). Scores 37 on AA v5.1 at max effort (41 on v5.0.2), at about $0.09 per task ($0.0882), the cheapest model here scoring 30 or more. Token prices are 30% below Muse Ember. Cached price from AA's stated 97% cache discount. Meta's API and Muse Code only. Weights not public and size not disclosed. 160.55 on ECI, about two points above Muse Ember (158.31)."
     },
     {
       "id": "longcat-2-5",
@@ -630,15 +649,15 @@
       "license": "Mistral Ecosystem Open-Weight License (modified MIT; commercial use allowed, model-as-a-service resale needs a separate licence)",
       "params_total_b": 1000,
       "params_active_b": 52,
-      "aa_index": 26,
+      "aa_index": 24,
       "aa_effort": "high",
-      "eci": 154.91,
-      "cost_per_task_usd": 2.06,
+      "eci": 154.98,
+      "cost_per_task_usd": 2.77,
       "price_in": 0.7,
       "price_out": 2.1,
       "price_cache_read": 0.07,
       "status": "current",
-      "note": "Open-weights release of 'Le Chonk' on Hugging Face, with three more weeks of training than the preview; API prices about halved. Was the best European open model until Mistral 5 Flash (40) on 17 Dec; 21 points behind the open best (Kimi K3.1 Pro, 47). Smallest checkpoint is 610 GB (NVFP4), too big for a 512GB desktop."
+      "note": "Open-weights release of 'Le Chonk' on Hugging Face, with three more weeks of training than the preview; API prices about halved. Scores 24 on AA v5.1 at high, 19 points behind the open best (Kimi K3.1 Pro, 43); Mistral 5 Flash (37) replaced it as the best European open model on 17 Dec. Smallest checkpoint is 610 GB (NVFP4), too big for a 512GB desktop."
     },
     {
       "id": "mistral-large-4-preview",
@@ -649,15 +668,15 @@
       "license": null,
       "params_total_b": 1000,
       "params_active_b": null,
-      "aa_index": 25,
+      "aa_index": null,
       "aa_effort": null,
-      "eci": 152.98,
-      "cost_per_task_usd": 4.21,
+      "eci": 153.01,
+      "cost_per_task_usd": null,
       "price_in": 1.36,
       "price_out": 4.18,
       "price_cache_read": null,
       "status": "superseded",
-      "note": "API preview. Superseded on 29 Oct by the open-weights Mistral Large 4."
+      "note": "API preview. Superseded on 29 Oct by the open-weights Mistral Large 4. AA lists it as deprecated with no v5.1 score (25 on v5.0.2)."
     },
     {
       "id": "mimo-v2-6-pro",
@@ -668,15 +687,15 @@
       "license": "MIT",
       "params_total_b": 1020,
       "params_active_b": 42,
-      "aa_index": 30,
+      "aa_index": 27,
       "aa_effort": "reasoning",
       "eci": null,
-      "cost_per_task_usd": 0.26,
+      "cost_per_task_usd": 0.32,
       "price_in": 0.435,
       "price_out": 0.87,
       "price_cache_read": 0.0036,
       "status": "current",
-      "note": "Best open model on AA v4.3.2 (46); on v5.0.2 it scores 30, behind eleven open models led by Kimi K3.1 Pro (47). Reported training cost about US$2.6M."
+      "note": "Best open model on AA v4.3.2 (46); on v5.1 it scores 27 at about $0.32 per task, the tenth-best open model, 16 points behind Kimi K3.1 Pro (43). Reported training cost about US$2.6M."
     },
     {
       "id": "glm-5-3",
@@ -687,15 +706,15 @@
       "license": "GLM-5.3 custom (commercial use allowed)",
       "params_total_b": 753,
       "params_active_b": null,
-      "aa_index": 32,
-      "aa_effort": "max",
-      "eci": 156.97,
-      "cost_per_task_usd": 5.01,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 157.06,
+      "cost_per_task_usd": null,
       "price_in": null,
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Joint eighth-best open model on AA v5.0.2 (32, level with DeepSeek V4.1 Flash 1017), behind Kimi K3.1 Pro (47), DeepSeek V4.1 Flash 1214 (41), Mistral 5 Flash (40), Amazon Ergo (38), Mistral 5 Nano (36), Tencent Hy4 (35) and Ling 3.2 Flash (33). Largest top-tier open model that fits a 512GB machine at 4-bit (about 420GB)."
+      "note": "AA lists it as deprecated and has not scored it on v5.1; it was 32 on v5.0.2. Still Z.ai's best open model (GLM-5.4 is closed). Largest top-tier open model that fits a 512GB machine at 4-bit (about 420GB)."
     },
     {
       "id": "deepseek-v4-1-flash-1017",
@@ -706,15 +725,15 @@
       "license": "MIT",
       "params_total_b": 552,
       "params_active_b": 16,
-      "aa_index": 32,
+      "aa_index": 31,
       "aa_effort": "max",
-      "eci": 158.89,
-      "cost_per_task_usd": 0.6,
+      "eci": 159.03,
+      "cost_per_task_usd": 0.69,
       "price_in": 0.15,
       "price_out": 0.6,
       "price_cache_read": 0.003,
       "status": "superseded",
-      "note": "Superseded on 14 Dec by DeepSeek V4.1 Flash 1214 (41 on AA), which now serves the deepseek-flash API at the same prices. Off-peak prices; doubled at weekday peak. Joint eighth-best open model on AA v5.0.2 (32, down from 33 on v5.0.1; level with GLM-5.3), behind Kimi K3.1 Pro (47), DeepSeek V4.1 Flash 1214 (41), Mistral 5 Flash (40), Amazon Ergo (38), Mistral 5 Nano (36), Tencent Hy4 (35) and Ling 3.2 Flash (33); second-best open model on ECI (158.89, just ahead of Inkling 2 Small at 158.87). Too large for a 256GB Mac Studio at 4-bit."
+      "note": "Superseded on 14 Dec by DeepSeek V4.1 Flash 1214 (38 on AA v5.1), which now serves the deepseek-flash API at the same prices. Off-peak prices; doubled at weekday peak. AA still scores it although deprecated: 31 on v5.1 at about $0.69 per task, the seventh-best open model. Fourth-best open model on ECI (159.03), behind Kimi K3.1 Pro (161.1), Tencent Hy4 (160.77) and Mistral 5 Flash (160.37), just ahead of Inkling 2 Small (159.02). Too large for a 256GB Mac Studio at 4-bit."
     },
     {
       "id": "deepseek-v4-1-flash-1214",
@@ -725,15 +744,15 @@
       "license": "MIT",
       "params_total_b": 763,
       "params_active_b": null,
-      "aa_index": 41,
+      "aa_index": 38,
       "aa_effort": "max",
       "eci": null,
-      "cost_per_task_usd": 0.86,
+      "cost_per_task_usd": 0.97,
       "price_in": 0.15,
       "price_out": 0.6,
       "price_cache_read": 0.003,
       "status": "current",
-      "note": "Successor to DeepSeek V4.1 Flash 1017, now behind the deepseek-flash API at unchanged prices (off-peak shown; doubled at weekday peak, which is the $0.30/$1.20 AA lists). Adds parallel tool calls and computer use for long agent tasks; 1M context. Scores 41 on AA v5.0.2 at max effort (scored 15 Dec), nine points above the 1017 version (32), making it the second-best open model, six points behind Kimi K3.1 Pro (47) and one ahead of Mistral 5 Flash (40), at about $0.86 per task. DeepSeek's own table: Terminal-Bench 4.1 61.1 (1017: 39.2), OSWorld V2.1 subset 83.3 (74.9). 763B total parameters on Hugging Face (AA's page still shows 1017's 552B / 16B active); active count not stated by DeepSeek. Very verbose (208k output tokens per task). Not yet on ECI; too large for a 256GB Mac Studio, and no verified desktop run."
+      "note": "Successor to DeepSeek V4.1 Flash 1017, now behind the deepseek-flash API at unchanged prices (off-peak shown; doubled at weekday peak, which is the $0.30/$1.20 AA lists). Adds parallel tool calls and computer use for long agent tasks; 1M context. Scores 38 on AA v5.1 at max effort (41 on v5.0.2), seven points above the 1017 version (31), making it the second-best open model, five points behind Kimi K3.1 Pro (43) and one ahead of Mistral 5 Flash (37), at about $0.97 per task. DeepSeek's own table: Terminal-Bench 4.1 61.1 (1017: 39.2), OSWorld V2.1 subset 83.3 (74.9). 763B total parameters on Hugging Face (AA's page still shows 1017's 552B / 16B active); active count not stated by DeepSeek. Very verbose (208k output tokens per task on v5.0.2). Not yet on ECI; too large for a 256GB Mac Studio, and no verified desktop run."
     },
     {
       "id": "kimi-k3",
@@ -746,13 +765,13 @@
       "params_active_b": 104,
       "aa_index": null,
       "aa_effort": null,
-      "eci": 158.38,
+      "eci": 158.48,
       "cost_per_task_usd": null,
       "price_in": 3.0,
       "price_out": 15.0,
       "price_cache_read": null,
       "status": "current",
-      "note": "Fourth-best open model on ECI (158.38), behind Kimi K3.1 Pro (160.9), DeepSeek V4.1 Flash 1017 (158.89) and Inkling 2 Small (158.87), and 16.7 points behind GPT-6.3 Astra (175.08). No AA v5 score yet (was 44 on v4.3.2). Too large for any single desktop machine."
+      "note": "Sixth-best open model on ECI (158.48), behind Kimi K3.1 Pro (161.1), Tencent Hy4 (160.77), Mistral 5 Flash (160.37), DeepSeek V4.1 Flash 1017 (159.03) and Inkling 2 Small (159.02), and 16.2 points behind GPT-6.3 Astra (174.7). No AA v5 score (was 44 on v4.3.2; AA lists it as deprecated). Too large for any single desktop machine."
     },
     {
       "id": "minimax-m3-1-flash",
@@ -763,15 +782,15 @@
       "license": "MiniMax Community Licence (commercial use needs attribution; written authorisation above US$20M annual revenue)",
       "params_total_b": 428,
       "params_active_b": 23,
-      "aa_index": 29,
+      "aa_index": null,
       "aa_effort": null,
       "eci": null,
-      "cost_per_task_usd": 0.49,
+      "cost_per_task_usd": null,
       "price_in": 0.15,
       "price_out": 0.6,
       "price_cache_read": 0.015,
       "status": "current",
-      "note": "Weights on Hugging Face since 23 Oct (AA still labels it proprietary). 252 GB checkpoint (mostly NVFP4), so too tight for a 256GB Mac Studio without further quantisation or offloading."
+      "note": "Weights on Hugging Face since 23 Oct (AA still labels it proprietary). Scored 29 on AA v5.0.2; no v5.1 score yet. 252 GB checkpoint (mostly NVFP4), so too tight for a 256GB Mac Studio without further quantisation or offloading."
     },
     {
       "id": "joyai-vl-preview",
@@ -782,7 +801,7 @@
       "license": null,
       "params_total_b": 284,
       "params_active_b": 13,
-      "aa_index": 28,
+      "aa_index": null,
       "aa_effort": null,
       "eci": null,
       "cost_per_task_usd": null,
@@ -790,7 +809,7 @@
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Scores 28 on AA v5.0.2, level with GLM-5.3-Flash. Weights not public; AA lists no paid prices, so no cost per task. Size (284B, 13B active) from AA's model page."
+      "note": "Scored 28 on AA v5.0.2; no v5.1 score yet. Weights not public; AA lists no paid prices, so no cost per task. Size (284B, 13B active) from AA's model page."
     },
     {
       "id": "glm-5-3-flash",
@@ -801,15 +820,15 @@
       "license": "MIT",
       "params_total_b": 320,
       "params_active_b": 18,
-      "aa_index": 28,
-      "aa_effort": null,
-      "eci": 153.64,
-      "cost_per_task_usd": 0.58,
+      "aa_index": 26,
+      "aa_effort": "max",
+      "eci": 153.66,
+      "cost_per_task_usd": 0.81,
       "price_in": 0.15,
       "price_out": 0.5,
       "price_cache_read": null,
       "status": "current",
-      "note": "Runs on a 256GB Mac Studio at 4-bit. AA v5 28 (was 42 on v4.3.2): the best AA v5 score of any model with a verified desktop run under AUD 50k, one point ahead of MiMo-V2.6-Flash."
+      "note": "Runs on a 256GB Mac Studio at 4-bit. 26 on AA v5.1 at max (28 on v5.0.2, 42 on v4.3.2): the best AA v5.1 score of any model with a verified desktop run under AUD 50k."
     },
     {
       "id": "deepseek-v4-1-flash",
@@ -822,7 +841,7 @@
       "params_active_b": 16,
       "aa_index": null,
       "aa_effort": null,
-      "eci": 156.82,
+      "eci": 156.9,
       "cost_per_task_usd": null,
       "price_in": 0.15,
       "price_out": 0.6,
@@ -839,15 +858,15 @@
       "license": "Muse Model License (commercial use allowed; agreement needed above US$20M model-serving revenue)",
       "params_total_b": 816,
       "params_active_b": 42,
-      "aa_index": 25,
-      "aa_effort": "xhigh",
-      "eci": 155.56,
-      "cost_per_task_usd": 1.77,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 155.57,
+      "cost_per_task_usd": null,
       "price_in": 1.25,
       "price_out": 4.25,
       "price_cache_read": null,
       "status": "current",
-      "note": "Third-best US open model on AA (25), behind Amazon Ergo (38) and Inkling 2 Small (31). Needs about 700GB at NVFP4; Meta demoed it on two 512GB Mac Studios."
+      "note": "Scored 25 on AA v5.0.2 at xhigh, then the third-best US open model; no v5.1 score yet. Needs about 700GB at NVFP4; Meta demoed it on two 512GB Mac Studios."
     },
     {
       "id": "mimo-v2-6-flash",
@@ -858,15 +877,15 @@
       "license": "MIT",
       "params_total_b": 309,
       "params_active_b": 15,
-      "aa_index": 27,
-      "aa_effort": "reasoning",
+      "aa_index": null,
+      "aa_effort": null,
       "eci": null,
-      "cost_per_task_usd": 0.13,
+      "cost_per_task_usd": null,
       "price_in": 0.14,
       "price_out": 0.28,
       "price_cache_read": 0.0028,
       "status": "current",
-      "note": "Fits a 256GB Mac Studio at 4-bit. One point behind GLM-5.3-Flash (28), the best AA v5 score with a verified desktop run under AUD 50k."
+      "note": "Fits a 256GB Mac Studio at 4-bit. Scored 27 on AA v5.0.2, one point behind GLM-5.3-Flash; no v5.1 score yet."
     },
     {
       "id": "agnes-2-5-pro-theta",
@@ -877,15 +896,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 24,
-      "aa_effort": "reasoning",
+      "aa_index": null,
+      "aa_effort": null,
       "eci": null,
-      "cost_per_task_usd": 0.45,
+      "cost_per_task_usd": null,
       "price_in": 0.1,
       "price_out": 0.3,
       "price_cache_read": 0.01,
       "status": "current",
-      "note": "Reasoning model with text and image input and 1M context; size not disclosed. Scores 24 on AA v5.0.2, above the median for its class (21). Cached price from AA's stated 90% cache discount."
+      "note": "Reasoning model with text and image input and 1M context; size not disclosed. Scored 24 on AA v5.0.2; no v5.1 score yet. Cached price from AA's stated 90% cache discount."
     },
     {
       "id": "ling-3-2-air",
@@ -896,15 +915,15 @@
       "license": "MIT",
       "params_total_b": 124,
       "params_active_b": 5.5,
-      "aa_index": 23,
-      "aa_effort": "reasoning",
+      "aa_index": null,
+      "aa_effort": null,
       "eci": null,
       "cost_per_task_usd": null,
       "price_in": null,
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Hybrid-linear MoE (124B total, 5.5B active) with text and image input and 1M context. Scores 23 on AA v5.0.2, three points above Inkling 2 Mini and Qwen 3.8 27B (20), but 24 points behind the open best (Kimi K3.1 Pro, 47). Very verbose (199M output tokens on the index). No public API, so no prices or cost per task. Weights in BF16 and FP8 on Hugging Face; no verified desktop run yet. Not yet on ECI."
+      "note": "Hybrid-linear MoE (124B total, 5.5B active) with text and image input and 1M context. Scored 23 on AA v5.0.2; no v5.1 score yet. Very verbose (199M output tokens on the v5.0.2 index). No public API, so no prices or cost per task. Weights in BF16 and FP8 on Hugging Face; no verified desktop run yet. Not yet on ECI."
     },
     {
       "id": "deepseek-v4-pro-0813",
@@ -915,15 +934,15 @@
       "license": "MIT",
       "params_total_b": 1600,
       "params_active_b": 49,
-      "aa_index": 23,
-      "aa_effort": "max",
-      "eci": 155.84,
-      "cost_per_task_usd": 1.77,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 155.89,
+      "cost_per_task_usd": null,
       "price_in": 1.32,
       "price_out": 3.96,
       "price_cache_read": null,
       "status": "current",
-      "note": "Peak prices; half at off-peak."
+      "note": "Peak prices; half at off-peak. Scored 23 on AA v5.0.2; no v5.1 score."
     },
     {
       "id": "qwen-3-8-27b",
@@ -934,15 +953,15 @@
       "license": "Apache-2.0",
       "params_total_b": 27,
       "params_active_b": 27,
-      "aa_index": 20,
-      "aa_effort": "xhigh",
-      "eci": 151.49,
-      "cost_per_task_usd": 3.53,
+      "aa_index": null,
+      "aa_effort": null,
+      "eci": 151.43,
+      "cost_per_task_usd": null,
       "price_in": null,
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Best model that runs on a single consumer GPU. Release date approximate."
+      "note": "Was the best model for a single consumer GPU (20 on AA v5.0.2); AA now lists it as deprecated with no v5.1 score. Release date approximate."
     },
     {
       "id": "nanbeige4-3-33b",
@@ -953,15 +972,15 @@
       "license": "Apache-2.0",
       "params_total_b": 33,
       "params_active_b": null,
-      "aa_index": 20,
-      "aa_effort": "reasoning",
+      "aa_index": null,
+      "aa_effort": null,
       "eci": null,
       "cost_per_task_usd": null,
       "price_in": null,
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Ties Qwen 3.8 27B (20) on AA v5.0.2: stronger at terminal use, weaker on knowledge. 512K context. No public API, so no cost per task."
+      "note": "Tied Qwen 3.8 27B (20) on AA v5.0.2: stronger at terminal use, weaker on knowledge; no v5.1 score yet. 512K context. No public API, so no cost per task."
     },
     {
       "id": "inkling-2-mini",
@@ -972,15 +991,15 @@
       "license": "Apache-2.0",
       "params_total_b": 26.4,
       "params_active_b": 3.4,
-      "aa_index": 20,
+      "aa_index": 19,
       "aa_effort": null,
-      "eci": 151.55,
-      "cost_per_task_usd": 0.59,
+      "eci": 151.51,
+      "cost_per_task_usd": 0.71,
       "price_in": 0.15,
       "price_out": 0.5,
       "price_cache_read": 0.015,
       "status": "current",
-      "note": "Small looped-transformer MoE (26.4B total, 3.4B active; 5.4B effective per token over three loops) with 1M context. Ties Qwen 3.8 27B and Nanbeige4.3-33B on AA v5.0.2 (20) at about $0.59 per task, a sixth of Qwen 3.8 27B's cost. One 20 GB checkpoint (NVFP4/MXFP8), small enough for a single high-end consumer GPU, but no verified desktop run yet. 151.55 on ECI."
+      "note": "Small looped-transformer MoE (26.4B total, 3.4B active; 5.4B effective per token over three loops) with 1M context. Scores 19 on AA v5.1 (20 on v5.0.2) at about $0.71 per task. One 20 GB checkpoint (NVFP4/MXFP8), small enough for a single high-end consumer GPU, but no verified desktop run yet. 151.51 on ECI."
     },
     {
       "id": "jt-4-1-flash-236b-a21b",
@@ -991,7 +1010,7 @@
       "license": null,
       "params_total_b": 236,
       "params_active_b": 21,
-      "aa_index": 19,
+      "aa_index": null,
       "aa_effort": null,
       "eci": null,
       "cost_per_task_usd": null,
@@ -999,7 +1018,7 @@
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Scores 19 on AA v5.0.2. Weights not public and no public API, so no prices or cost per task. 262K context; size from the model's name."
+      "note": "Scored 19 on AA v5.0.2; no v5.1 score yet. Weights not public and no public API, so no prices or cost per task. 262K context; size from the model's name."
     },
     {
       "id": "mai-code-2",
@@ -1048,15 +1067,15 @@
       "license": null,
       "params_total_b": null,
       "params_active_b": null,
-      "aa_index": 42,
+      "aa_index": 37,
       "aa_effort": "max",
-      "eci": 156.66,
-      "cost_per_task_usd": 5.08,
+      "eci": 157.17,
+      "cost_per_task_usd": 6.62,
       "price_in": 1.4,
       "price_out": 4.4,
       "price_cache_read": null,
       "status": "current",
-      "note": "Z.ai's new flagship and its first Loop Transformer: 28 layers of the GLM-5 base run twice, which Z.ai describes as '750B scale' and claims matches 2T–3T-parameter models (no exact count given). Adds image and video input; 1M context. Launched on the GLM Coding Plan, Z.ai Chat and ZCode. Scores 42 on AA v5.0.2 at max effort (36 at high, 31 at low), ten points above GLM-5.3 (32) and one below Qwen4 Max (43), at about $5.08 per task. Now on Z.ai's own API (model code glm-5.4; AA added Z.ai results on 7 Dec) at $1.40/$4.40 per million tokens, the same as on Mistral Cloud since 2 Dec ($0.14 cached there); Z.ai's cached price is not stated, so it is left null. Weights not public (AA labels it proprietary; no Hugging Face repo), so it stays listed as closed. 156.66 on ECI, just below GLM-5.3 (156.97). GLM-5.3 stays current as Z.ai's best open model."
+      "note": "Z.ai's new flagship and its first Loop Transformer: 28 layers of the GLM-5 base run twice, which Z.ai describes as '750B scale' and claims matches 2T–3T-parameter models (no exact count given). Adds image and video input; 1M context. Launched on the GLM Coding Plan, Z.ai Chat and ZCode. Scores 37 on AA v5.1 at max effort (42 on v5.0.2), two below Qwen4 Max (39), at about $6.62 per task. On Z.ai's own API (model code glm-5.4) at $1.40/$4.40 per million tokens, the same as on Mistral Cloud ($0.14 cached there); Z.ai's cached price is not stated, so it is left null. Weights not public (AA labels it proprietary; no Hugging Face repo), so it stays listed as closed. 157.17 on ECI, now just above GLM-5.3 (157.06). GLM-5.3 stays current as Z.ai's best open model."
     },
     {
       "id": "lingsante-3-1-flash",
@@ -1124,7 +1143,7 @@
       "license": null,
       "params_total_b": 120,
       "params_active_b": 12,
-      "aa_index": 11,
+      "aa_index": null,
       "aa_effort": null,
       "eci": null,
       "cost_per_task_usd": null,
@@ -1132,7 +1151,7 @@
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Korean MoE (120B total, 12B active). Scores 11 on AA v5.0.2. Weights not public and no public API, so no prices or cost per task. Size from AA's model page."
+      "note": "Korean MoE (120B total, 12B active). Scored 11 on AA v5.0.2; no v5.1 score yet. Weights not public and no public API, so no prices or cost per task. Size from AA's model page."
     },
     {
       "id": "minicpm5-15b-a2-5b",
@@ -1143,15 +1162,15 @@
       "license": "Apache-2.0",
       "params_total_b": 15,
       "params_active_b": 2.8,
-      "aa_index": 11,
-      "aa_effort": "reasoning",
+      "aa_index": null,
+      "aa_effort": null,
       "eci": null,
       "cost_per_task_usd": null,
       "price_in": null,
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Small text-only reasoning MoE (15B total; AA lists 2.8B active, although the name says 2.5B) with 524K context. Scores 11 on AA v5.0.2, which AA calls the highest of any open-weights model under 4B active parameters, level with Mi:dm K 3.0 Pro. AA lists only OpenBMB's API at $0.00, so prices and cost per task are left unknown. Weights on Hugging Face (openbmb/MiniCPM5-15B-A2.5B); small enough for a laptop or single consumer GPU, but no verified desktop run yet. Not on ECI."
+      "note": "Small text-only reasoning MoE (15B total; AA lists 2.8B active, although the name says 2.5B) with 524K context. Scored 11 on AA v5.0.2, which AA called the highest of any open-weights model under 4B active parameters; no v5.1 score yet. AA lists only OpenBMB's API at $0.00, so prices and cost per task are left unknown. Weights on Hugging Face (openbmb/MiniCPM5-15B-A2.5B); small enough for a laptop or single consumer GPU, but no verified desktop run yet. Not on ECI."
     },
     {
       "id": "qwen4-35b-a3b",
@@ -1162,15 +1181,15 @@
       "license": "Apache-2.0",
       "params_total_b": 35,
       "params_active_b": 3,
-      "aa_index": 25,
+      "aa_index": 24,
       "aa_effort": "xhigh",
-      "eci": 151.21,
-      "cost_per_task_usd": 0.55,
+      "eci": 151.28,
+      "cost_per_task_usd": 0.71,
       "price_in": 0.06,
       "price_out": 0.36,
       "price_cache_read": 0.003,
       "status": "current",
-      "note": "Small open MoE (35B total, 3B active, plus 20B of n-gram embeddings and a 2B multi-token-prediction module, 57B stored in BF16) with 1M native context. Scores 25 on AA v5.0.2 at xhigh, the best AA has measured for an open model of 4B–40B parameters: one point above Hy4 flash (24) and level with Muse Spark Open, at about $0.55 per task. Release date from AA's first results (3 Dec); AA's model page says 4 Dec. Alibaba's API prices; cached price from AA's stated 95% cache discount. Small enough by size for a 256GB Mac Studio, but no verified desktop run yet, and 25 is below GLM-5.3-Flash (28). 151.21 on ECI."
+      "note": "Small open MoE (35B total, 3B active, plus 20B of n-gram embeddings and a 2B multi-token-prediction module, 57B stored in BF16) with 1M native context. Scores 24 on AA v5.1 at xhigh (25 on v5.0.2), level with Mistral Large 4 and two above Hy4 flash (22), at about $0.71 per task. Release date from AA's first results (3 Dec); AA's model page says 4 Dec. Alibaba's API prices; cached price from AA's stated 95% cache discount. Small enough by size for a 256GB Mac Studio, but no verified desktop run yet, and 24 is below GLM-5.3-Flash (26). 151.28 on ECI."
     },
     {
       "id": "ling-3-2-flash",
@@ -1181,15 +1200,15 @@
       "license": "MIT",
       "params_total_b": 560,
       "params_active_b": 25,
-      "aa_index": 33,
+      "aa_index": null,
       "aa_effort": null,
       "eci": null,
-      "cost_per_task_usd": 0.76,
+      "cost_per_task_usd": null,
       "price_in": 0.075,
       "price_out": 0.22,
       "price_cache_read": 0.015,
       "status": "current",
-      "note": "Reasoning MoE (560B total, 25B active) with text, image and video input and 1M context. Scores 33 on AA v5.0.2, making it the seventh-best open model, behind Kimi K3.1 Pro (47), DeepSeek V4.1 Flash 1214 (41), Mistral 5 Flash (40), Amazon Ergo (38), Mistral 5 Nano (36) and Tencent Hy4 (35) and one above GLM-5.3 and DeepSeek V4.1 Flash 1017 (both 32); ten points above its sibling Ling-3.2-air (23). MIT weights on Hugging Face since 7 Dec (575 GB, mostly FP8), too big for a 512GB desktop. InclusionAI's API prices; cached price from AA's stated 80% cache discount; about $0.76 per task. Very verbose (178M output tokens on the index). Not on ECI."
+      "note": "Reasoning MoE (560B total, 25B active) with text, image and video input and 1M context. Scored 33 on AA v5.0.2 (then the seventh-best open model) at about $0.76 per task; no v5.1 score yet. MIT weights on Hugging Face since 7 Dec (575 GB, mostly FP8), too big for a 512GB desktop. InclusionAI's API prices; cached price from AA's stated 80% cache discount. Very verbose (178M output tokens on the v5.0.2 index). Not on ECI."
     },
     {
       "id": "nanbeige4-3-3b",
@@ -1200,15 +1219,15 @@
       "license": "Apache-2.0",
       "params_total_b": 4.17,
       "params_active_b": 4.17,
-      "aa_index": 15,
-      "aa_effort": "reasoning",
+      "aa_index": null,
+      "aa_effort": null,
       "eci": null,
       "cost_per_task_usd": null,
       "price_in": null,
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Small dense looped-transformer reasoning model (4.17B parameters, 3B non-embedding), fine-tuned from Nanbeige4.2-3B, with 512K context. Scores 15 on AA v5.0.2, which AA calls the highest of any open-weights model under 20B total parameters, four points above MiniCPM5-15B-A2.5B (11), but 32 behind the open best (Kimi K3.1 Pro, 47). Very verbose (121k output tokens per task). No public API, so no prices or cost per task. Weights on Hugging Face since 8 Dec (AA's model page gives 10 Dec); about 8.4 GB in BF16, small enough for a laptop, but no verified desktop run yet. Not on ECI."
+      "note": "Small dense looped-transformer reasoning model (4.17B parameters, 3B non-embedding), fine-tuned from Nanbeige4.2-3B, with 512K context. Scored 15 on AA v5.0.2, which AA called the highest of any open-weights model under 20B total parameters; no v5.1 score yet. Very verbose (121k output tokens per task). No public API, so no prices or cost per task. Weights on Hugging Face since 8 Dec (AA's model page gives 10 Dec); about 8.4 GB in BF16, small enough for a laptop, but no verified desktop run yet. Not on ECI."
     },
     {
       "id": "nex-n3-flash-preview",
@@ -1219,15 +1238,15 @@
       "license": null,
       "params_total_b": 266,
       "params_active_b": 13,
-      "aa_index": 30,
-      "aa_effort": "max",
+      "aa_index": null,
+      "aa_effort": null,
       "eci": null,
       "cost_per_task_usd": null,
       "price_in": null,
       "price_out": null,
       "price_cache_read": null,
       "status": "current",
-      "note": "Reasoning MoE (266B total, 13B active) with 1M context. Scores 30 on AA v5.0.2 at max effort, level with MiMo-V2.6-Pro. Very verbose (137k output tokens per task). Weights not public and no public API, so no prices or cost per task. Size from AA's model page. Not on ECI."
+      "note": "Reasoning MoE (266B total, 13B active) with 1M context. Scored 30 on AA v5.0.2 at max effort; no v5.1 score yet. Very verbose (137k output tokens per task). Weights not public and no public API, so no prices or cost per task. Size from AA's model page. Not on ECI."
     },
     {
       "id": "mistral-5-flash",
@@ -1238,15 +1257,15 @@
       "license": "Mistral 5 Ecosystem Open-Weight License (modified MIT; commercial use allowed, model-as-a-service businesses and organisations above US$1B annual revenue need a separate agreement)",
       "params_total_b": 422.1,
       "params_active_b": 24.1,
-      "aa_index": 40,
+      "aa_index": 37,
       "aa_effort": "max",
-      "eci": null,
-      "cost_per_task_usd": 0.83,
+      "eci": 160.37,
+      "cost_per_task_usd": 0.99,
       "price_in": 0.21,
       "price_out": 0.6,
       "price_cache_read": 0.025,
       "status": "current",
-      "note": "First of the Mistral 5 family, released as a preview ('NemoChonk'): a reasoning MoE (422B total, 24B active) with text and image input and 1M context. Scores 40 on AA v5.0.2 at max effort, making it the third-best open model, one point behind DeepSeek V4.1 Flash 1214 (41) and seven behind Kimi K3.1 Pro (47), and the best open model from outside China, two ahead of Amazon Ergo (38). About $0.83 per task. Mistral's preview API prices ($0.21/$0.60, $0.025 cached). Weights on Hugging Face (NemoChonk-Flash-422B-A24B-Preview); Mistral says it needs 8 H100s or 2 B200s, far beyond a desktop. Not on ECI."
+      "note": "First of the Mistral 5 family, released as a preview ('NemoChonk'): a reasoning MoE (422B total, 24B active) with text and image input and 1M context. Scores 37 on AA v5.1 at max effort (40 on v5.0.2), the third-best open model, one point behind DeepSeek V4.1 Flash 1214 (38) and six behind Kimi K3.1 Pro (43), and the best open model from outside China, two ahead of Amazon Ergo (35). About $0.99 per task. Mistral's preview API prices ($0.21/$0.60, $0.025 cached). Weights on Hugging Face (NemoChonk-Flash-422B-A24B-Preview); Mistral says it needs 8 H100s or 2 B200s, far beyond a desktop. Third-best open model on ECI (160.37, listed as Mistral 5 Flash Preview; added 18 Dec)."
     },
     {
       "id": "mistral-5-nano",
@@ -1257,15 +1276,15 @@
       "license": "Mistral 5 Ecosystem Open-Weight License (modified MIT; commercial use allowed, model-as-a-service businesses and organisations above US$1B annual revenue need a separate agreement)",
       "params_total_b": 95.2,
       "params_active_b": 6.7,
-      "aa_index": 36,
+      "aa_index": 33,
       "aa_effort": "max",
       "eci": null,
-      "cost_per_task_usd": 0.48,
+      "cost_per_task_usd": 0.56,
       "price_in": 0.105,
       "price_out": 0.3,
       "price_cache_read": 0.0125,
       "status": "current",
-      "note": "Smaller Mistral 5 preview: a reasoning MoE (95B total, 7B active) with text and image input and 1M context. Scores 36 on AA v5.0.2 at max effort, the fifth-best open model, behind Amazon Ergo (38) and one above Tencent Hy4 (35), and the best AA has measured among open models of 40B–150B parameters, at about $0.48 per task. Mistral's preview API prices ($0.105/$0.30, $0.0125 cached). Weights on Hugging Face (NemoChonk-Nano-95B-A7B-Preview, MXFP4); Mistral says it runs on a single H100, so it should fit a 256GB Mac Studio, but there is no verified desktop run yet. Not on ECI."
+      "note": "Smaller Mistral 5 preview: a reasoning MoE (95B total, 7B active) with text and image input and 1M context. Scores 33 on AA v5.1 at max effort (36 on v5.0.2), the fifth-best open model, behind Amazon Ergo (35) and one above Tencent Hy4 (32), at about $0.56 per task. Mistral's preview API prices ($0.105/$0.30, $0.0125 cached). Weights on Hugging Face (NemoChonk-Nano-95B-A7B-Preview, MXFP4); Mistral says it runs on a single H100, so it should fit a 256GB Mac Studio, but there is no verified desktop run yet. Not on ECI."
     }
   ],
   "benchmarks": [
@@ -1459,55 +1478,45 @@
     }
   ],
   "history": {
-    "metric": "AA Intelligence Index v5.0.2 at release, frontier envelope",
+    "metric": "AA Intelligence Index v5.1, frontier envelope by release date",
     "closed_frontier": [
       {
-        "date": "2026-09-01",
-        "value": 49,
-        "model": "Claude Fable 5.1"
-      },
-      {
-        "date": "2026-09-03",
-        "value": 57,
-        "model": "GPT-6 Astra"
-      },
-      {
         "date": "2026-09-22",
-        "value": 59,
+        "value": 55,
         "model": "Claude Opus 5.5"
       },
       {
         "date": "2026-10-28",
-        "value": 60,
+        "value": 55,
         "model": "Gemini 4 Carbon"
       },
       {
         "date": "2026-11-09",
-        "value": 65,
+        "value": 62,
         "model": "Claude Fable 5.2"
       }
     ],
     "open_frontier": [
       {
-        "date": "2026-08-13",
-        "value": 23,
-        "model": "DeepSeek V4 Pro 0813"
+        "date": "2026-08-26",
+        "value": 26,
+        "model": "GLM-5.3-Flash"
       },
       {
-        "date": "2026-08-28",
-        "value": 32,
-        "model": "GLM-5.3"
+        "date": "2026-09-21",
+        "value": 27,
+        "model": "MiMo-V2.6-Pro"
       },
       {
         "date": "2026-11-04",
-        "value": 47,
+        "value": 43,
         "model": "Kimi K3.1 Pro"
       }
     ],
     "local_under_aud50k": [
       {
         "date": "2026-08-26",
-        "value": 28,
+        "value": 26,
         "model": "GLM-5.3-Flash on 256GB Mac Studio"
       }
     ]
@@ -1717,7 +1726,7 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-18",
+      "checked": "2026-12-19",
       "other_readings": [
         {
           "source": "METR research note",
@@ -1794,9 +1803,9 @@
       ]
     },
     "headline": [
-      "Anthropic's Claude Fable 5.2 (65) leads the Artificial Analysis index, now on version 5.0.2. OpenAI's new GPT-6.3 Astra, released on 11 December, is one point behind at 64 for about $6.13 per task, about a quarter of Fable 5.2's $26.54, and has taken the lead on Epoch's capabilities index (175.08 against Fable 5.2's 172.06). Google's Gemini 4 Neon (62, about $6.44), Gemini 4 Carbon (60) and Claude Opus 5.5 (59) follow. For value, GPT-6.2 Sol scores 57 at about $1.01 per task, Gemini 4 Hydrogen 54 at about $3.16 and GPT-6.1 Terra 51 at about $0.96. Meta's Muse Ember 1.1 scores 41 at about $0.08 per task, the cheapest model here scoring 30 or more.",
-      "Kimi K3.1 Pro (47) is the best open model, 18 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. MiniMax's new M4 matches it (47) at under half the cost per task, but its weights are not out yet. DeepSeek's V4.1 Flash 1214, released on 14 December, is the second-best open model (41, up nine points on the version it replaces) at about $0.86 per task. Mistral's new Mistral 5 Flash, a preview released on 17 December, is third (40, about $0.83 per task) and now the best open model from outside China, ahead of Amazon's Ergo (38, the best from the US), Mistral 5 Nano (36), Tencent Hy4 (35) and InclusionAI's Ling 3.2 Flash (33). Among smaller open models, Alibaba's Qwen4 35B A3B (25, with only 3B active parameters, at about $0.55 per task) leads Tencent's Hy4 flash (24, at about $0.06 per task) and InclusionAI's Ling-3.2-air (23); Nanbeige4.3-3B (15) is the best open model under 20B parameters.",
-      "An open model matching Claude Fable 5.2 (65) is expected around Mar 2027 (range Feb 2027 to May 2027); a version that runs on a desktop under AUD 50k about 2 months later. Today the best desktop model is GLM-5.3-Flash (28) on a 256GB Mac Studio."
+      "Anthropic's Claude Fable 5.2 (62) leads the Artificial Analysis index, which moved to version 5.1 on 18 December: a harder physics test and updated agent tasks lower scores by about 3 points on average, but the order at the top is unchanged. OpenAI's GPT-6.3 Astra is one point behind at 61 for about $8.06 per task, about a quarter of Fable 5.2's $32.63, and leads Epoch's capabilities index (174.7 against Fable 5.2's 172.51). Google's Gemini 4 Neon (59) is third, and Google's new Gemini Helium, released on 18 December, ties Gemini 4 Carbon and Claude Opus 5.5 at 55 for about $3.80 per task. For value, GPT-6.2 Sol scores 54 at about $1.14 per task and GPT-6.1 Terra 47 at about $1.08; Meta's Muse Ember 1.1 scores 37 at about $0.09, the cheapest model here scoring 30 or more.",
+      "Kimi K3.1 Pro (43) is the best open model, 19 points behind the closed frontier (62) and roughly 4 months behind on Epoch's lag estimate. MiniMax's M4 matches it (43) at well under half the cost per task, but its weights are not out yet. DeepSeek's V4.1 Flash 1214 is the second-best open model (38, about $0.97 per task), and Mistral 5 Flash, a preview released on 17 December, is third (37) and the best open model from outside China, ahead of Amazon's Ergo (35, the best from the US), Mistral 5 Nano (33) and Tencent Hy4 (32). Among smaller open models, Alibaba's Qwen4 35B A3B (24, with only 3B active parameters, at about $0.71 per task) leads Tencent's Hy4 flash (22, at about $0.07 per task). Several open models, including Ling 3.2 Flash, GLM-5.3 and Nanbeige4.3-3B, have no score on the new version yet.",
+      "An open model matching Claude Fable 5.2 (62) is expected around Mar 2027 (range Feb 2027 to May 2027); a version that runs on a desktop under AUD 50k about 2 months later. Today the best desktop model is GLM-5.3-Flash (26) on a 256GB Mac Studio."
     ],
     "founder": {
       "as_of": "2026-09-08",
@@ -2030,7 +2039,7 @@
       "status": "Shipping since 22 Sep 2026",
       "spec": "256 GB unified, 1.2 TB/s",
       "price": "≈AUD 17.5k",
-      "note": "Runs GLM-5.3-Flash (28) or MiMo-V2.6-Flash (27) at 4-bit."
+      "note": "Runs GLM-5.3-Flash (26 on AA v5.1) or MiMo-V2.6-Flash at 4-bit."
     },
     {
       "name": "Mac Studio M5 Ultra 512 GB",
@@ -2038,7 +2047,7 @@
       "status": "Orderable since 28 Oct 2026; deliveries quoted for late Jan 2027",
       "spec": "512 GB unified, 1.2 TB/s",
       "price": "US$22,299 (Apple US store)",
-      "note": "Would run GLM-5.3 (32) at 4-bit."
+      "note": "Would run GLM-5.3 (32 on AA v5.0.2; no v5.1 score yet) at 4-bit."
     },
     {
       "name": "Used dual EPYC + 1 TB DDR4",
@@ -2046,10 +2055,38 @@
       "status": "Available",
       "spec": "1 TB RAM, ≈170–200 GB/s real",
       "price": "≈AUD 13–15k",
-      "note": "Holds MiMo-V2.6-Pro (30) or Kimi K3, but only ≈3–6 tokens/s."
+      "note": "Holds MiMo-V2.6-Pro (27 on AA v5.1) or Kimi K3, but only ≈3–6 tokens/s."
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-18",
+      "kind": "model",
+      "title": "Google Gemini Helium",
+      "summary": "Successor to Gemini 4 Hydrogen at the same prices ($1.50/$7.50 per million tokens). AA index 55 at xhigh on v5.1, five points above Hydrogen and level with Gemini 4 Carbon and Claude Opus 5.5, at about $3.80 per task. Gemini API (free and paid tiers), Antigravity, the Gemini app and GitHub Copilot. Closed.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "benchmark",
+      "title": "Artificial Analysis Intelligence Index v5.1",
+      "summary": "FrontierPhysics replaces CritPt v2, AutomationBench-AA moves to 1.5 and GDP.pdf becomes agentic; weights unchanged. Scores fall about 3 points on average and costs per task rise, but the top three keep their order (Claude Fable 5.2 62, GPT-6.3 Astra 61, Gemini 4 Neon 59). Deprecated models are not re-scored.",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "benchmark",
+      "title": "Epoch ECI adds Tencent Hy4 and Mistral 5 Flash",
+      "summary": "GPT-6.3 Astra stays #1 (174.7) ahead of Claude Fable 5.2 (172.51). Tencent Hy4 (160.77) and Mistral 5 Flash Preview (160.37) enter as the second- and third-best open models, behind Kimi K3.1 Pro (161.1); other scores moved by under 0.6.",
+      "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "model",
+      "title": "OpenAI GPT-Live-1.2",
+      "summary": "New default real-time voice model in ChatGPT, adding full-duplex video. In the API as gpt-live-1.2 at $0.05 per minute for audio and $0.07 with video. Closed; not scored on the AA index.",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
     {
       "date": "2026-12-17",
       "kind": "model",
@@ -2301,34 +2338,6 @@
       "title": "Tencent Hy4 weights released (open)",
       "summary": "770B / 49B active multimodal MoE under the Tencent Hy License; with AA index 35 it is now the second-best open model, behind Kimi K3.1 Pro (46). 786 GB at FP8, so no desktop runs it.",
       "url": "https://huggingface.co/tencent/Hy4"
-    },
-    {
-      "date": "2026-11-18",
-      "kind": "model",
-      "title": "Google Gemini 4 Neon",
-      "summary": "New #3 on the AA index (61 at xhigh), one point above Gemini 4 Carbon at about $6.44 per task; $3/$15 per million tokens with no intro pricing. Gemini API, Antigravity and the Gemini app (Pro and Ultra); closed.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
-    },
-    {
-      "date": "2026-11-17",
-      "kind": "model",
-      "title": "Microsoft MAI Code 2 and MAI Code 2 Flash",
-      "summary": "Microsoft's coding models, announced at Ignite and available in GitHub Copilot. Microsoft claims 98% of GPT-6.1 Sol's coding score at 40% of the cost; no per-token prices and not yet scored on the AA index. Closed.",
-      "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
-    },
-    {
-      "date": "2026-11-17",
-      "kind": "model",
-      "title": "Tencent Hy4 flash weights released (open)",
-      "summary": "220B / 12B active multimodal MoE with 1M context under the Tencent Hy License (Apache-based, with terms for large model-as-a-service operators). Not yet scored on the AA index; the smallest official checkpoint is 287 GB (FP8). Full Hy4 weights are still not out.",
-      "url": "https://huggingface.co/tencent/Hy4-flash"
-    },
-    {
-      "date": "2026-11-17",
-      "kind": "benchmark",
-      "title": "Epoch: how good are Fable 5.2 and GPT-6.2 Astra at real work?",
-      "summary": "Six models hand-graded on four open-ended tasks from Epoch's own work; none met its employee standard. Fable 5.2 reached 97.5% on a 16-hour contractor task; GPT-6.2 Astra averaged 65%, 17 points below Fable 5.2 despite a near-tied ECI.",
-      "url": "https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work"
     }
   ],
   "sources": [
@@ -2663,6 +2672,14 @@
     {
       "title": "Artificial Analysis: GPT-6.3 Astra is 1 point behind Claude Fable 5.2",
       "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    },
+    {
+      "title": "Artificial Analysis Intelligence Index v5.1",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+    },
+    {
+      "title": "Google: Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
     }
   ],
   "changelog": [
@@ -2925,6 +2942,16 @@
       "date": "2026-12-18",
       "what": "Added Mistral 5 Flash (Mistral, open preview, released 17 Dec, 422.1B/24.1B active, AA 40 at max, $0.21/$0.60 per million tokens, $0.025 cached, $0.83 per task) and Mistral 5 Nano (open preview, 17 Dec, 95.2B/6.7B active, AA 36 at max, $0.105/$0.30, $0.0125 cached, $0.48 per task). Flash is now the third-best open model and the best from outside China, so rank notes for DeepSeek V4.1 Flash 1214, Amazon Ergo (now fourth; best US open model), Tencent Hy4 (sixth), Ling 3.2 Flash (seventh), GLM-5.3 and DeepSeek V4.1 Flash 1017 (joint eighth), ERNIE 5.5 Flash Preview (joint tenth), MiMo-V2.6-Pro, Inkling 2 Small and Mistral Large 4, and headline 2, were updated. ChatGPT Plus note corrected: it said new chats start on GPT-6.2 Sol. Release items added for Mistral 5 and Gemini Live 1 / Live Duplex 1; the two oldest (2026-11-17: JoyAI-VL-Preview; OpenAI GPT-6.2 Astra and GPT-6.2 Sol) dropped to keep 40.",
       "why": "Mistral's announcement (mistral.ai/news/mistral-5/, 17 Dec: preview releases, open weights under the Mistral 5 Ecosystem Open-Weight License, modified MIT with a separate agreement for model-as-a-service or above US$1B revenue; preview prices Flash $0.21/$0.025/$0.60, Nano $0.105/$0.0125/$0.30) and the Hugging Face cards (huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview and NemoChonk-Nano-95B-A7B-Preview: 422.1B/24.1B and 95.2B/6.7B, 1M context, text and image input, Nano MXFP4 on 1 H100, Flash 8 H100 or 2 B200). AA's own pages (artificialanalysis.ai/models/mistral-5-0-flash and /models/mistral-5-0-nano) confirm open weights, release 17 Dec, 40 and 36 on v5.0.2 at max, and $0.83 and $0.48 per task; AA's /models FAQ ranks Flash #3 among open models after Kimi K3.1 Pro (47) and DeepSeek V4.1 Flash 1214 (41). Neither beats the open envelope (47); Nano has no verified desktop run, so local history is unchanged. ChatGPT Plus: help.openai.com/articles/11909943 (updated 17 Dec) says Plus Work-tab chats can start on GPT-6.3 Astra at Light reasoning and the combined layout starts on Instant; learn.chatgpt.com/docs/models recommends GPT-6.2 Sol for everyday coding and names no fixed default, so default_model stays gpt-6-2-sol. Gemini Live 1: blog.google post of 16 Dec, prices from aistudio.google.com/docs/pricing; not added to models (voice models, no index score). Checked with no change: AA index v5.0.2 and every other tracked score and cost per task on the leaderboard match; Epoch's ECI file matches every stored value and still lacks DeepSeek V4.1 Flash 1214, MiniMax M4 and Step 5; METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 24 Nov; claude.com/pricing (Pro $20 with Fable on usage credits; Max $100 and Ultra $200 with equal API credit and Fable up to half the weekly limit; Ultra no 5-hour limit for verified accounts) and code.claude.com model-config (Opus 5.5 default on Pro, Max and Ultra; no Fable default) match; learn.chatgpt.com/docs/pricing (Plus GPT-6.3 Astra 18-150, GPT-6.2 Sol 17-180, GPT-6.1 Terra 35-285 per 5 hours; Pro has no 5-hour limit) and developers.openai.com/api/docs/guides/chatgpt-api-credits (Pro $100/$200/$500 monthly API credit, not usable for Codex) match; OpenAI and Google API prices match; Anthropic's 16-17 Dec posts (Arm hardware standard, Claude Conjectures) are not releases; no OpenAI, Meta, DeepSeek, Z.ai or Moonshot news after 15 Dec; MiniMax M4 weights still not on Hugging Face; NVIDIA has no Vera Rubin or DGX Station news. FX (x-rates 1.550254 AUD per USD, 17 Dec 20:44 UTC) -0.2%, unchanged. No forecast parameter changed. Not verified today: x.ai news (403), Qwen's new blog (qwen.ai), AMD newsroom (timed out), Apple's 512GB Mac Studio price and delivery."
+    },
+    {
+      "date": "2026-12-19",
+      "what": "Index re-baseline: Artificial Analysis moved from v5.0.2 to v5.1 on 18 Dec. index.version v5.0.2 -> v5.1, and every aa_index and cost_per_task_usd set to AA's v5.1 values (e.g. Claude Fable 5.2 65 -> 62, $26.54 -> $32.63; GPT-6.3 Astra 64 -> 61; Gemini 4 Neon 62 -> 59; Gemini 4 Carbon 60 -> 55; Claude Opus 5.5 59 -> 55; GPT-6.2 Sol 57 -> 54; Kimi K3.1 Pro 47 -> 43; GLM-5.3-Flash 28 -> 26). Models AA has not scored on v5.1 now have aa_index, aa_effort and cost_per_task_usd null, with the v5.0.2 score kept in the note: GPT-6.2 Astra, Claude Fable 5.1, GPT-6 Astra, Gemini 4 Argon, GPT-6.1 Sol, Muse Ember, Mistral Large 4 Preview, GLM-5.3, MiniMax M3.1 Flash, JoyAI-VL-Preview, Muse Spark Open, MiMo-V2.6-Flash, Agnes 2.5 Pro Theta, Ling-3.2-air, DeepSeek V4 Pro 0813, Qwen 3.8 27B, Nanbeige4.3-33B, JT-4.1 Flash, Mi:dm K 3.0 Pro, MiniCPM5-15B-A2.5B, Ling 3.2 Flash, Nanbeige4.3-3B and Nex N3-Flash-Preview. History rebuilt on v5.1: closed_frontier is now Claude Opus 5.5 55 (22 Sep), Gemini 4 Carbon 55 (28 Oct), Claude Fable 5.2 62 (9 Nov); Claude Fable 5.1 and GPT-6 Astra removed (no v5.1 score). open_frontier is now GLM-5.3-Flash 26 (26 Aug), MiMo-V2.6-Pro 27 (21 Sep), Kimi K3.1 Pro 43 (4 Nov); DeepSeek V4 Pro 0813 and GLM-5.3 removed (no v5.1 score) and replaced by the two earliest open models AA did re-score, so the series keeps at least 2 points. local_under_aud50k: GLM-5.3-Flash 28 -> 26. Headlines, all model notes that quote AA scores, and the three hardware notes that quote scores were rewritten.",
+      "why": "AA's announcement (artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1, 18 Dec): FrontierPhysics replaces CritPt v2 (Hard Subset) at the same 10% weight, AutomationBench-AA moves from 1.0.6 to 1.5, GDP.pdf moves to v1.1 (agentic); category weights unchanged; scores fall about 3 points on average and costs rise. AA's changelog (artificialanalysis.ai/changelog, 18 Dec) lists the change. Values come from artificialanalysis.ai/leaderboards/models and model pages read on 19 Dec; two independent reads of the leaderboard agreed on all 22 overlapping models. Deprecated models' pages show N/A on v5.1 (AA: deprecated models are benchmarked less often), except DeepSeek V4.1 Flash 1017 (31). Several current models also show no v5.1 score yet. Mixing v5.0.2 and v5.1 numbers would make rankings and the envelopes wrong, so unscored models are null rather than carried over. The early open envelope may understate Aug–Sep 2026 because GLM-5.3 (32 on v5.0.2) and DeepSeek V4 Pro 0813 have no v5.1 score. No forecast parameter changed: the closed growth and open-lag ranges are in points per month and months, and AA says the shift is roughly uniform; revisit when a trailing fit on v5.1 is possible. Headline 3's dates are unchanged because they are lag-based."
+    },
+    {
+      "date": "2026-12-19",
+      "what": "Added Gemini Helium (Google, closed, released 18 Dec, AA 55 at xhigh on v5.1, $1.50/$7.50 per million tokens, $0.075 cached, $3.80 per task). Gemini 4 Hydrogen status current -> superseded. ECI refreshed from Epoch's 18 Dec file: GPT-6.3 Astra 175.08->174.7; Claude Fable 5.2 172.06->172.51; GPT-6.2 Astra 170.54->170.9; Gemini 4 Neon 170.48->170.46; GPT-6 Astra 168.71->169.14; Gemini 4 Carbon 168.64->169.05; GPT-6.2 Sol 168.18->168.53; GPT-6.1 Sol 167.9->168.29; Claude Opus 5.5 167.79->168.18; GPT-6.1 Terra 166.77->167.06; Gemini 4 Argon 166.1->166.47; Claude Fable 5.1 166.05->166.36; Claude Sonnet 5.5 165.74->166.01; Gemini 4 Hydrogen 165.58->165.85; Claude Opus 5 164.11->164.4; Muse Wonder 161.26->161.45; Kimi K3.1 Pro 160.9->161.1; Muse Ember 1.1 160.25->160.55; Claude Haiku 5.5 160.1->160.25; Qwen4 Max 159.75->159.89; DeepSeek V4.1 Flash 1017 158.89->159.03; Inkling 2 Small 158.87->159.02; Kimi K3 158.38->158.48; Muse Ember 158.16->158.31; Amazon Ergo 157.71->157.17; GLM-5.3 156.97->157.06; DeepSeek V4.1 Flash 156.82->156.9; GLM-5.4 156.66->157.17; Grok 4.7 156.51->156.57; DeepSeek V4 Pro 0813 155.84->155.89; Muse Spark Open 155.56->155.57; Mistral Large 4 154.91->154.98; GLM-5.3-Flash 153.64->153.66; Mistral Large 4 Preview 152.98->153.01; Inkling 2 Mini 151.55->151.51; Qwen 3.8 27B 151.49->151.43; Qwen4 35B A3B 151.21->151.28; Tencent Hy4 None->160.77; Mistral 5 Flash None->160.37. Release items added for Gemini Helium, AA v5.1, the ECI refresh and GPT-Live-1.2; oldest dropped to keep 40: 2026-11-18 Google Gemini 4 Neon; 2026-11-17 Microsoft MAI Code 2 and MAI Code 2 Flash; 2026-11-17 Tencent Hy4 flash weights released (open); 2026-11-17 Epoch: how good are Fable 5.2 and GPT-6.2 Astra at real work?.",
+      "why": "Gemini Helium: Google's post (blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/, 18 Dec) and the Gemini API changelog (aistudio.google.com/docs/changelog: gemini-helium 'succeeds gemini-4-hydrogen', generally available on free and paid tiers, 1M context); prices from aistudio.google.com/docs/pricing; AA (artificialanalysis.ai/models/gemini-helium and its 18 Dec article) gives 55 at xhigh, 50 at high, $3.80 per task, proprietary. Hydrogen has no shutdown date, but Google names Helium as its successor at the same prices, so Hydrogen is superseded, like GPT-6.2 Astra. It beats no envelope (55 < 62). ECI: epoch.ai/data/eci_scores.csv, 'Updated Dec. 18, 2026' on epoch.ai/benchmarks/eci; still no Gemini Helium, DeepSeek V4.1 Flash 1214, MiniMax M4, Mistral 5 Nano or Step 5. GPT-Live-1.2: openai.com/index/introducing-gpt-live-1-2/ and developers.openai.com/api/docs/pricing (per-minute prices); a voice model, so not added to models (as with Gemini Live). Checked with no change: METR's TH1.1 file still ends at Claude Mythos Preview; its only post after 11 Dec (17 Dec, Hawk evaluation platform) gives no time horizon. Anthropic, OpenAI and Google API prices match. claude.com/pricing, code.claude.com/docs/en/model-config (Opus 5.5 default on Pro, Max, Ultra, Team and Enterprise from v2.1.280; no Fable default), support.claude.com (Max 5x, Ultra 10x Pro, no 5-hour limit for verified Ultra accounts, $100/$200 API credit), learn.chatgpt.com/docs/pricing (Plus GPT-6.3 Astra 18-150, GPT-6.2 Sol 17-180, GPT-6.1 Terra 35-285 per 5 hours; Pro has no 5-hour limit) and developers.openai.com/api/docs/guides/chatgpt-api-credits match the plan notes. No MiniMax M4 weights on Hugging Face; MAI Code 2.1 still not in Copilot or Foundry; no new Anthropic, Meta, Mistral, DeepSeek, Z.ai or Qwen models; no NVIDIA, Apple or AMD hardware news. FX (x-rates 1.546272 AUD per USD, 18 Dec 20:45 UTC) -0.4%, unchanged. Not added: aggregator-only items (Nex-IC, a Thinking Machines real-time preview). Not verified today: x.ai news (403), Kimi's price table (did not render), Apple's 512GB Mac Studio price and delivery, AMD newsroom (timed out), and DeepSeek V4 Pro 0813's model page (404; its leaderboard row shows no v5.1 score)."
     }
   ]
 }
