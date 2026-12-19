@@ -2,6 +2,10 @@
 
 Code and method changes. Daily data changes are logged inside `ai-dashboard/data/latest.json` → `changelog`.
 
+## 2026-12-19 — v1.9
+- **What:** Added a rocket emoji (🚀) to the tracker's tab title and on-page heading in `ai-dashboard/index.html`.
+  **Why:** Owner request.
+
 ## 2026-10-27 — v1.8
 - **What:** The daily job's backup of yesterday's data moves from `/tmp/previous.json` to `tracker/.work/previous.json` (git-ignored).
   **Why:** The job's permission mode refuses writes outside the repo, so `cp … /tmp/` failed every run and the agent had to improvise a backup (26 Oct run report).
