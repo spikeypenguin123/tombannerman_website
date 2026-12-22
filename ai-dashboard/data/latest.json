@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T06:50:47+10:00",
+  "updated_at": "2026-12-23T06:48:45+10:00",
   "update_schedule": "Daily 07:00 Australia/Brisbane (AEST, UTC+10)",
   "index": {
     "name": "Artificial Analysis Intelligence Index",
@@ -25,12 +25,12 @@
       "aa_index": 65,
       "aa_effort": "max",
       "eci": null,
-      "cost_per_task_usd": 11.37,
+      "cost_per_task_usd": 11.56,
       "price_in": 4.0,
       "price_out": 20.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "#1 on AA index v5.1 (65 at max; 62 at xhigh and 59 at medium, the default), three points ahead of Claude Fable 5.2 (62) and four ahead of GPT-6.3 Astra (61), at about $11.37 per task, about a third of Fable 5.2's $32.63. Same prices as Opus 5.5 ($4/$20, $0.20 cached; fast mode $8/$40), with 1M context at no surcharge. Anthropic's own table: Terminal-Bench 4.1 73.0% (Opus 5.5 69.2%, Fable 5.2 68.0%, GPT-6.3 Astra 67.3%); AutomationBench 1.5 63.0%, behind Gemini 4 Neon (71.0%). Very verbose at max (199k output tokens per task). In the API and on all paid Claude plans; the 'opus' alias and Claude Code's Opus default point to it from v2.1.354 (Enterprise excepted). Not yet on ECI; size not disclosed."
+      "note": "#1 on AA index v5.1 (65 at max; 62 at xhigh and 59 at medium, the default), three points ahead of Claude Fable 5.2 (62) and four ahead of GPT-6.3 Astra (61), at about $11.56 per task, about a third of Fable 5.2's $32.63. Same prices as Opus 5.5 ($4/$20, $0.20 cached; fast mode $8/$40), with 1M context at no surcharge. Anthropic's own table: Terminal-Bench 4.1 73.0% (Opus 5.5 69.2%, Fable 5.2 68.0%, GPT-6.3 Astra 67.3%); AutomationBench 1.5 63.0%, behind Gemini 4 Neon (71.0%). Very verbose at max (199k output tokens per task). In the API and on all paid Claude plans; the 'opus' alias and Claude Code's Opus default point to it from v2.1.354 (Enterprise excepted). Not yet on ECI; size not disclosed."
     },
     {
       "id": "claude-fable-5-2",
@@ -49,7 +49,7 @@
       "price_out": 40.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "#2 on AA index v5.1 (62), three points behind Claude Opus 5.6 (65) and one ahead of GPT-6.3 Astra (61), but the most expensive model AA has run ($32.63 per task; very verbose), about three times Opus 5.6's $11.37 and four times GPT-6.3 Astra's $8.06. #3 on ECI (172.11), behind OpenAI's restricted GPT-Ada (177.39) and GPT-6.3 Astra (174.75), and ahead of GPT-6.2 Astra (171.07). Cheaper than Fable 5.1. Mythos 5.2 is the same model without cyber and biology safeguards, for verified organisations only."
+      "note": "#2 on AA index v5.1 (62), three points behind Claude Opus 5.6 (65) and one ahead of GPT-6.3 Astra (61), but the most expensive model AA has run ($32.63 per task; very verbose), about three times Opus 5.6's $11.56 and four times GPT-6.3 Astra's $8.06. #3 on ECI (172.11), behind OpenAI's restricted GPT-Ada (177.39) and GPT-6.3 Astra (174.75), and ahead of GPT-6.2 Astra (171.07). Cheaper than Fable 5.1. Mythos 5.2 is the same model without cyber and biology safeguards, for verified organisations only."
     },
     {
       "id": "gpt-6-3-astra",
@@ -101,12 +101,12 @@
       "aa_index": 59,
       "aa_effort": "max",
       "eci": null,
-      "cost_per_task_usd": 7.82,
+      "cost_per_task_usd": 7.89,
       "price_in": 2.0,
       "price_out": 10.0,
       "price_cache_read": 0.1,
       "status": "current",
-      "note": "59 on AA v5.1 at max (54 at high, the default), level with Gemini 4 Neon and seven points above Sonnet 5.5 (52), at about $7.82 per task. Same prices as Sonnet 5.5 ($2/$10, $0.10 cached), half Opus 5.6's. The new default model on Claude's Free plan. Anthropic's own table: Terminal-Bench 4.1 67.9% (Sonnet 5.5 68.8%), FrontierCode 2.0 52.1% (Sonnet 5.5 42.2%). Very verbose at max (221k output tokens per task). Not yet on ECI; size not disclosed."
+      "note": "59 on AA v5.1 at max (54 at high, the default), level with Gemini 4 Neon and seven points above Sonnet 5.5 (52), at about $7.89 per task. Same prices as Sonnet 5.5 ($2/$10, $0.10 cached), half Opus 5.6's. The new default model on Claude's Free plan. Anthropic's own table: Terminal-Bench 4.1 67.9% (Sonnet 5.5 68.8%), FrontierCode 2.0 52.1% (Sonnet 5.5 42.2%). Very verbose at max (221k output tokens per task). Not yet on ECI; size not disclosed."
     },
     {
       "id": "gemini-4-neon",
@@ -315,7 +315,7 @@
       "price_out": 10.0,
       "price_cache_read": 0.2,
       "status": "current",
-      "note": "Best open model on AA v5.1 (43, down from 47 on v5.0.2), five points ahead of DeepSeek V4.1 Flash 1214 (38) and level with the still-closed MiniMax M4, and on ECI (161.07). API launch 23 Oct; weights on Hugging Face since 4 Nov (MXFP4, about 1.5 TB; AA still labels it proprietary), too large for any desktop machine. Highest Terminal-Bench 4.0 score AA has measured (67%)."
+      "note": "Best open model on AA v5.1 (43, down from 47 on v5.0.2), five points ahead of DeepSeek V4.1 Flash 1214 (38) and level with the still-closed MiniMax M4 and Moonshot's own Kimi K3.2 Flash (weights not yet out), and on ECI (161.07). API launch 23 Oct; weights on Hugging Face since 4 Nov (MXFP4, about 1.5 TB; AA still labels it proprietary), too large for any desktop machine. Highest Terminal-Bench 4.0 score AA has measured (67%)."
     },
     {
       "id": "minimax-m4",
@@ -334,7 +334,45 @@
       "price_out": 3.1,
       "price_cache_read": 0.05,
       "status": "current",
-      "note": "MiniMax's new flagship: a natively multimodal MoE (2.74T total, 66B active) with 1M context. Scores 43 on AA v5.1, level with Kimi K3.1 Pro, the best open model, at about $1.91 per task, well under half Kimi's $4.59. Very verbose (143M output tokens on the v5.0.2 index). MiniMax's API prices. Weights not yet public (no M4 repo on Hugging Face as of 19 Dec): MiniMax says it hopes to open-source them within weeks after safety reviews, so it is listed as closed until they appear. Not yet on ECI."
+      "note": "MiniMax's new flagship: a natively multimodal MoE (2.74T total, 66B active) with 1M context. Scores 43 on AA v5.1, level with Kimi K3.1 Pro, the best open model, at about $1.91 per task, well under half Kimi's $4.59. Very verbose (143M output tokens on the v5.0.2 index). MiniMax's API prices. Weights not yet public (no M4 repo on Hugging Face as of 19 Dec): MiniMax says it hopes to open-source them within weeks after safety reviews, so it is listed as closed until they appear. Kimi K3.2 Flash (21 Dec) also scores 43 at a lower $1.54 per task. Not yet on ECI."
+    },
+    {
+      "id": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "lab": "Moonshot AI",
+      "released": "2026-12-21",
+      "weights": "closed",
+      "license": null,
+      "params_total_b": null,
+      "params_active_b": null,
+      "aa_index": 43,
+      "aa_effort": "max",
+      "eci": null,
+      "cost_per_task_usd": 1.54,
+      "price_in": 0.3,
+      "price_out": 1.2,
+      "price_cache_read": 0.006,
+      "status": "current",
+      "note": "Moonshot's first Flash model, which it says complements rather than replaces Kimi K3.1 Pro (for example as a fast subagent): always reasons (max effort by default), text, image and video input, 1M context. Scores 43 on AA v5.1, level with Kimi K3.1 Pro (the best open model) and MiniMax M4, at about $1.54 per task, a third of K3.1 Pro's $4.59 and below M4's $1.91; very verbose (277k output tokens per task, 3.4x K3.1 Pro). Moonshot's prices ($0.30/$1.20, $0.006 cached, flat across the 1M context), though the model is not yet self-serve on the Kimi API (contact sales). Weights not yet published: AA says Moonshot plans to release them in the coming weeks with the licence announced then, so it is listed as closed until they appear. Moonshot's own table includes AutomationBench-AA 76.0 and OSWorld v2.1 82.1. Size not disclosed; not yet on ECI."
+    },
+    {
+      "id": "subq-savant-1-5",
+      "name": "SubQ Savant 1.5",
+      "lab": "Subquadratic",
+      "released": "2026-12-21",
+      "weights": "closed",
+      "license": null,
+      "params_total_b": null,
+      "params_active_b": null,
+      "aa_index": 37,
+      "aa_effort": "max",
+      "eci": null,
+      "cost_per_task_usd": 0.89,
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "price_cache_read": 0.01,
+      "status": "current",
+      "note": "First model from Subquadratic that AA has benchmarked: a reasoning model with text and image input and a 4M-token context. Scores 37 on AA v5.1 at max, level with GLM-5.4, Muse Ember 1.1 and Mistral 5 Flash, at about $0.89 per task. 51 on AA's Coding Agent Index v2.1 (run in Claude Code, about $0.49 per task), on AA's score-versus-cost Pareto frontier. Subquadratic's API prices ($0.10/$0.50, $0.01 cached) as listed by AA. Size not disclosed; not on ECI."
     },
     {
       "id": "qwen4-max",
@@ -1336,12 +1374,12 @@
       "aa_index": 33,
       "aa_effort": "max",
       "eci": 157.19,
-      "cost_per_task_usd": 0.56,
+      "cost_per_task_usd": 0.58,
       "price_in": 0.105,
       "price_out": 0.3,
       "price_cache_read": 0.0125,
       "status": "current",
-      "note": "Smaller Mistral 5 preview: a reasoning MoE (95B total, 7B active) with text and image input and 1M context. Scores 33 on AA v5.1 at max effort (36 on v5.0.2), the fifth-best open model, behind Amazon Ergo (35) and one above Tencent Hy4 (32), at about $0.56 per task. Mistral's preview API prices ($0.105/$0.30, $0.0125 cached). Weights on Hugging Face (NemoChonk-Nano-95B-A7B-Preview, MXFP4); Mistral says it runs on a single H100, so it should fit a 256GB Mac Studio, but there is no verified desktop run yet. 157.19 on ECI (listed as Mistral 5 Nano Preview)."
+      "note": "Smaller Mistral 5 preview: a reasoning MoE (95B total, 7B active) with text and image input and 1M context. Scores 33 on AA v5.1 at max effort (36 on v5.0.2), the fifth-best open model, behind Amazon Ergo (35) and one above Tencent Hy4 (32), at about $0.58 per task. Mistral's preview API prices ($0.105/$0.30, $0.0125 cached). Weights on Hugging Face (NemoChonk-Nano-95B-A7B-Preview, MXFP4); Mistral says it runs on a single H100, so it should fit a 256GB Mac Studio, but there is no verified desktop run yet. 157.19 on ECI (listed as Mistral 5 Nano Preview)."
     },
     {
       "id": "muse-glimmer-1-5",
@@ -1812,8 +1850,17 @@
       },
       "suite_ceiling_minutes": 960,
       "status": "Newest measurement: Claude Mythos Preview (early checkpoint, released Apr 2026), about 17 h at 50% success (95% CI 8.5–55 h) and about 3 h at 80% (1.6–6.6 h). The 50% figure is above the 16 h where METR says its task suite stops being reliable. Newer models have been measured only on METR's new combined task suite (20 Nov: GPT-6 Astra about 40 h, Claude Opus 5.5 about 39 h; see other readings), which METR says gives lower values than the old suite, so those are not on this chart. Today's values are projections at METR's post-2023 doubling time of 3.4–5.2 months (METR's new suite gives 3.6 months, inside that band); the 80% series has doubled at the same pace (about every 4.4 months since 2023 on METR's data).",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "other_readings": [
+        {
+          "source": "METR review of a developer's evidence",
+          "subject": "Amazon Ergo",
+          "date": "2026-12-22",
+          "p50": null,
+          "p80": null,
+          "note": "No time horizon published. METR reviewed benchmark scores and questionnaire answers supplied by Amazon and concludes Ergo's loss-of-control risks are unlikely to be greater than those of the most capable publicly available frontier models.",
+          "url": "https://metr.org/blog/2026-12-22-amazon-ergo/"
+        },
         {
           "source": "METR research note",
           "subject": "AI uplift on a fixed research task (Fable 5 vs Claude Opus 4.6)",
@@ -1889,8 +1936,8 @@
       ]
     },
     "headline": [
-      "Anthropic's Claude Opus 5.6, released on 21 December, now leads the Artificial Analysis index at 65, three points ahead of Claude Fable 5.2 (62), for about $11.37 per task, about a third of Fable 5.2's $32.63, at the same token prices as Opus 5.5. OpenAI's GPT-6.3 Astra is third (61, about $8.06 per task), and Claude Sonnet 5.6, also released on 21 December, ties Google's Gemini 4 Neon at 59. On Epoch's capabilities index, OpenAI's GPT-Ada, a new model open only to selected partners, leads at 177.39, ahead of GPT-6.3 Astra (174.75); Opus 5.6 is not listed there yet. For value, GPT-6.2 Sol scores 54 at about $1.14 per task and GPT-6.1 Terra 47 at about $1.08; Meta's Muse Ember 1.1 scores 37 at about $0.09, the cheapest model here scoring 30 or more.",
-      "Kimi K3.1 Pro (43) is the best open model, 22 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. MiniMax's M4 matches it (43) at well under half the cost per task, but its weights are not out yet. DeepSeek's V4.1 Flash 1214 is the second-best open model (38, about $0.97 per task), and Mistral 5 Flash, a preview released on 17 December, is third (37) and the best open model from outside China, ahead of Amazon's Ergo (35, the best from the US), Mistral 5 Nano (33) and Tencent Hy4 (32). Among smaller open models, Meta's Muse Glimmer 1.5, released on 18 December under Apache 2.0, now leads at 31 with 30B parameters, ahead of Alibaba's Qwen4 35B A3B (24, with only 3B active parameters, at about $0.71 per task) and Tencent's Hy4 flash (22, at about $0.07 per task). Several open models, including GLM-5.3 and Nanbeige4.3-3B, have no score on the new version yet.",
+      "Anthropic's Claude Opus 5.6, released on 21 December, now leads the Artificial Analysis index at 65, three points ahead of Claude Fable 5.2 (62), for about $11.56 per task, about a third of Fable 5.2's $32.63, at the same token prices as Opus 5.5. OpenAI's GPT-6.3 Astra is third (61, about $8.06 per task), and Claude Sonnet 5.6, also released on 21 December, ties Google's Gemini 4 Neon at 59. On Epoch's capabilities index, OpenAI's GPT-Ada, a new model open only to selected partners, leads at 177.39, ahead of GPT-6.3 Astra (174.75); Opus 5.6 is not listed there yet. For value, GPT-6.2 Sol scores 54 at about $1.14 per task and GPT-6.1 Terra 47 at about $1.08; Meta's Muse Ember 1.1 scores 37 at about $0.09, the cheapest model here scoring 30 or more.",
+      "Kimi K3.1 Pro (43) is the best open model, 22 points behind the closed frontier (65) and roughly 4 months behind on Epoch's lag estimate. Two models without public weights yet match it at 43 for far less per task: MiniMax's M4 (about $1.91) and Moonshot's own Kimi K3.2 Flash, released on 21 December (about $1.54); both labs say the weights are coming. DeepSeek's V4.1 Flash 1214 is the second-best open model (38, about $0.97 per task), and Mistral 5 Flash, a preview released on 17 December, is third (37) and the best open model from outside China, ahead of Amazon's Ergo (35, the best from the US), Mistral 5 Nano (33) and Tencent Hy4 (32). Among smaller open models, Meta's Muse Glimmer 1.5, released on 18 December under Apache 2.0, now leads at 31 with 30B parameters, ahead of Alibaba's Qwen4 35B A3B (24, with only 3B active parameters, at about $0.71 per task) and Tencent's Hy4 flash (22, at about $0.07 per task). Several open models, including GLM-5.3 and Nanbeige4.3-3B, have no score on the new version yet.",
       "An open model matching Claude Opus 5.6 (65) is expected around Apr 2027 (range Mar 2027 to Jun 2027); a version that runs on a desktop under AUD 50k about 2 months later. Today the best model shown running on a desktop or laptop is Meta's Muse Glimmer 1.5 (31), which Meta demonstrates on a 64GB MacBook Pro; until 18 December it was GLM-5.3-Flash (26) on a 256GB Mac Studio."
     ],
     "founder": {
@@ -2145,6 +2192,20 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-21",
+      "kind": "model",
+      "title": "Moonshot Kimi K3.2 Flash",
+      "summary": "Moonshot's first Flash model, meant to work alongside Kimi K3.1 Pro. AA index 43 at max on v5.1, level with K3.1 Pro and MiniMax M4, at about $1.54 per task ($0.30/$1.20 per million tokens; sales-only for now). 1M context with image and video input. Weights promised in the coming weeks; closed until then.",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "model",
+      "title": "Subquadratic SubQ Savant 1.5",
+      "summary": "Reasoning model with a 4M-token context. AA index 37 at max on v5.1 at about $0.89 per task ($0.10/$0.50 per million tokens), and 51 on AA's Coding Agent Index. Closed.",
+      "url": "https://artificialanalysis.ai/articles/subq-savant-1-5"
+    },
     {
       "date": "2026-12-21",
       "kind": "model",
@@ -2410,20 +2471,6 @@
       "title": "Artificial Analysis Intelligence Index v5.0.2",
       "summary": "Terminal-Bench 4.1 verifiers and a FrontierCode 2.0 regrade, applied to existing runs. Small moves: Gemini 4 Neon 61 → 62 (now level with GPT-6.2 Astra), Kimi K3.1 Pro 46 → 47, Gemini 4 Argon 50 → 51, Claude Haiku 5.5 36 → 37, DeepSeek V4.1 Flash 1017 33 → 32.",
       "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
-    },
-    {
-      "date": "2026-11-23",
-      "kind": "model",
-      "title": "Baidu ERNIE 5.5 Flash Preview (open, Apache 2.0)",
-      "summary": "280B / 14B active text MoE with 1M context; AA index 31 (scored 26 Nov), level with Inkling 2 Small, at about $1.14 per task ($0.28/$1.13 per million tokens). 166 GB checkpoint.",
-      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
-    },
-    {
-      "date": "2026-11-23",
-      "kind": "model",
-      "title": "InclusionAI Ling-3.2-air (open, MIT)",
-      "summary": "124B / 5.5B active multimodal MoE with 1M context; AA index 23, three points above Inkling 2 Mini and Qwen 3.8 27B. No public API. A day earlier InclusionAI also released LingSante-3.1-flash, a 560B medical model with no index score.",
-      "url": "https://artificialanalysis.ai/models/ling-3-2-air"
     }
   ],
   "sources": [
@@ -3056,6 +3103,11 @@
       "date": "2026-12-22",
       "what": "Added Claude Opus 5.6 (Anthropic, closed, released 21 Dec, AA 65 at max on v5.1, $4/$20 per million tokens, $0.20 cached, $11.37 per task), Claude Sonnet 5.6 (closed, 21 Dec, AA 59 at max, $2/$10, $0.10 cached, $7.82 per task) and GPT-Ada (OpenAI, closed, restricted to Voyager partners, 21 Dec, ECI 177.39, no AA score or prices). Claude Opus 5.5 and Claude Sonnet 5.5 status current -> superseded. history.closed_frontier: appended Claude Opus 5.6 65 (21 Dec), above Claude Fable 5.2 (62). Headlines rewritten: headline 1 for the new leaders, headline 2 gap 19 -> 22 points, headline 3 open-model milestone now names Claude Opus 5.6 (65): around Apr 2027 (Mar to Jun 2027), from the unchanged open-lag parameters applied to its 21 Dec release. Claude Pro, Max and Ultra default_model claude-opus-5-5 -> claude-opus-5-6, Pro note's Claude Code version updated, and the temporary 2x usage offer (21 Dec to 3 Jan) added to all three notes. ECI refreshed from Epoch's current file: GPT-6.3 Astra 174.7->174.75; Claude Fable 5.2 172.51->172.11; GPT-6.2 Astra 170.9->171.07; Gemini 4 Neon 170.46->170.9; Gemini 4 Carbon 169.05->169.62; Claude Opus 5.5 168.18->168.29; GPT-6.2 Sol 168.53->169.37; Claude Sonnet 5.5 166.01->165.92; Gemini 4 Hydrogen 165.85->165.64; Kimi K3.1 Pro 161.1->161.07; Muse Wonder 161.45->161.67; Qwen4 Max 159.89->159.55; Amazon Ergo 157.17->157.21; Claude Fable 5.1 166.36->166.24; GPT-6 Astra 169.14->169.43; Gemini 4 Argon 166.47->166.49; GPT-6.1 Sol 168.29->168.02; Claude Opus 5 164.4->164.25; GPT-6.1 Terra 167.06->167.51; Tencent Hy4 160.77->160.31; Inkling 2 Small 159.02->158.45; Grok 4.7 156.57->156.23; Claude Haiku 5.5 160.25->160.05; Muse Ember 158.31->158.07; Muse Ember 1.1 160.55->160.23; Mistral Large 4 154.98->153.9; Mistral Large 4 Preview 153.01->152.47; GLM-5.3 157.06->156.82; DeepSeek V4.1 Flash 1017 159.03->158.75; Kimi K3 158.48->158.37; GLM-5.3-Flash 153.66->153.45; DeepSeek V4.1 Flash 156.9->156.68; Muse Spark Open 155.57->155.22; DeepSeek V4 Pro 0813 155.89->155.68; Qwen 3.8 27B 151.43->150.74; Inkling 2 Mini 151.51->151.02; GLM-5.4 157.17->157.54; Qwen4 35B A3B 151.28->150.89; Mistral 5 Flash 160.37->160.2; Mistral 5 Nano None->157.19; Muse Glimmer 1.5 None->156.34. ECI figures and ranks in the affected notes updated (GPT-Ada #1; GPT-6.3 Astra #2; Fable 5.2 #3; GPT-6 Astra now above GPT-6.2 Sol). Release items added for Opus 5.6 / Sonnet 5.6, GPT-Ada, GPT-6.2 Cyber and the ECI refresh; oldest dropped to keep 40: 2026-11-20 Thinking Machines Inkling 2 Mini (open, Apache 2.0); 2026-11-20 METR: new combined time-horizon suite; 2026-11-21 Epoch ECI: Claude Fable 5.2 back on top; 2026-11-23 Z.ai GLM-5.4.",
       "why": "Anthropic's announcement (anthropic.com/claude-opus-5-6-and-sonnet-5-6, 21 Dec): Opus 5.6 'a substantial improvement on Claude Opus 5.5 and ... available at the same price', Sonnet 5.6 half the price per token and the new Free-plan default, Opus 5.5 and Sonnet 5.5 still available, usage limits 'up to 2x for customers on eligible paid plans from December 21 to January 3'; its table gives AA v5.1 65 and 59 and Terminal-Bench 4.1 73.0% and 67.9%. AA (artificialanalysis.ai/models/claude-opus-5-6 and /models/claude-sonnet-5-6: released 21 Dec, proprietary, 1M context; Opus 65 max / 62 xhigh / 61 high / 59 medium, $11.37 per task, 199k output tokens; Sonnet 59 max / 54 high, $7.82, 221k) and the leaderboard (Opus 5.6 #1, Sonnet 5.6 #4). Cache prices from platform.claude.com/docs/en/about-claude/pricing (cache hits 0.05x input: $0.20 and $0.10; no long-context surcharge). Same-price successors in the same tier, with the 'opus' and 'sonnet' aliases moved to 5.6 in Claude Code v2.1.354 (code.claude.com/docs/en/model-config), so the 5.5 models are superseded, as GPT-6.2 Astra was. Plan defaults: model-config's version history says from v2.1.354 an Opus default resolves to Opus 5.6 outside Enterprise plans (the per-account table was read from a summary); claude.com/pricing plan prices, credits and Fable terms are unchanged. GPT-Ada: openai.com/index/voyager/ (21 Dec: first model in the Voyager limited-partner programme, Codex, API and partner platforms, 'Critical' cyber threshold, GDPx 37.1 vs Fable 5.2 15.6) and Microsoft's Foundry post (private preview); ECI row in epoch.ai/data/eci_scores.csv (177.39, CI 172.72-182.81, 'Limited access'). Added like Gemini Titanium, as a restricted model; with no AA score it does not enter the history. GPT-6.2 Cyber (openai.com/index/introducing-gpt-6-2-cyber/) is a restricted cyber model with no general benchmarks, so it is a release item only. Anthropic's Terminal-Bench 4.1 and AutomationBench 1.5 figures are new benchmark versions and are not mixed into the stored Terminal-Bench 4.0 and AutomationBench tables. No forecast parameter changed. Checked with no change: AA index still v5.1 and every other tracked score and cost per task on the leaderboard matches; METR's TH1.1 file still ends at Claude Mythos Preview and its blog has nothing after 17 Dec (no Opus 5.6 evaluation yet); learn.chatgpt.com/docs/pricing (Plus $20, Pro $100/$200/$500; Plus GPT-6.3 Astra 18-150, GPT-6.2 Sol 17-180, GPT-6.1 Terra 35-285 per 5 hours; Pro has no 5-hour limit) and help.openai.com/articles/11909943 match the ChatGPT plan notes; no new DeepSeek (newest 14 Dec), Mistral (17 Dec), Meta, Moonshot or NVIDIA releases; MiniMax M4 weights still not on huggingface.co/MiniMaxAI. FX (x-rates 1.540856 AUD per USD, 21 Dec 20:43 UTC) -0.8%, unchanged. Not added: Anthropic's 21 Dec constitution and alignment posts (not models); NVIDIA 'Nemotron Cascade-3' (aggregator listing only; NVIDIA and AA show nothing). Not verified today: x.ai news (403), Qwen's blog (no content returned), Google's blog index (no posts rendered; DeepMind's newest is Gemini Helium, 18 Dec), the ChatGPT pricing table verbatim (read from a summary), Apple's 512GB Mac Studio price and delivery."
+    },
+    {
+      "date": "2026-12-23",
+      "what": "Added Kimi K3.2 Flash (Moonshot AI, released 21 Dec, listed closed until its weights appear, AA 43 at max on v5.1, $0.30/$1.20 per million tokens, $0.006 cached, $1.54 per task) and SubQ Savant 1.5 (Subquadratic, closed, 21 Dec, AA 37 at max, $0.10/$0.50, $0.01 cached, $0.89 per task). Neither enters the history: both are closed and below the closed frontier (65). Cost per task revised from AA's leaderboard: Claude Opus 5.6 11.37 -> 11.56, Claude Sonnet 5.6 7.82 -> 7.89, Mistral 5 Nano 0.56 -> 0.58 (notes and headline 1 updated). Kimi K3.1 Pro and MiniMax M4 notes and headline 2 now mention Kimi K3.2 Flash. METR's 22 Dec Amazon Ergo review added to forecast.horizon.other_readings (no time horizon). Release items added for both models; oldest dropped to keep 40: 2026-11-23 Baidu ERNIE 5.5 Flash Preview; 2026-11-23 InclusionAI Ling-3.2-air.",
+      "why": "Kimi K3.2 Flash: artificialanalysis.ai/models/kimi-k3-2-flash and its 21 Dec article (released 21 Dec, 43 on v5.1, default effort max, $1.54 per task, 277k output tokens, 1M context, 'Proprietary model'; 'Weights not yet published. Moonshot plans to release them in the coming weeks, with the license announced then'), and Moonshot's quickstart (platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md: 'complements rather than replaces K3.1 Pro', $0.30/$1.20 and $0.006 cached, flat across 1M context, not yet self-serve on the Kimi API). No Hugging Face repo under moonshotai, so it is listed as closed, as MiniMax M4 is. SubQ Savant 1.5: artificialanalysis.ai/models/subq-savant-1-5 and /articles/subq-savant-1-5 (Subquadratic, 21 Dec, proprietary, 37 at max on v5.1, $0.89 per task, Coding Agent Index 51, 4M context, $0.10/$0.50 with a 90% cache discount); no announcement from Subquadratic found, so the prices are as AA lists them. Costs per task: artificialanalysis.ai/leaderboards/models. METR: metr.org/blog/2026-12-22-amazon-ergo/. No forecast parameter changed. Checked with no change: AA index still v5.1 and every other tracked score and cost per task matches; Epoch's ECI file ('Updated Dec. 22') matches every stored value and still lacks Opus 5.6, Sonnet 5.6, Gemini Helium, Kimi K3.2 Flash, MiniMax M4 and DeepSeek V4.1 Flash 1214; METR's TH1.1 file still ends at Claude Mythos Preview; claude.com/pricing, support.claude.com and code.claude.com/docs/en/model-config (Opus 5.6 default outside Enterprise from v2.1.354) match the Claude plan notes; learn.chatgpt.com/docs/pricing (Plus GPT-6.3 Astra 18-150, GPT-6.2 Sol 17-180, GPT-6.1 Terra 35-285 per 5 hours; Pro no 5-hour limit) matches; MiniMax M4 weights still not on Hugging Face. Not added: OpenAI's 22 Dec ChatGPT for Financial Services update and Mistral Discovery (products and a research team, not models). FX (x-rates 1.538092 AUD per USD, 22 Dec 20:46 UTC) -1.0% but under the 1% threshold, unchanged. Not verified today: x.ai news (403), Z.ai blog (404), Google's and Meta's blog indexes (no current posts rendered), Qwen's blog (moved to qwen.ai, not fetched), the 2x Claude usage offer (claude.com/pricing was cut off before any mention), Apple's 512GB Mac Studio price and delivery."
     }
   ]
 }
