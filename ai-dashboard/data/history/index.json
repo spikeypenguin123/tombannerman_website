@@ -1,6 +1,13 @@
 {
-  "generated_at": "2026-12-25T06:50:58+10:00",
+  "generated_at": "2026-12-26T06:58:00+10:00",
   "snapshots": [
+    {
+      "date": "2026-12-26",
+      "file": "2026-12-26.json",
+      "best_closed": 65,
+      "best_open": 43,
+      "models": 74
+    },
     {
       "date": "2026-12-25",
       "file": "2026-12-25.json",
