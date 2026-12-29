@@ -24,7 +24,7 @@ avatar = re.search(r'<div class="avatar"><img src="([^"]+)"', src).group(1)
 HOME = "index-demo.html" if "--home-demo" in sys.argv else "index.html"
 TABS = ('<a href="' + HOME + '" class="{h}">Home</a><a href="projects.html" class="">Projects</a>'
         '<a href="tech-tree.html" class="{t}">Tech Tree</a><a href="writing.html" class="">Writing</a><a href="ai-dashboard/" class="">AI Tracker</a>'
-        '<a href="gallery.html" class="">Gallery</a><a href="https://shop.tombannerman.com" class="">Store</a>')
+        '<a href="gallery.html" class="">Gallery</a><a href="store.html" class="">Store</a>')
 old_tabs = re.search(r'<div class="tabs" id="tabs">.*?</div>', nav).group(0)
 
 
@@ -392,7 +392,7 @@ HOME_BODY = f"""
     <li><a class="e-link" href="tech-tree.html">Tech Tree <span class="arrow">&rarr;</span></a><span class="note">everything I've unlocked so far</span></li>
     <li><a class="e-link" href="projects.html">Projects <span class="arrow">&rarr;</span></a><span class="note">things I've built · 2016&ndash;2024</span></li>
     <li><a class="e-link" href="writing.html">Writing <span class="arrow">&rarr;</span></a><span class="note">engineering, film, AI, rabbit holes</span></li>
-    <li><a class="e-link" href="https://shop.tombannerman.com">Store <span class="arrow">&rarr;</span></a><span class="note">prints &amp; merch</span></li>
+    <li><a class="e-link" href="store.html">Store <span class="arrow">&rarr;</span></a><span class="note">prints &amp; merch</span></li>
   </ul>
 </section>
 

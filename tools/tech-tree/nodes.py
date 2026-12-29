@@ -122,7 +122,7 @@ NODES = [
     dict(id="shooting-film", b="arts", t=2, title="Shooting Film", when="Aug 2026", req=["photography", "writing"], link="shooting-film.html",
          text="A backpacker's guide to starting film photography.", stats=[],
          story=["A backpacker's guide to starting film photography."]),
-    dict(id="print-store", b="arts", t=2, title="Print Store", when="Open", req=["photography"], link="https://shop.tombannerman.com",
+    dict(id="print-store", b="arts", t=2, title="Print Store", when="Open", req=["photography"], link="store.html",
          text="Prints and merch from the gallery.", stats=[], story=["Prints and merch from the gallery."]),
     dict(id="getting-it-right", b="arts", t=2, title="Getting It Right", when="Interactive essay", req=["writing"], link="getting-it-right.html",
          text="Why definition beats execution, as an interactive essay.", stats=[],

@@ -1,0 +1,39 @@
+{
+  "open": false,
+  "seller": "Tom Bannerman",
+  "abn": null,
+  "contact_email": "tban4122@gmail.com",
+  "delivery": {
+    "price_cents": 1995,
+    "dispatch": "2–5 business days",
+    "transit": "2–8 business days",
+    "carrier": "Australia Post, tracked"
+  },
+  "paper": {
+    "name": "Hahnemühle Photo Rag",
+    "detail": "Photo Rag is a 308gsm 100% cotton rag. Pigment inks, archival, made to order."
+  },
+  "sizes": [
+    {"id": "A4", "mm": "210 × 297 mm", "price_cents": 7000},
+    {"id": "A3", "mm": "297 × 420 mm", "price_cents": 12000},
+    {"id": "A2", "mm": "420 × 594 mm", "price_cents": 16000}
+  ],
+  "prints": [
+    {
+      "id": "hawksbill-about-to-take-flight",
+      "title": "Hawksbill Turtle — About to take flight",
+      "photo": "store/photos/hawksbill-about-to-take-flight.jpg",
+      "alt": "A hawksbill turtle seen from behind and above, front flippers raised, lifting off a coral reef",
+      "text": "Professional print of a hawksbill turtle lifting off the reef, forelimbs drawn back at the top of the stroke, the instant before the downbeat carries it up into open water. <i>Eretmochelys imbricata</i> — critically endangered, and increasingly rare to meet at this depth.",
+      "pay": {"A4": null, "A3": null, "A2": null}
+    },
+    {
+      "id": "hawksbill-gliding-over-the-reef",
+      "title": "Hawksbill Turtle — gliding over the reef",
+      "photo": "store/photos/hawksbill-gliding-over-the-reef.jpg",
+      "alt": "A hawksbill turtle side-on, gliding over shallow coral in clear blue water",
+      "text": "Professional print of a hawksbill turtle mid-glide over shallow coral, flippers held level, moving without effort. <i>Eretmochelys imbricata</i> — critically endangered, and increasingly rare to meet at this depth.",
+      "pay": {"A4": null, "A3": null, "A2": null}
+    }
+  ]
+}
