@@ -2,7 +2,8 @@
 
 Run from the repo root:  python3 tools/store/build.py
 Everything a customer reads about price, paper, delivery or contact comes from store.json, once.
-"payments" switches card (Stripe) and bank transfer (order by email) on or off, separately.
+Customers order by email and pay by bank transfer or PayID. "card" is the one place to add a
+card payment provider later: its name, and a payment link for every print and size.
 With "open": false the buttons say "Opening soon". With "open": true the build stops unless
 every print can be paid for and the seller details that the law asks for are filled in.
 Why it works this way: docs/store.md.
@@ -17,12 +18,15 @@ import sys
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAY_LINK = re.compile(r"https://buy\.stripe\.com/(?!test_)[A-Za-z0-9]+")
 ABN_WEIGHTS = (10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19)
 
 
 def money(cents):
     return f"${cents // 100}" if cents % 100 == 0 else f"${cents / 100:.2f}"
+
+
+def card_link(s, p, size):
+    return s["card"]["links"].get(f"{p['id']} {size['id']}")
 
 
 def abn_ok(abn):
@@ -40,20 +44,16 @@ def problems(s):
         out.append("abn is missing or not a valid ABN")
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", s["contact_email"] or ""):
         out.append("contact_email is missing or not an email address")
-    if not any(s["payments"].values()):
-        out.append("no way to pay is switched on")
     seen = {}
     for p in s["prints"]:
         if not os.path.exists(p["photo"]):
             out.append(f"{p['id']}: photo {p['photo']} does not exist")
-        for size in s["sizes"] if s["payments"]["card"] else []:
-            link, where = p["pay"].get(size["id"]), f"{p['id']} {size['id']}"
-            if not link:
-                out.append(f"{where}: no payment link")
-            elif not PAY_LINK.fullmatch(link):
-                out.append(f"{where}: not a live Stripe payment link")
+        for size in s["sizes"] if s["card"]["provider"] else []:
+            link, where = card_link(s, p, size), f"{p['id']} {size['id']}"
+            if not re.fullmatch(r"https://[^\s\"<>]+", link or ""):
+                out.append(f"{where}: no card payment link")
             elif link in seen:
-                out.append(f"{where}: same payment link as {seen[link]}")
+                out.append(f"{where}: same card payment link as {seen[link]}")
             else:
                 seen[link] = where
     return out
@@ -62,11 +62,11 @@ def problems(s):
 def order_email(s, p, size):
     """A mailto link that opens the buyer's own email app with the order filled in."""
     ship = s["delivery"]["price_cents"]
-    lines = [f"Hi {s['seller'].split()[0]},", "", "I'd like to order this print and pay by bank transfer.", "",
+    lines = [f"Hi {s['seller'].split()[0]},", "", "I'd like to order this print and pay by bank transfer or PayID.", "",
              f"Print: {p['title']}", f"Size: {size['id']} ({size['mm']}), unframed",
              f"Total: {money(size['price_cents'] + ship)} AUD ({money(size['price_cents'])} + {money(ship)} delivery)", "",
              "My name: ", "Delivery address in Australia: ", "",
-             "Please send me your bank details and my order number."]
+             "Please send me your payment details and my order number."]
     return (f"mailto:{s['contact_email']}?subject={quote('Print order: ' + p['title'] + ', ' + size['id'], safe='')}"
             f"&body={quote(chr(13) + chr(10), safe='').join(quote(x, safe='') for x in lines)}")
 
@@ -108,7 +108,7 @@ CSS = """
 
 def store_body(s):
     ship, paper = s["delivery"], s["paper"]
-    card, bank = s["payments"]["card"], s["payments"]["bank_transfer"]
+    card = html.escape(s["card"]["provider"] or "")
     prints = []
     for i, p in enumerate(s["prints"]):
         rows = []
@@ -116,11 +116,10 @@ def store_body(s):
             label = f"{html.escape(p['title'])}, {size['id']}"
             mailto = html.escape(order_email(s, p, size))
             if s["open"] and card:
-                btn = (f'<a class="btn" href="{html.escape(p["pay"][size["id"]])}" rel="noopener" '
+                btn = (f'<a class="btn" href="{html.escape(card_link(s, p, size))}" rel="noopener" '
                        f'aria-label="Buy {label}">Buy {size["id"]}</a>')
-                if bank:
-                    btn = (f'<div>{btn}<a class="alt" href="{mailto}" '
-                           f'aria-label="Order {label}, by bank transfer">or bank transfer</a></div>')
+                btn = (f'<div>{btn}<a class="alt" href="{mailto}" '
+                       f'aria-label="Order {label}, by bank transfer">or bank transfer</a></div>')
             elif s["open"]:
                 btn = f'<a class="btn" href="{mailto}" aria-label="Order {label}, by bank transfer">Order {size["id"]}</a>'
             else:
@@ -128,8 +127,8 @@ def store_body(s):
             rows.append(
                 f'<li><div><b>{size["id"]} · {money(size["price_cents"])}</b>'
                 f'<span>{size["mm"]}<br>{money(size["price_cents"] + ship["price_cents"])} with delivery</span></div>{btn}</li>')
-        how = ('\n      <p class="small">You pay by bank transfer. <a href="#bank-transfer">How it works</a></p>'
-               if s["open"] and bank and not card else "")
+        how = ('\n      <p class="small">You pay by bank transfer or PayID. <a href="#bank-transfer">How it works</a></p>'
+               if s["open"] and not card else "")
         lazy = ' loading="lazy"' if i else ""
         prints.append(f"""
   <article class="print" id="{p['id']}">
@@ -145,17 +144,17 @@ def store_body(s):
   </article>""")
     note = "" if s["open"] else ('<p class="s-note">The store is moving to its new home on this site. '
                                  "Prints go back on sale here soon.</p>")
-    pay = "You pay by card on Stripe's secure page, so your card details never touch this site. " if s["open"] and card else ""
+    pay = f"Card payments happen on {card}'s secure page, so your card details never touch this site. " if s["open"] and card else ""
     mail = html.escape(s["contact_email"])
     transfer = f"""
-  <div class="policy" id="bank-transfer"><h3>Paying by bank transfer</h3>
+  <div class="policy" id="bank-transfer"><h3>Paying by bank transfer or PayID</h3>
     <ol class="steps">
       <li>{"Tap <b>or bank transfer</b>" if card else "Tap <b>Order</b>"} next to your size. It opens an email with your order filled in. Add your name and delivery address, then send it.</li>
-      <li>I'll reply with my bank details and your order number.</li>
-      <li>Your print is ordered once your payment arrives, which can take a day or two between banks.</li>
+      <li>I'll reply with my bank details, my PayID and your order number.</li>
+      <li>Your print is ordered once your payment arrives. That can take a day or two; PayID is usually the fastest.</li>
     </ol>
-    <p>If no email opens, write to <a href="mailto:{mail}">{mail}</a> with the print, the size, your name and your address. My bank details only ever come from that address, so if anything looks different, please check with me before you pay.</p>
-  </div>""" if s["open"] and bank else ""
+    <p>If no email opens, write to <a href="mailto:{mail}">{mail}</a> with the print, the size, your name and your address. My payment details only ever come from that address, so if anything looks different, please check with me before you pay.</p>
+  </div>""" if s["open"] else ""
     return f"""
 <section class="wide wrap s-top">
   <p class="eyebrow">Store</p>
@@ -182,18 +181,13 @@ def policies_body(s):
     ship = s["delivery"]
     mail = html.escape(s["contact_email"])
     email = f'<a href="mailto:{mail}">{mail}</a>'
-    card, bank = s["payments"]["card"], s["payments"]["bank_transfer"]
-    accept = {(True, False): "An order is accepted when we send the order confirmation.",
-              (False, True): "You order by email. The order is accepted, and the print is ordered, when your payment arrives. Until then, you or we can cancel it at no cost.",
-              }.get((card, bank), "A card order is accepted when we send the order confirmation. An order by bank transfer is accepted, and the print is ordered, when your payment arrives. Until then, you or we can cancel it at no cost.")
+    card = html.escape(s["card"]["provider"] or "")
+    accept = "An order by email is accepted, and the print is ordered, when your payment arrives. Until then, you or we can cancel it at no cost."
     private = ""
     if card:
-        private += """
-      <li>For card payments, Stripe takes the payment and handles your card details. We never see your card number. Stripe may process your details outside Australia, under its own privacy policy.</li>"""
-    if bank:
-        private += """
-      <li>For bank transfers, your order reaches us by email, and our bank shows us the name, amount and reference on your payment. If we refund a transfer, we ask for the account to send it to and use it for nothing else.</li>"""
-    refund_bank = ", so for a bank transfer we ask which account to use" if bank else ""
+        accept += " A card order is accepted when we send the order confirmation."
+        private = f"""
+      <li>For card payments, {card} takes the payment and handles your card details, under its own privacy policy. We never see your card number.</li>"""
     abn = f" ABN {html.escape(s['abn'])}." if s["abn"] else ""
     paper = html.escape(s["paper"]["name"])
     return f"""
@@ -208,7 +202,7 @@ def policies_body(s):
       <li>Major problem: you choose a replacement print or a full refund.</li>
       <li>Minor problem: we reprint it free of charge.</li>
       <li>If we ask you to return a faulty print, we pay the reasonable return postage.</li>
-      <li>Refunds go back the way you paid{refund_bank}.</li>
+      <li>Refunds go back the way you paid, so for a bank transfer we ask which account to use.</li>
     </ul>
     <p>Our goods come with guarantees that cannot be excluded under the Australian Consumer Law. You are entitled to a replacement or refund for a major failure and compensation for any other reasonably foreseeable loss or damage. You are also entitled to have the goods repaired or replaced if the goods fail to be of acceptable quality and the failure does not amount to a major failure.</p>
   </div>
@@ -238,7 +232,8 @@ def policies_body(s):
 
   <div class="policy" id="privacy"><h3>Privacy</h3>
     <ul>
-      <li>When you buy, we receive your name, email address, delivery address and what you ordered. We use them to make, deliver and support your order, and nothing else. No marketing, and we never sell them.</li>{private}
+      <li>When you buy, we receive your name, email address, delivery address and what you ordered. We use them to make, deliver and support your order, and nothing else. No marketing, and we never sell them.</li>
+      <li>Your order reaches us by email, and our bank shows us the name, amount and reference on your payment. If we refund a transfer, we ask for the account to send it to and use it for nothing else.</li>{private}
       <li>We pass your name and delivery address to our print partner and the courier, so that your print reaches you.</li>
       <li>We keep order records for five years, because tax law asks for it.</li>
       <li>This site sets no cookies and runs no tracking. Its fonts load from Google, which sees your IP address when they do.</li>
