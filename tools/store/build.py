@@ -2,6 +2,7 @@
 
 Run from the repo root:  python3 tools/store/build.py
 Everything a customer reads about price, paper, delivery or contact comes from store.json, once.
+"payments" switches card (Stripe) and bank transfer (order by email) on or off, separately.
 With "open": false the buttons say "Opening soon". With "open": true the build stops unless
 every print can be paid for and the seller details that the law asks for are filled in.
 Why it works this way: docs/store.md.
@@ -13,6 +14,7 @@ import json
 import os
 import re
 import sys
+from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAY_LINK = re.compile(r"https://buy\.stripe\.com/(?!test_)[A-Za-z0-9]+")
@@ -38,11 +40,13 @@ def problems(s):
         out.append("abn is missing or not a valid ABN")
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", s["contact_email"] or ""):
         out.append("contact_email is missing or not an email address")
+    if not any(s["payments"].values()):
+        out.append("no way to pay is switched on")
     seen = {}
     for p in s["prints"]:
         if not os.path.exists(p["photo"]):
             out.append(f"{p['id']}: photo {p['photo']} does not exist")
-        for size in s["sizes"]:
+        for size in s["sizes"] if s["payments"]["card"] else []:
             link, where = p["pay"].get(size["id"]), f"{p['id']} {size['id']}"
             if not link:
                 out.append(f"{where}: no payment link")
@@ -53,6 +57,18 @@ def problems(s):
             else:
                 seen[link] = where
     return out
+
+
+def order_email(s, p, size):
+    """A mailto link that opens the buyer's own email app with the order filled in."""
+    ship = s["delivery"]["price_cents"]
+    lines = [f"Hi {s['seller'].split()[0]},", "", "I'd like to order this print and pay by bank transfer.", "",
+             f"Print: {p['title']}", f"Size: {size['id']} ({size['mm']}), unframed",
+             f"Total: {money(size['price_cents'] + ship)} AUD ({money(size['price_cents'])} + {money(ship)} delivery)", "",
+             "My name: ", "Delivery address in Australia: ", "",
+             "Please send me your bank details and my order number."]
+    return (f"mailto:{s['contact_email']}?subject={quote('Print order: ' + p['title'] + ', ' + size['id'], safe='')}"
+            f"&body={quote(chr(13) + chr(10), safe='').join(quote(x, safe='') for x in lines)}")
 
 
 CSS = """
@@ -71,6 +87,11 @@ CSS = """
 .buy b{font-size:17px}
 .buy span{display:block;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
 .buy .btn{min-width:112px;text-align:center;padding:12px 18px}
+.buy div>.btn{display:block}
+.buy .alt{display:block;text-align:center;font-size:13.5px;padding:8px 0 2px}
+#bank-transfer{margin-top:30px}
+.steps{padding-left:22px;margin:0 0 12px}
+.steps li{margin:0 0 6px}
 .btn.soon{background:none;color:var(--ink-soft);border:1.5px dashed var(--ink-soft);padding:10px 16px}
 .btn.soon:hover{background:none;color:var(--ink-soft);transform:none}
 .btn:focus-visible{outline:3px solid var(--periwinkle);outline-offset:3px}
@@ -87,19 +108,28 @@ CSS = """
 
 def store_body(s):
     ship, paper = s["delivery"], s["paper"]
+    card, bank = s["payments"]["card"], s["payments"]["bank_transfer"]
     prints = []
     for i, p in enumerate(s["prints"]):
         rows = []
         for size in s["sizes"]:
             label = f"{html.escape(p['title'])}, {size['id']}"
-            if s["open"]:
+            mailto = html.escape(order_email(s, p, size))
+            if s["open"] and card:
                 btn = (f'<a class="btn" href="{html.escape(p["pay"][size["id"]])}" rel="noopener" '
                        f'aria-label="Buy {label}">Buy {size["id"]}</a>')
+                if bank:
+                    btn = (f'<div>{btn}<a class="alt" href="{mailto}" '
+                           f'aria-label="Order {label}, by bank transfer">or bank transfer</a></div>')
+            elif s["open"]:
+                btn = f'<a class="btn" href="{mailto}" aria-label="Order {label}, by bank transfer">Order {size["id"]}</a>'
             else:
                 btn = '<span class="btn soon">Opening soon</span>'
             rows.append(
                 f'<li><div><b>{size["id"]} · {money(size["price_cents"])}</b>'
                 f'<span>{size["mm"]}<br>{money(size["price_cents"] + ship["price_cents"])} with delivery</span></div>{btn}</li>')
+        how = ('\n      <p class="small">You pay by bank transfer. <a href="#bank-transfer">How it works</a></p>'
+               if s["open"] and bank and not card else "")
         lazy = ' loading="lazy"' if i else ""
         prints.append(f"""
   <article class="print" id="{p['id']}">
@@ -110,12 +140,22 @@ def store_body(s):
       <p class="small">Unframed, on {html.escape(paper['name'])}. {html.escape(paper['detail'])}</p>
       <ul class="buy">
         {"".join(rows)}
-      </ul>
+      </ul>{how}
     </div>
   </article>""")
     note = "" if s["open"] else ('<p class="s-note">The store is moving to its new home on this site. '
                                  "Prints go back on sale here soon.</p>")
-    pay = ("You pay on Stripe's secure page, so your card details never touch this site. " if s["open"] else "")
+    pay = "You pay by card on Stripe's secure page, so your card details never touch this site. " if s["open"] and card else ""
+    mail = html.escape(s["contact_email"])
+    transfer = f"""
+  <div class="policy" id="bank-transfer"><h3>Paying by bank transfer</h3>
+    <ol class="steps">
+      <li>{"Tap <b>or bank transfer</b>" if card else "Tap <b>Order</b>"} next to your size. It opens an email with your order filled in. Add your name and delivery address, then send it.</li>
+      <li>I'll reply with my bank details and your order number.</li>
+      <li>Your print is ordered once your payment arrives, which can take a day or two between banks.</li>
+    </ol>
+    <p>If no email opens, write to <a href="mailto:{mail}">{mail}</a> with the print, the size, your name and your address. My bank details only ever come from that address, so if anything looks different, please check with me before you pay.</p>
+  </div>""" if s["open"] and bank else ""
     return f"""
 <section class="wide wrap s-top">
   <p class="eyebrow">Store</p>
@@ -123,7 +163,7 @@ def store_body(s):
   {note}
   <p class="lead s-lead"><b>EARTH collection.</b> In the ocean the encounters are brief. Often it's a single moment where it's possible to capture the true magnificence of Mother Earth's beauty — one pass, one turn of the light. Most of the time you miss it. The EARTH collection is the frames I didn't.</p>
   {"".join(prints)}
-  <p class="s-foot">Prices are in Australian dollars. Delivery within Australia is {money(ship['price_cents'])} per order. {pay}The photos here are web previews; prints are made from the full-resolution originals.</p>
+  <p class="s-foot">Prices are in Australian dollars. Delivery within Australia is {money(ship['price_cents'])} per order. {pay}The photos here are web previews; prints are made from the full-resolution originals.</p>{transfer}
 </section>
 <section class="wide wrap">
   <div class="two">
@@ -131,7 +171,7 @@ def store_body(s):
       <p>I'm Tom Bannerman, an aerospace engineer on the Gold Coast. I love technology, creativity and the water — which is why so much of this work is underwater.</p>
       <p>I shoot digital below the surface and 35mm film above it. Every print buys more time in the water and more film through the camera.</p></div>
     <div><h3>Before you buy</h3>
-      <p>Prints leave in {ship['dispatch']} and usually arrive {ship['transit']} after that. If one arrives damaged or isn't right, I'll put it right.</p>
+      <p>Prints leave {ship['dispatch']} after you pay and usually arrive {ship['transit']} after that. If one arrives damaged or isn't right, I'll put it right.</p>
       <p><a href="store-policies.html#refunds">Refunds</a> · <a href="store-policies.html#delivery">Delivery</a> · <a href="store-policies.html#terms">Terms</a> · <a href="store-policies.html#privacy">Privacy</a> · <a href="store-policies.html#contact">Contact</a></p></div>
   </div>
 </section>
@@ -142,6 +182,18 @@ def policies_body(s):
     ship = s["delivery"]
     mail = html.escape(s["contact_email"])
     email = f'<a href="mailto:{mail}">{mail}</a>'
+    card, bank = s["payments"]["card"], s["payments"]["bank_transfer"]
+    accept = {(True, False): "An order is accepted when we send the order confirmation.",
+              (False, True): "You order by email. The order is accepted, and the print is ordered, when your payment arrives. Until then, you or we can cancel it at no cost.",
+              }.get((card, bank), "A card order is accepted when we send the order confirmation. An order by bank transfer is accepted, and the print is ordered, when your payment arrives. Until then, you or we can cancel it at no cost.")
+    private = ""
+    if card:
+        private += """
+      <li>For card payments, Stripe takes the payment and handles your card details. We never see your card number. Stripe may process your details outside Australia, under its own privacy policy.</li>"""
+    if bank:
+        private += """
+      <li>For bank transfers, your order reaches us by email, and our bank shows us the name, amount and reference on your payment. If we refund a transfer, we ask for the account to send it to and use it for nothing else.</li>"""
+    refund_bank = ", so for a bank transfer we ask which account to use" if bank else ""
     abn = f" ABN {html.escape(s['abn'])}." if s["abn"] else ""
     paper = html.escape(s["paper"]["name"])
     return f"""
@@ -156,7 +208,7 @@ def policies_body(s):
       <li>Major problem: you choose a replacement print or a full refund.</li>
       <li>Minor problem: we reprint it free of charge.</li>
       <li>If we ask you to return a faulty print, we pay the reasonable return postage.</li>
-      <li>Refunds go back to your original payment method.</li>
+      <li>Refunds go back the way you paid{refund_bank}.</li>
     </ul>
     <p>Our goods come with guarantees that cannot be excluded under the Australian Consumer Law. You are entitled to a replacement or refund for a major failure and compensation for any other reasonably foreseeable loss or damage. You are also entitled to have the goods repaired or replaced if the goods fail to be of acceptable quality and the failure does not amount to a major failure.</p>
   </div>
@@ -164,10 +216,10 @@ def policies_body(s):
   <div class="policy" id="delivery"><h3>Delivery</h3>
     <ul>
       <li>We ship within Australia only.</li>
-      <li>Prints are made to order by our Australian print partner on {paper}. Printing and dispatch usually take {ship['dispatch']}.</li>
+      <li>Prints are made to order by our Australian print partner on {paper}. Printing and dispatch usually take {ship['dispatch']} after you pay.</li>
       <li>Delivery is by {html.escape(ship['carrier'])}. Most orders arrive {ship['transit']} after dispatch. You receive a tracking link by email.</li>
       <li>Delivery is a flat {money(ship['price_cents'])} per order.</li>
-      <li>Please check your address at checkout. If it is wrong, email {email} as soon as possible; we cannot change an order once it is in production.</li>
+      <li>Please check your address when you order. If it is wrong, email {email} as soon as possible; we cannot change an order once it is in production.</li>
       <li>If your parcel is lost or arrives damaged, email us and we will reprint or refund it.</li>
     </ul>
   </div>
@@ -176,7 +228,7 @@ def policies_body(s):
     <ol>
       <li><b>Who we are.</b> This store is operated by {html.escape(s['seller'])}, Gold Coast, Queensland, Australia.{abn} Contact: {email}.</li>
       <li><b>Prices.</b> All prices are in Australian dollars. We are not registered for GST, so no GST is charged.</li>
-      <li><b>Orders.</b> An order is accepted when we send the order confirmation. If a product is listed at a wrong price or cannot be produced, we will contact you and you can choose a corrected order or a full refund.</li>
+      <li><b>Orders.</b> {accept} If a product is listed at a wrong price or cannot be produced, we will contact you and you can choose a corrected order or a full refund.</li>
       <li><b>The prints.</b> Colours on screen can differ slightly from the printed paper.</li>
       <li><b>Copyright.</b> All images are © Tom Bannerman. Buying a print gives you the physical print only, not the right to copy, scan or reproduce the image.</li>
       <li><b>Your consumer rights.</b> Nothing in these terms excludes, restricts or changes your rights under the Australian Consumer Law. See <a href="#refunds">Refunds</a>.</li>
@@ -186,8 +238,7 @@ def policies_body(s):
 
   <div class="policy" id="privacy"><h3>Privacy</h3>
     <ul>
-      <li>When you buy, we receive your name, email address, delivery address and what you ordered. We use them to make, deliver and support your order, and nothing else. No marketing, and we never sell them.</li>
-      <li>Stripe takes the payment and handles your card details. We never see your card number. Stripe may process your details outside Australia, under its own privacy policy.</li>
+      <li>When you buy, we receive your name, email address, delivery address and what you ordered. We use them to make, deliver and support your order, and nothing else. No marketing, and we never sell them.</li>{private}
       <li>We pass your name and delivery address to our print partner and the courier, so that your print reaches you.</li>
       <li>We keep order records for five years, because tax law asks for it.</li>
       <li>This site sets no cookies and runs no tracking. Its fonts load from Google, which sees your IP address when they do.</li>

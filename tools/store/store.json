@@ -1,5 +1,6 @@
 {
   "open": false,
+  "payments": {"card": false, "bank_transfer": true},
   "seller": "Tom Bannerman",
   "abn": null,
   "contact_email": "tban4122@gmail.com",
