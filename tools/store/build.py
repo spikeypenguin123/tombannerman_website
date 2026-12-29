@@ -43,7 +43,7 @@ def problems(s):
     if not abn_ok(s["abn"]):
         out.append("abn is missing or not a valid ABN")
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", s["contact_email"] or ""):
-        out.append("contact_email is missing or not an email address")
+        out.append("contact_email (the store's own address) is missing or not an email address")
     seen = {}
     for p in s["prints"]:
         if not os.path.exists(p["photo"]):
@@ -62,6 +62,8 @@ def problems(s):
 def order_email(s, p, size):
     """A mailto link that opens the buyer's own email app with the order filled in."""
     ship = s["delivery"]["price_cents"]
+    if not s["contact_email"]:
+        return ""
     lines = [f"Hi {s['seller'].split()[0]},", "", "I'd like to order this print and pay by bank transfer or PayID.", "",
              f"Print: {p['title']}", f"Size: {size['id']} ({size['mm']}), unframed",
              f"Total: {money(size['price_cents'] + ship)} AUD ({money(size['price_cents'])} + {money(ship)} delivery)", "",
@@ -145,7 +147,7 @@ def store_body(s):
     note = "" if s["open"] else ('<p class="s-note">The store is moving to its new home on this site. '
                                  "Prints go back on sale here soon.</p>")
     pay = f"Card payments happen on {card}'s secure page, so your card details never touch this site. " if s["open"] and card else ""
-    mail = html.escape(s["contact_email"])
+    mail = html.escape(s["contact_email"] or "")
     transfer = f"""
   <div class="policy" id="bank-transfer"><h3>Paying by bank transfer or PayID</h3>
     <ol class="steps">
@@ -179,8 +181,8 @@ def store_body(s):
 
 def policies_body(s):
     ship = s["delivery"]
-    mail = html.escape(s["contact_email"])
-    email = f'<a href="mailto:{mail}">{mail}</a>'
+    mail = html.escape(s["contact_email"] or "")
+    email = f'<a href="mailto:{mail}">{mail}</a>' if mail else "the store (its address is shown here before orders open)"
     card = html.escape(s["card"]["provider"] or "")
     accept = "An order by email is accepted, and the print is ordered, when your payment arrives. Until then, you or we can cancel it at no cost."
     private = ""
@@ -260,10 +262,16 @@ def csp(page):
                         f'<meta charset="UTF-8">\n<meta http-equiv="Content-Security-Policy" content="{policy}">', 1)
 
 
-def page(shell, title, desc, body, current):
+def page(shell, title, desc, body, contact):
     head = shell[:shell.index("</style>")]
     nav = shell[shell.index("<nav"):shell.index("</nav>") + len("</nav>")]
     foot = shell[shell.index("<footer>"):]
+    # The shared footer links to a personal address. On store pages, show the store's address or none.
+    link = f'<a href="mailto:{html.escape(contact)}">Email</a>\n' if contact else ""
+    foot = re.sub(r'<!-- TODO: confirm which email[^>]*-->\n', "", foot)
+    foot, n = re.subn(r'<a href="mailto:[^"]*">Email</a>\n', lambda m: link, foot)
+    if n != 1 or "mailto:" in foot.replace(link or "\0", ""):
+        sys.exit("index.html's footer email link has changed; check page() in this file")
     head = re.sub(r"<title>.*?</title>", lambda m: f"<title>{title}</title>", head, count=1)
     head = re.sub(r'<meta name="description" content="[^"]*">',
                   lambda m: f'<meta name="description" content="{desc}">', head, count=1)
@@ -283,10 +291,10 @@ def main():
     pages = {
         "store.html": page(shell, "Store — Tom Bannerman",
                            "Fine-art prints of Tom Bannerman's underwater photography, made to order and delivered in Australia.",
-                           store_body(s), "store"),
+                           store_body(s), s["contact_email"]),
         "store-policies.html": page(shell, "Store policies — Tom Bannerman",
                                     "Refunds, delivery, terms, privacy and contact for Tom Bannerman's print store.",
-                                    policies_body(s), "store"),
+                                    policies_body(s), s["contact_email"]),
     }
     for name, text in pages.items():
         with open(name, "w", encoding="utf-8", newline="\n") as f:

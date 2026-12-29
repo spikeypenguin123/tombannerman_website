@@ -49,7 +49,7 @@ The customer taps Order, adds a name and address to the email, and sends it. The
 Set `"open": true` and build. The build stops and lists what is missing until all of these are done:
 
 - `abn` is a valid ABN. A receipt for a sale over $75 must show it, and every order here is over $75.
-- `contact_email` is filled in.
+- `contact_email` is the store's own address. Do not use a personal one. It is the one setting for the order emails, the policies and the footer of the store pages.
 
 Then send yourself one order from the page and follow the steps below to the end.
 
@@ -110,6 +110,7 @@ Tom
 ## Still open
 
 - [ ] ABN
+- [ ] Store email address: put it in `contact_email`, then send it a test email and reply from it before the store opens.
 - [ ] Printer: a cheaper Australian printer is being compared. Until that is decided, the page shows the old paper and prices.
 - [ ] Crop: the photos are 4:3 and A-size paper is 1:1.414, so a print must be trimmed or have a border. Confirm with the printer, then say it on the page.
 - [ ] `shop.tombannerman.com`: when Shopify closes, remove its DNS record or redirect it to `https://tombannerman.com/store.html`. Do not leave the record pointing at Shopify, because a record that points at an unused service can sometimes be claimed by someone else.
@@ -129,3 +130,4 @@ Tom
 - *What:* customers order by email and pay by bank transfer or PayID. Two ready-made replies are in this file. *Why:* no fee, no payment service and no account to open. Payment details stay out of this public repo.
 - *What:* an earlier version of this change used a hosted card checkout. It is gone. One setting, `card`, is left for a provider later. *Why:* the store should not depend on a paid service.
 - *What:* the store starts closed, with "Opening soon" buttons. *Why:* there is no ABN yet, and the paper and prices are not settled.
+- *What:* the store has its own contact address, set by `contact_email` in `store.json`. It is empty for now, and the build refuses to open the store without it. The store pages no longer copy the email link from the site's shared footer. *Why:* orders and store questions must not go to a personal inbox.
