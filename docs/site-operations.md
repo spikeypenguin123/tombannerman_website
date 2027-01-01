@@ -1,6 +1,6 @@
 # tombannerman.com — operations and handover
 
-Last updated 27 Oct 2026. Read this before working on the site. This repo is **public** and GitHub Pages serves all of it, including this file.
+Last updated 29 Dec 2026. Read this before working on the site. This repo is **public** and GitHub Pages serves all of it, including this file.
 
 ## How the site works
 
@@ -13,6 +13,7 @@ Last updated 27 Oct 2026. Read this before working on the site. This repo is **p
 | `/ai-dashboard/` | AI Frontier Tracker | Data (`ai-dashboard/data/latest.json`) refreshed every morning by the Mac mini job. Page code changes are deliberate. Docs: `tracker/README.md`, `tracker/CHANGELOG.md`. |
 | `/ai-in-october-2026/` | Beginner primer (essay styling, four interactive charts) | Static. Numbers are as of 18 Oct 2026 (task length through Claude Mythos Preview, 50% and 80%). It will drift from the tracker over time. |
 | `/tech-tree.html`, `/tree/<id>.html` | Tech tree and one article per node | **Generated.** Edit `tools/tech-tree/nodes.py`, run `python3 tools/tech-tree/build.py`. Never hand-edit the generated files. |
+| `/store.html`, `/store-policies.html` | Print store | **Generated.** Edit `tools/store/store.json`, run `python3 tools/store/build.py`. Docs, order steps and change log: `docs/store.md`. |
 | `/getting-it-right.html`, `/shooting-film.html`, `/three-pillars-of-value-after-agi/` | Essays | Hand-written. |
 
 ## Working copies

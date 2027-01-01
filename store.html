@@ -1,40 +1,292 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' 'sha256-QG6hqBp5R/xV1yguz9k7h1aJdV5MtX/QBQT9mWBsNM8='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The store has moved — Tom Bannerman</title>
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://shop.tombannerman.com">
-<link rel="canonical" href="https://shop.tombannerman.com">
+<title>Store — Tom Bannerman</title>
+<meta name="description" content="Fine-art prints of Tom Bannerman's underwater photography, made to order and delivered in Australia.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
 <style>
-:root{--paper:#fff7e6;--ink:#2A1733;--ink-soft:#5a4660;--violet:#922aff}
+:root{
+  --paper:#fff7e6;--paper-deep:#FFEAD0;--ink:#2A1733;--ink-soft:#5a4660;
+  --violet:#922aff;--periwinkle:#726bf3;--orange:#f19202;--red:#ff3939;--teal:#179f93;
+  --line:rgba(42,23,51,.16);--w:760px;--w-wide:1080px;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);
-  font-family:"Space Mono",monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:40px 24px;gap:18px}
-h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(22px,4vw,30px);margin:0;letter-spacing:-.01em}
-p{color:var(--ink-soft);font-size:13px;letter-spacing:.5px;max-width:46ch;margin:0}
-.links{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:8px}
-.links a{font-size:12px;letter-spacing:.5px;text-transform:uppercase;border:1.5px solid var(--ink);
-  color:var(--ink);padding:9px 16px;border-radius:30px;text-decoration:none;transition:.2s}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--violet);text-decoration:none}
+a:hover{color:var(--orange)}
+::selection{background:var(--periwinkle);color:#fff}
+img{max-width:100%}
+
+/* nav / tabs */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:saturate(140%) blur(8px);
+  background:rgba(255,219,187,.82);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--w-wide);margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between}
+.mark{font-family:"Fraunces",serif;font-weight:600;font-size:19px;font-variation-settings:"opsz" 30,"SOFT" 40,"WONK" 1;letter-spacing:.3px;color:var(--ink)}
+.mark b{color:var(--violet)}
+.tabs{display:flex;gap:6px;align-items:center}
+.tabs a{font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:1px;
+  color:var(--ink-soft);padding:7px 13px;border-radius:30px}
+.tabs a:hover{color:var(--ink);background:rgba(42,23,51,.06)}
+.tabs a.active{color:var(--paper);background:var(--ink)}
+.tabs a.active:hover{background:var(--violet)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{display:block;width:23px;height:2px;background:var(--ink);margin:5px 0;transition:.25s}
+
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--w-wide)}
+section{padding:54px 0}
+.eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--violet);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-family:"Fraunces",serif;font-weight:500;font-variation-settings:"opsz" 80,"SOFT" 30,"WONK" 0;
+  font-size:clamp(26px,3.6vw,36px);line-height:1.05;margin:0 0 22px;letter-spacing:-.01em}
+
+/* home hero */
+.home-hero{display:flex;gap:34px;align-items:center;padding:46px 0 6px}
+.avatar{width:158px;height:158px;border-radius:50%;flex:none;padding:5px;
+  background:conic-gradient(from 210deg,var(--violet),var(--red),var(--orange),var(--periwinkle),var(--violet));
+  box-shadow:6px 8px 0 rgba(42,23,51,.12)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--paper);display:block}
+.home-hero h1{font-family:"Fraunces",serif;font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 1;
+  font-size:clamp(38px,7vw,62px);line-height:.95;letter-spacing:-.025em;margin:0 0 14px}
+.home-hero h1 .b{color:var(--violet)}
+.bio p{margin:0 0 12px;max-width:54ch}
+.bio p:first-of-type{font-size:18px}
+.bio .stars{color:var(--ink-soft);font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.links a{font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.5px;border:1.5px solid var(--ink);
+  color:var(--ink);padding:7px 14px;border-radius:30px;transition:.2s}
 .links a:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
-.url{font-size:14px;letter-spacing:.5px;word-break:break-all;text-transform:none}
-.url b{font-weight:400;color:var(--violet)}
+
+/* explore list */
+.explore{list-style:none;padding:0;margin:0}
+.explore li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 2px;border-top:1px solid var(--line)}
+.explore li:last-child{border-bottom:1px solid var(--line)}
+.explore .e-link{font-family:"Fraunces",serif;font-weight:600;font-variation-settings:"opsz" 40,"SOFT" 30;font-size:21px;color:var(--ink)}
+.explore li:hover .e-link{color:var(--violet)}
+.explore .arrow{color:var(--violet);transition:transform .2s}
+.explore li:hover .arrow{transform:translateX(4px)}
+.explore span.note{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--ink-soft);text-align:right;letter-spacing:.3px}
+
+/* karpathy-style work list */
+.cv{margin-top:4px}
+.cv-row{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:9px 0;align-items:baseline;border-top:1px solid var(--line)}
+.cv-row:first-child{border-top:0}
+.cv-when{font-family:"Space Mono",monospace;font-size:12.5px;color:var(--ink-soft);letter-spacing:.3px}
+.cv-what{font-size:15.5px}
+.cv-what b{font-weight:700}
+.cv-what .org{color:var(--violet);font-weight:500}
+
+/* passions compact */
+.plist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.plist li{font-size:15.5px;padding:9px 0;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+.plist li b{font-weight:700;min-width:96px;display:inline-block}
+.plist li span{color:var(--ink-soft);font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(-1px)}
+
+/* projects timeline */
+.lead{font-size:18px;max-width:62ch;color:var(--ink);margin:0 0 8px}
+.lead-meta{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin:0 0 28px}
+.timeline{position:relative;margin-top:6px}
+.timeline::before{content:"";position:absolute;left:18px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--violet),var(--red),var(--orange))}
+.tl-item{position:relative;padding:0 0 30px 58px}
+.tl-node{position:absolute;left:11px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--paper);
+  border:3px solid var(--violet);box-shadow:0 0 0 5px var(--paper)}
+.tl-item:nth-child(5n+1) .tl-node{border-color:var(--violet)}
+.tl-item:nth-child(5n+2) .tl-node{border-color:var(--red)}
+.tl-item:nth-child(5n+3) .tl-node{border-color:var(--orange)}
+.tl-item:nth-child(5n+4) .tl-node{border-color:var(--periwinkle)}
+.tl-item:nth-child(5n+5) .tl-node{border-color:var(--teal)}
+.tl-date{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.tl-card{border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper);
+  box-shadow:5px 7px 0 rgba(42,23,51,.10);transition:transform .2s,box-shadow .2s}
+.tl-card:hover{transform:translateY(-2px);box-shadow:7px 10px 0 rgba(42,23,51,.14)}
+.tl-card .pic{width:100%;height:210px;object-fit:cover;display:block;border-bottom:1.5px solid var(--ink)}
+.tl-card .body{padding:18px 20px 20px}
+.tl-card h3{font-family:"Fraunces",serif;font-weight:600;font-variation-settings:"opsz" 50,"SOFT" 30;font-size:21px;margin:0 0 3px;line-height:1.1}
+.tl-card .meta{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--periwinkle);margin:0 0 10px}
+.tl-card p{font-size:15px;color:var(--ink);margin:0}
+.badge{display:inline-block;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1px;
+  background:var(--violet);color:#fff;padding:3px 8px;border-radius:20px;margin-left:8px;vertical-align:middle}
+
+/* gallery masonry */
+.masonry{column-count:3;column-gap:14px}
+.shot{break-inside:avoid;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;display:block}
+.shot img{width:100%;display:block}
+.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 11px;color:#fff;
+  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.5px;
+  background:linear-gradient(transparent,rgba(20,8,30,.72));opacity:0;transition:.25s}
+.shot:hover .cap{opacity:1}
+.ph-shot{display:flex;align-items:center;justify-content:center;text-align:center;min-height:150px;color:rgba(255,255,255,.9);
+  font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1px;padding:14px}
+.g1{background:linear-gradient(135deg,var(--violet),var(--red))}
+.g2{background:linear-gradient(135deg,var(--periwinkle),var(--violet))}
+.g3{background:linear-gradient(135deg,var(--orange),var(--red))}
+.g4{background:linear-gradient(135deg,var(--teal),var(--periwinkle))}
+
+/* store */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:4px}
+.product{border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper)}
+.product .ph{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:1px;color:#fff;text-align:center;padding:14px}
+.product .info{padding:14px 16px}
+.product .info h3{font-family:"Fraunces",serif;font-weight:600;font-size:18px;margin:0 0 3px}
+.product .info p{margin:0;font-size:13px;color:var(--ink-soft)}
+.store-cta{border:1.5px solid var(--ink);border-radius:16px;padding:30px;display:flex;align-items:center;
+  justify-content:space-between;gap:22px;flex-wrap:wrap;background:var(--paper-deep);margin-top:26px}
+.store-cta h3{font-family:"Fraunces",serif;font-weight:600;font-size:24px;margin:0 0 5px}
+.store-cta p{margin:0;color:var(--ink-soft);font-size:15px}
+.btn{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:40px;white-space:nowrap;transition:.2s}
+.btn:hover{background:var(--violet);color:#fff;transform:translateY(-2px)}
+
+/* empty state */
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:46px 28px;text-align:center}
+.empty h3{font-family:"Fraunces",serif;font-weight:500;font-size:25px;margin:0 0 8px;font-variation-settings:"opsz" 60,"SOFT" 40}
+.empty p{color:var(--ink-soft);margin:0 0 18px;max-width:48ch;margin-left:auto;margin-right:auto}
+
+/* footer */
+footer{padding:46px 0;border-top:1px solid var(--line);text-align:center;margin-top:20px}
+.footsun{width:96px;height:48px;margin:0 auto 14px;display:block}
+.foot-links{display:flex;gap:20px;justify-content:center;margin:6px 0 12px;flex-wrap:wrap}
+.foot-links a{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft)}
+.foot-links a:hover{color:var(--violet)}
+.colophon{font-family:"Space Mono",monospace;font-size:11px;color:var(--ink-soft);letter-spacing:.5px}
+
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:820px){
+  .tabs{position:absolute;top:100%;right:0;left:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--paper);border-bottom:1px solid var(--line);padding:8px 18px;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .tabs.open{max-height:340px}
+  .tabs a{padding:11px 8px;border-radius:8px}
+  .burger{display:block}
+}
+@media (max-width:600px){
+  .home-hero{flex-direction:column;text-align:center;gap:20px;padding-top:30px}
+  .bio p{margin-left:auto;margin-right:auto}
+  .links{justify-content:center}
+  .masonry{column-count:2}
+  .products{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .cv-row{grid-template-columns:1fr;gap:2px}
+  .plist{grid-template-columns:1fr}
+  .explore span.note{display:none}
+  .masonry{column-count:1}
+  .products{grid-template-columns:1fr}
+  .store-cta{flex-direction:column;align-items:flex-start}
+}
+
+/* store pages */
+.s-top{padding-top:44px;padding-bottom:34px}
+.s-foot{margin:22px 0 0;font-size:15.5px;max-width:70ch;color:var(--ink-soft)}
+.s-lead{max-width:62ch;margin:0 0 14px}
+.s-note{border:1.5px solid var(--ink);border-radius:14px;background:var(--paper-deep);padding:13px 18px;margin:0 0 30px;font-size:15.5px}
+.print{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px;align-items:start;padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+.print img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+.print h3{font-family:"Fraunces",serif;font-weight:600;font-variation-settings:"opsz" 60,"SOFT" 30;font-size:25px;line-height:1.12;margin:0 0 10px}
+.print p{font-size:16px;margin:0 0 12px}
+.print .small{font-size:14px;color:var(--ink-soft)}
+.buy{list-style:none;padding:0;margin:18px 0 12px}
+.buy li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.buy b{font-size:17px}
+.buy span{display:block;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.buy .btn{min-width:112px;text-align:center;padding:12px 18px}
+.buy div>.btn{display:block}
+.buy .alt{display:block;text-align:center;font-size:13.5px;padding:8px 0 2px}
+#bank-transfer{margin-top:30px}
+.steps{padding-left:22px;margin:0 0 12px}
+.steps li{margin:0 0 6px}
+.btn.soon{background:none;color:var(--ink-soft);border:1.5px dashed var(--ink-soft);padding:10px 16px}
+.btn.soon:hover{background:none;color:var(--ink-soft);transform:none}
+.btn:focus-visible{outline:3px solid var(--periwinkle);outline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px}
+.two h3,.policy h3{font-family:"Fraunces",serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.policy{border-top:1px solid var(--line);padding:28px 0 12px;scroll-margin-top:70px}
+.policy p,.policy li{font-size:16px}
+.policy ul,.policy ol{padding-left:22px}
+.policy li{margin:0 0 8px}
+@media (max-width:820px){.print{grid-template-columns:1fr;gap:20px}}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
 </style></head><body>
-<h1 id="state">Taking you to the store&hellip;</h1>
-<p id="detail">If nothing happens in a few seconds, use the link below.</p>
-<div class="links">
-  <a class="url" href="https://shop.tombannerman.com">shop<b>.</b>tombannerman.com &rarr;</a>
-  <a href="/">Back to tombannerman.com</a>
+<!-- Generated by tools/store/build.py. Edit tools/store/store.json, not this file. -->
+<nav class="nav"><div class="nav-in">
+<a href="index.html" class="mark">Tom<b>.</b>Bannerman</a>
+<button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="tabs" id="tabs"><a href="index.html" class="">Home</a><a href="projects.html" class="">Projects</a><a href="tech-tree.html" class="">Tech Tree</a><a href="writing.html" class="">Writing</a><a href="ai-dashboard/" class="">AI Tracker</a><a href="gallery.html" class="">Gallery</a><a href="store.html" class="active">Store</a></div>
+</div></nav>
+
+<section class="wide wrap s-top">
+  <p class="eyebrow">Store</p>
+  <h2>Fine-art prints, made to order in Australia</h2>
+  <p class="s-note">The store is moving to its new home on this site. Prints go back on sale here soon.</p>
+  <p class="lead s-lead"><b>EARTH collection.</b> In the ocean the encounters are brief. Often it's a single moment where it's possible to capture the true magnificence of Mother Earth's beauty — one pass, one turn of the light. Most of the time you miss it. The EARTH collection is the frames I didn't.</p>
+  
+  <article class="print" id="hawksbill-about-to-take-flight">
+    <img src="store/photos/hawksbill-about-to-take-flight.jpg" alt="A hawksbill turtle seen from behind and above, front flippers raised, lifting off a coral reef" width="1240" height="930">
+    <div>
+      <h3>Hawksbill Turtle — About to take flight</h3>
+      <p>Professional print of a hawksbill turtle lifting off the reef, forelimbs drawn back at the top of the stroke, the instant before the downbeat carries it up into open water. <i>Eretmochelys imbricata</i> — critically endangered, and increasingly rare to meet at this depth.</p>
+      <p class="small">Unframed, on Hahnemühle Photo Rag. Photo Rag is a 308gsm 100% cotton rag. Pigment inks, archival, made to order.</p>
+      <ul class="buy">
+        <li><div><b>A4 · $70</b><span>210 × 297 mm<br>$89.95 with delivery</span></div><span class="btn soon">Opening soon</span></li><li><div><b>A3 · $120</b><span>297 × 420 mm<br>$139.95 with delivery</span></div><span class="btn soon">Opening soon</span></li><li><div><b>A2 · $160</b><span>420 × 594 mm<br>$179.95 with delivery</span></div><span class="btn soon">Opening soon</span></li>
+      </ul>
+    </div>
+  </article>
+  <article class="print" id="hawksbill-gliding-over-the-reef">
+    <img src="store/photos/hawksbill-gliding-over-the-reef.jpg" alt="A hawksbill turtle side-on, gliding over shallow coral in clear blue water" width="1240" height="930" loading="lazy">
+    <div>
+      <h3>Hawksbill Turtle — gliding over the reef</h3>
+      <p>Professional print of a hawksbill turtle mid-glide over shallow coral, flippers held level, moving without effort. <i>Eretmochelys imbricata</i> — critically endangered, and increasingly rare to meet at this depth.</p>
+      <p class="small">Unframed, on Hahnemühle Photo Rag. Photo Rag is a 308gsm 100% cotton rag. Pigment inks, archival, made to order.</p>
+      <ul class="buy">
+        <li><div><b>A4 · $70</b><span>210 × 297 mm<br>$89.95 with delivery</span></div><span class="btn soon">Opening soon</span></li><li><div><b>A3 · $120</b><span>297 × 420 mm<br>$139.95 with delivery</span></div><span class="btn soon">Opening soon</span></li><li><div><b>A2 · $160</b><span>420 × 594 mm<br>$179.95 with delivery</span></div><span class="btn soon">Opening soon</span></li>
+      </ul>
+    </div>
+  </article>
+  <p class="s-foot">Prices are in Australian dollars. Delivery within Australia is $19.95 per order. The photos here are web previews; prints are made from the full-resolution originals.</p>
+</section>
+<section class="wide wrap">
+  <div class="two">
+    <div><h3>About</h3>
+      <p>I'm Tom Bannerman, an aerospace engineer on the Gold Coast. I love technology, creativity and the water — which is why so much of this work is underwater.</p>
+      <p>I shoot digital below the surface and 35mm film above it. Every print buys more time in the water and more film through the camera.</p></div>
+    <div><h3>Before you buy</h3>
+      <p>Prints leave 2–5 business days after you pay and usually arrive 2–8 business days after that. If one arrives damaged or isn't right, I'll put it right.</p>
+      <p><a href="store-policies.html#refunds">Refunds</a> · <a href="store-policies.html#delivery">Delivery</a> · <a href="store-policies.html#terms">Terms</a> · <a href="store-policies.html#privacy">Privacy</a> · <a href="store-policies.html#contact">Contact</a></p></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><svg class="footsun" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="fs" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#922aff"/><stop offset="0.5" stop-color="#ff3939"/><stop offset="1" stop-color="#f19202"/>
+</linearGradient></defs>
+<g clip-path="url(#fc)"><clipPath id="fc"><rect x="0" y="0" width="200" height="100"/></clipPath>
+<circle cx="100" cy="100" r="78" fill="url(#fs)"/>
+<rect x="0" y="70" width="200" height="4" fill="#fff7e6"/><rect x="0" y="80" width="200" height="5" fill="#fff7e6"/><rect x="0" y="91" width="200" height="6" fill="#fff7e6"/>
+</g><line x1="0" y1="99" x2="200" y2="99" stroke="#2A1733" stroke-width="2"/></svg>
+<div class="foot-links">
+<a href="https://www.linkedin.com/in/tombannerman/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="TomBannermanResume.pdf" target="_blank" rel="noopener">Résumé</a>
 </div>
+<p class="colophon">tombannerman.com · Built on the Gold Coast · <span id="yr"></span> · First principles, always.</p>
+</div></footer>
 <script>
-// Three things try to move you: the meta refresh in the head, this replace(), and
-// finally the visible link. If all of them are still blocked four seconds later, say so
-// plainly rather than leaving a page that claims to be routing and never does.
-location.replace("https://shop.tombannerman.com");
-setTimeout(function () {
-  document.getElementById("state").textContent = "That redirect didn’t go through.";
-  document.getElementById("detail").textContent = "Open the store directly:";
-}, 4000);
+const b=document.querySelector('.burger'),t=document.getElementById('tabs');
+b.addEventListener('click',()=>{const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 </script>
 </body></html>
